@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist } from "next/font/google";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -25,7 +26,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-AR" className={`${sans.variable} ${display.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        {/* Solo en producción de Vercel: el script de Analytics existe únicamente ahí. */}
+        {process.env.VERCEL_ENV === "production" && <SiteAnalytics />}
+      </body>
     </html>
   );
 }
