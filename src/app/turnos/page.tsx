@@ -5,7 +5,11 @@ import { WhatsAppButton } from "@/components/site";
 import { formatARS } from "@/lib/domain/money";
 import { getTenant } from "@/server/repo/tenant";
 
-export const metadata: Metadata = { title: "Turnos" };
+export const metadata: Metadata = {
+  title: "Reservá tu turno",
+  description: "Reservá online tu tratamiento facial o pedí tu fecha de maquillaje y peinado con Thalia Mareco, en Zona Tribunales, CABA.",
+  alternates: { canonical: "/turnos" },
+};
 
 const ENTRIES = [
   {

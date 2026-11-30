@@ -9,7 +9,11 @@ import { listServices } from "@/server/repo/services";
 import { getTenant } from "@/server/repo/tenant";
 import { MakeupForm } from "./MakeupForm";
 
-export const metadata: Metadata = { title: "Maquillaje y peinado" };
+export const metadata: Metadata = {
+  title: "Maquillaje y peinado",
+  description: "Maquillaje y peinado para eventos, quinceañeras, novias y producciones, en el estudio o a domicilio. Solicitá tu fecha online.",
+  alternates: { canonical: "/turnos/maquillaje" },
+};
 
 export default async function MaquillajePage() {
   const [tenant, services] = await Promise.all([getTenant(), listServices({ line: "makeup", activeOnly: true })]);

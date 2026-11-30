@@ -48,7 +48,15 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    // Fuera de los buscadores: el panel, la API y los links personales (pago y gestión).
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      { source: "/panel/:path*", headers: noindex },
+      { source: "/api/:path*", headers: noindex },
+      { source: "/turnos/pago/:path*", headers: noindex },
+      { source: "/turnos/gestionar/:path*", headers: noindex },
+    ];
   },
   turbopack: {
     rules: {

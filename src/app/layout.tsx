@@ -1,13 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist } from "next/font/google";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const sans = Geist({ variable: "--font-sans-base", subsets: ["latin"] });
 const display = Fraunces({ variable: "--font-display-base", subsets: ["latin"] });
 
+const description = "Tratamientos faciales y maquillaje profesional en Zona Tribunales, CABA. Reservá tu turno online.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: { default: "Thalia Mareco · Skincare & Makeup", template: "%s · Thalia Mareco" },
-  description: "Tratamientos faciales y maquillaje profesional en Zona Tribunales, CABA. Reservá tu turno online.",
+  description,
+  applicationName: "Thalia Mareco",
+  // La imagen al compartir sale de app/opengraph-image.jpg y app/twitter-image.jpg.
+  openGraph: { type: "website", locale: "es_AR", siteName: "Thalia Mareco · Skincare & Makeup", description },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
