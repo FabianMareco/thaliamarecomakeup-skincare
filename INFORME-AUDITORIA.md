@@ -84,8 +84,9 @@ Verificación final: lint y tipos sin errores, 54 tests unitarios, 41 de integra
 6. **Volver a revisar `firebase-admin`.** Cuando salga una versión 14 compatible con Vercel, actualizar y correr `npm audit --omit=dev`.
 7. **Revisión legal de los borradores.** `/turnos/privacidad` y `/turnos/terminos` están marcados "BORRADOR – revisar con un profesional". Conviene que los revise un abogado, sobre todo por las señas no reintegrables, la inscripción de la base de datos en la AAIP y el "botón de arrepentimiento" de la Resolución 424/2020 para contrataciones online.
 8. **Decidir el plazo de conservación.** Hoy las reservas y los comprobantes se guardan sin vencimiento (la política lo dice así). Si Thalia y Fabián deciden un plazo (por ejemplo, borrar comprobantes 12 meses después del turno), se programa en el cron y se actualiza la política.
-9. **Limpieza automática de los registros de límites.** En la consola de Firebase → Firestore → TTL, crear una política sobre el campo `expiresAt` de la colección de límites de intentos (`rateLimits`), para que se borren solos al vencer. No contienen datos personales (solo códigos cifrados).
-10. **Opcional: medición de visitas.** No hay analytics. Si se quiere, Vercel Web Analytics no usa cookies (no requiere banner); habría que mencionarlo en la política de privacidad.
+9. ~~Limpieza automática de los registros de límites~~ Resuelto en el código (30/11): el cron borra los vencidos en cada pasada; no hace falta configurar TTL en Firebase.
+10. ~~Medición de visitas~~ Agregada (30/11): Vercel Web Analytics, sin cookies, sin medir el panel y sin tokens en las URLs. Requiere activarla en Vercel → Analytics.
+11. **Exportación para respaldo.** Desde el 30/11 el panel tiene "Descargar a Excel" (reservas y pacientes). Conviene que Thalia descargue las reservas una vez por mes o antes de cualquier borrado de comprobantes.
 
 ## Claves a rotar
 
@@ -115,7 +116,7 @@ Ninguna: no se encontraron secretos en el código, el bundle ni el historial de 
 | 41 | Textos alternativos | ✅ | Las imágenes decorativas tienen `alt=""` y las informativas, descripción. | — | — |
 | 42 | Contraste | 🔧 | El gris secundario y el verde de WhatsApp no llegaban a 4,5:1. | Colores ajustados (5,5:1 y 5,4:1) en el sitio, el panel, los emails y las imágenes. Accesibilidad 100. | `globals.css`, `site.tsx`, panel, `messages.ts`, `images.tsx` |
 | 43 | Celular (360, 390 y 768 px) | 🔧 | Sin scroll horizontal. Botones chicos en el panel. | Botones y links del panel de al menos 44 px. Filas de horarios compactas. En 360 px la modalidad se ve "Presen…" (la letra no se achica para que el iPhone no agrande la pantalla al tocar). | panel |
-| 44 | Analytics | ➖ | No hay medición de visitas. | Opcional (punto 10 de pendientes). | — |
+| 44 | Analytics | 🔧 | No había medición de visitas. | Vercel Web Analytics (sin cookies), sin el panel y sin tokens en las URLs. | `src/components/SiteAnalytics.tsx` |
 
 **Lighthouse final** (celular, build de producción local):
 
