@@ -2,6 +2,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { dueReminderOffsets, offsetsToMarkSent } from "@/lib/domain/reminders";
 import { transition } from "@/lib/domain/transitions";
 import type { Booking } from "@/lib/domain/types";
+import { cols } from "../db";
 import { db } from "../firebase";
 import { notify } from "../notify/notify";
 import { bookingRef, listBookingsByStatus, txGetBooking, txGetSlot, txSetBooking } from "../repo/bookings";
@@ -17,11 +18,22 @@ export type TickReport = {
   expiredApprovals: string[];
   staleReceiptAlerts: string[];
   reminders: { bookingId: string; offset: number; delivered: boolean }[];
+  rateLimitsPurged: number;
 };
+
+/** Borra los registros de límites de intentos ya vencidos (hasta `max` por tick). */
+export async function purgeExpiredRateLimits(now = new Date(), max = 400): Promise<number> {
+  const snap = await cols.rateLimits().where("expiresAt", "<=", now).limit(max).get();
+  if (snap.empty) return 0;
+  const batch = db().batch();
+  for (const d of snap.docs) batch.delete(d.ref);
+  await batch.commit();
+  return snap.size;
+}
 
 export async function runTick(now = new Date()): Promise<TickReport> {
   const tenant = await loadTenant();
-  const report: TickReport = { expiredPayments: [], expiredApprovals: [], staleReceiptAlerts: [], reminders: [] };
+  const report: TickReport = { expiredPayments: [], expiredApprovals: [], staleReceiptAlerts: [], reminders: [], rateLimitsPurged: 0 };
 
   // 1 y 2. Vencimientos.
   const pending = await listBookingsByStatus(["awaiting_payment", "awaiting_approval"]);
@@ -91,6 +103,10 @@ export async function runTick(now = new Date()): Promise<TickReport> {
     }
     report.reminders.push({ bookingId: b.id, offset, delivered: res.delivered });
   }
+
+  // 5. Limpieza: registros de límites de intentos vencidos (no tienen datos personales,
+  // pero así no se acumulan en la base).
+  report.rateLimitsPurged = await purgeExpiredRateLimits(now);
 
   return report;
 }

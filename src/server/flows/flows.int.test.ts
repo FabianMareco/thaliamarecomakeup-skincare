@@ -638,3 +638,23 @@ describe("Edición de pacientes", () => {
     await expect(updatePatient("+5491150000001", { name: "X Y", phone: "11 5000-0001", email: "no-es-email" }, NOW)).rejects.toThrow(/email/);
   });
 });
+
+describe("Limpieza de registros de límites de intentos", () => {
+  beforeEach(async () => {
+    await setupTenant();
+  });
+
+  it("el cron borra solo los registros vencidos", async () => {
+    const { rateLimit } = await import("../rateLimit");
+    const { cols } = await import("../db");
+    const { purgeExpiredRateLimits } = await import("./cron");
+    const old = new Date(NOW.getTime() - 2 * H);
+    await rateLimit("prueba-vencida:1.2.3.4", 5, 60, old); // vence 1 minuto después de `old`
+    await rateLimit("prueba-vigente:1.2.3.4", 5, 24 * 3600, NOW); // vence mañana
+    expect((await cols.rateLimits().get()).size).toBe(2);
+    expect(await purgeExpiredRateLimits(NOW)).toBe(1);
+    expect((await cols.rateLimits().get()).size).toBe(1);
+    const report = await runTick(NOW);
+    expect(report.rateLimitsPurged).toBe(0);
+  });
+});
