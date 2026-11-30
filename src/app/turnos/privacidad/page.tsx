@@ -58,14 +58,15 @@ export default async function PrivacidadPage() {
           <li>Vercel: el servidor donde funciona la página.</li>
           <li>Gmail (Google): el envío de los emails sobre tu reserva.</li>
           <li>Sentry: el aviso de errores técnicos de la página. Antes de enviarse, se quitan emails, teléfonos, la IP y los links de tu reserva.</li>
+          <li>Vercel Web Analytics: estadísticas anónimas de visitas (qué páginas se ven, desde qué tipo de dispositivo y de dónde llega la visita). No usa cookies ni identifica a las personas, y no registra los links de tu reserva.</li>
         </ul>
         <p>Estos servicios pueden guardar la información en servidores fuera de la Argentina.</p>
       </LegalSection>
 
       <LegalSection title="Cookies">
         <p>
-          La parte pública de la página no usa cookies de publicidad ni de medición. La única cookie es la de inicio de sesión del panel de Thalia, que es
-          necesaria para que funcione.
+          La página no usa cookies de publicidad ni de medición: las estadísticas de visitas funcionan sin cookies. La única cookie es la de inicio de
+          sesión del panel de Thalia, que es necesaria para que funcione.
         </p>
       </LegalSection>
 

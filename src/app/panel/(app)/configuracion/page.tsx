@@ -1,8 +1,10 @@
 import { Card } from "@/components/ui";
 import { requireAdmin } from "@/server/auth";
 import { getTenant } from "@/server/repo/tenant";
+import { arDateStr } from "@/lib/domain/time";
 import { ChangePassword } from "./ChangePassword";
 import { ConfigForm } from "./ConfigForm";
+import { ExportCard } from "./ExportCard";
 
 export const metadata = { title: "Configuración" };
 
@@ -18,6 +20,7 @@ export default async function ConfiguracionPage() {
           <ChangePassword email={admin.email} />
         </Card>
       )}
+      <ExportCard today={arDateStr(new Date())} />
       <ConfigForm
         initial={{
           name: t.name,
