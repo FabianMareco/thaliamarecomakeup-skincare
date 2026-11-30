@@ -168,7 +168,7 @@ export default async function ReservaPage(props: PageProps<"/panel/reservas/[id]
                 href={m.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-full bg-[#1f8f4e] px-4 text-sm font-medium text-white hover:bg-[#187a42]"
+                className="inline-flex min-h-11 items-center rounded-full bg-[#177a40] px-4 text-sm font-medium text-white hover:bg-[#126434]"
               >
                 {m.label}
               </a>

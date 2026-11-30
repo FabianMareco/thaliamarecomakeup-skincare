@@ -19,7 +19,7 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       className={cx(
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-5 py-3 text-[15px] font-medium text-white hover:bg-[#187a42]",
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#177a40] px-5 py-3 text-[15px] font-medium text-white hover:bg-[#126434]",
         className,
       )}
     >

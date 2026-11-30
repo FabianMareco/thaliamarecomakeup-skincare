@@ -16,7 +16,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
           <p className="font-display text-lg">Panel · Thalia</p>
           <form action={logoutAction}>
-            <button className="text-sm text-muted underline">Salir</button>
+            <button className="inline-flex min-h-11 items-center px-2 text-sm text-muted underline">Salir</button>
           </form>
         </div>
         <PanelNav pending={counts.total} variant="top" />

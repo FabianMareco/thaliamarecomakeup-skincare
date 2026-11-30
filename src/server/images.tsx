@@ -19,7 +19,7 @@ const C = {
   sand: "#f1e7e1",
   blush: "#e9d6cc",
   ink: "#3b2f2f",
-  muted: "#7a6a64",
+  muted: "#6b5d57",
   accent: "#8a5a4a",
   line: "#e6d9d1",
   ok: "#2f7a4f",

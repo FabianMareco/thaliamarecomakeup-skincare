@@ -78,4 +78,15 @@ export default withSentryConfig(nextConfig, {
   silent: true,
   telemetry: false,
   sourcemaps: { disable: true },
+  // Fuera del bundle lo que esta app no usa (no medimos rendimiento ni grabamos sesiones).
+  bundleSizeOptimizations: {
+    excludeDebugStatements: true,
+    excludeTracing: true,
+    excludeReplayShadowDom: true,
+    excludeReplayIframe: true,
+    excludeReplayWorker: true,
+  },
+  suppressOnRouterTransitionStartWarning: true,
+  // No publicar la lista de rutas (incluye las del panel) en el JavaScript del navegador.
+  routeManifestInjection: false,
 });

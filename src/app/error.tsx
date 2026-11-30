@@ -1,13 +1,13 @@
 "use client";
 
-import * as Sentry from "@sentry/nextjs";
 import Link from "next/link";
 import { useEffect } from "react";
 
 // Error inesperado dentro de una página: se avisa a Sentry y se ofrece reintentar.
 export default function Error({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => {
-    Sentry.captureException(error);
+    // Sentry se carga solo cuando hace falta (no suma peso a las páginas que andan bien).
+    import("@sentry/nextjs").then((Sentry) => Sentry.captureException(error));
   }, [error]);
 
   return (
