@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { waLink } from "@/lib/domain/phone";
 import { cx } from "./ui";
 
@@ -18,7 +19,7 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       className={cx(
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-5 py-3 text-[15px] font-medium text-white hover:bg-[#187a42]",
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#177a40] px-5 py-3 text-[15px] font-medium text-white hover:bg-[#126434]",
         className,
       )}
     >
@@ -33,8 +34,15 @@ export function WhatsAppButton({
 export function PrivacyNotice({ className }: { className?: string }) {
   return (
     <p className={cx("text-xs leading-relaxed text-muted", className)}>
-      Usamos tus datos (nombre, WhatsApp y email) solo para gestionar tu reserva y enviarte avisos sobre ella. No los compartimos con
-      terceros. Podés pedir acceso, rectificación o supresión escribiéndome por WhatsApp (Ley 25.326 de Protección de Datos Personales).
+      Usamos tus datos (nombre, WhatsApp y email) solo para gestionar tu reserva y enviarte avisos sobre ella. No los vendemos ni los usamos
+      para publicidad. Podés pedir acceso, rectificación o supresión escribiéndome por WhatsApp (Ley 25.326 de Protección de Datos Personales).{" "}
+      <Link href="/turnos/privacidad" className="underline">
+        Política de privacidad
+      </Link>{" "}
+      ·{" "}
+      <Link href="/turnos/terminos" className="underline">
+        Términos de reserva
+      </Link>
     </p>
   );
 }

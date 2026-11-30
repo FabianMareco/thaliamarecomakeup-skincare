@@ -111,7 +111,7 @@ export default async function PendientesPage() {
                     href={reminder.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center rounded-full bg-[#1f8f4e] px-4 text-sm font-medium text-white hover:bg-[#187a42]"
+                    className="inline-flex min-h-10 items-center rounded-full bg-[#177a40] px-4 text-sm font-medium text-white hover:bg-[#126434]"
                   >
                     Recordatorio por WhatsApp a {b.client.name.split(" ")[0]}
                   </a>

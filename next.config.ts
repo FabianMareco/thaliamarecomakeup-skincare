@@ -48,7 +48,15 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    // Fuera de los buscadores: el panel, la API y los links personales (pago y gestión).
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      { source: "/panel/:path*", headers: noindex },
+      { source: "/api/:path*", headers: noindex },
+      { source: "/turnos/pago/:path*", headers: noindex },
+      { source: "/turnos/gestionar/:path*", headers: noindex },
+    ];
   },
   turbopack: {
     rules: {
@@ -70,4 +78,15 @@ export default withSentryConfig(nextConfig, {
   silent: true,
   telemetry: false,
   sourcemaps: { disable: true },
+  // Fuera del bundle lo que esta app no usa (no medimos rendimiento ni grabamos sesiones).
+  bundleSizeOptimizations: {
+    excludeDebugStatements: true,
+    excludeTracing: true,
+    excludeReplayShadowDom: true,
+    excludeReplayIframe: true,
+    excludeReplayWorker: true,
+  },
+  suppressOnRouterTransitionStartWarning: true,
+  // No publicar la lista de rutas (incluye las del panel) en el JavaScript del navegador.
+  routeManifestInjection: false,
 });

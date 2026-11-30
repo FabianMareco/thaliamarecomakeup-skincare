@@ -260,7 +260,12 @@ export function BookingWizard({
           </div>
           <label className="flex cursor-pointer items-start gap-3 text-[15px]">
             <input type="checkbox" className="mt-1 h-5 w-5 accent-[var(--color-accent)]" checked={accept} onChange={(e) => setAccept(e.target.checked)} />
-            <span>Acepto las políticas de reserva y cancelación.</span>
+            <span>
+              Acepto las políticas de reserva y cancelación.{" "}
+              <a href="/turnos/terminos" target="_blank" rel="noopener noreferrer" className="underline">
+                Ver términos
+              </a>
+            </span>
           </label>
           <p className="text-sm text-muted">
             Al confirmar, el horario queda reservado para vos por un rato mientras transferís la seña de <strong>{formatARS(money.deposit)}</strong> y

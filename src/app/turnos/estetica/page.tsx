@@ -6,7 +6,11 @@ import { listServices } from "@/server/repo/services";
 import { getTenant } from "@/server/repo/tenant";
 import { BookingWizard } from "./BookingWizard";
 
-export const metadata: Metadata = { title: "Tratamientos faciales" };
+export const metadata: Metadata = {
+  title: "Tratamientos faciales",
+  description: "Limpiezas profundas, dermaplaning, dermapen, peelings y más. Elegí el tratamiento, el día y el horario y reservá online con seña.",
+  alternates: { canonical: "/turnos/estetica" },
+};
 
 export default async function EsteticaPage() {
   const [tenant, services] = await Promise.all([getTenant(), listServices({ line: "skincare", activeOnly: true })]);

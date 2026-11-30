@@ -125,10 +125,10 @@ export function DayEditor({ date, slots, services }: { date: string; slots: DayS
           <li key={s.id} className={cx("rounded-xl border border-line border-l-4 p-3", AGENDA_TONES[s.status].item)}>
             {open?.id === s.id && open.mode === "edit" ? (
               <div className="space-y-2">
-                <div className="grid grid-cols-3 gap-2">
-                  <Input type="time" value={edit.time} onChange={(e) => setEdit({ ...edit, time: e.target.value })} aria-label="Hora" />
-                  <Input type="number" inputMode="numeric" value={edit.durationMin} onChange={(e) => setEdit({ ...edit, durationMin: e.target.value })} aria-label="Duración (min)" />
-                  <Select value={edit.modality} onChange={(e) => setEdit({ ...edit, modality: e.target.value as Modality })} aria-label="Modalidad">
+                <div className="grid grid-cols-[6.25rem_3.5rem_minmax(0,1fr)] gap-1.5">
+                  <Input className="px-2!" type="time" value={edit.time} onChange={(e) => setEdit({ ...edit, time: e.target.value })} aria-label="Hora" />
+                  <Input className="px-2!" type="number" inputMode="numeric" value={edit.durationMin} onChange={(e) => setEdit({ ...edit, durationMin: e.target.value })} aria-label="Duración (min)" />
+                  <Select className="px-2!" value={edit.modality} onChange={(e) => setEdit({ ...edit, modality: e.target.value as Modality })} aria-label="Modalidad">
                     <option value="in_person">Presencial</option>
                     <option value="virtual">Virtual</option>
                   </Select>
@@ -258,10 +258,10 @@ export function DayEditor({ date, slots, services }: { date: string; slots: DayS
         }}
       >
         <p className="text-sm font-medium">Agregar horario</p>
-        <div className="grid grid-cols-3 gap-2">
-          <Input type="time" required value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })} aria-label="Hora" />
-          <Input type="number" inputMode="numeric" required min={10} max={600} value={form.durationMin} onChange={(e) => setForm({ ...form, durationMin: e.target.value })} aria-label="Duración en minutos" />
-          <Select value={form.modality} onChange={(e) => setForm({ ...form, modality: e.target.value as Modality })} aria-label="Modalidad">
+        <div className="grid grid-cols-[6.25rem_3.5rem_minmax(0,1fr)] gap-1.5">
+          <Input className="px-2!" type="time" required value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })} aria-label="Hora" />
+          <Input className="px-2!" type="number" inputMode="numeric" required min={10} max={600} value={form.durationMin} onChange={(e) => setForm({ ...form, durationMin: e.target.value })} aria-label="Duración en minutos" />
+          <Select className="px-2!" value={form.modality} onChange={(e) => setForm({ ...form, modality: e.target.value as Modality })} aria-label="Modalidad">
             <option value="in_person">Presencial</option>
             <option value="virtual">Virtual</option>
           </Select>
@@ -320,20 +320,20 @@ export function TemplateEditor({ initial }: { initial: Record<Weekday, TemplateS
       </div>
       <ul className="space-y-2">
         {tpl[day].map((t, i) => (
-          <li key={i} className="grid grid-cols-[1fr_1fr_1fr_auto] items-center gap-2">
-            <Input type="time" value={t.time} onChange={(e) => update(day, tpl[day].map((x, j) => (j === i ? { ...x, time: e.target.value } : x)))} aria-label="Hora" />
-            <Input
+          <li key={i} className="grid grid-cols-[6.25rem_3.5rem_minmax(0,1fr)_auto] items-center gap-1.5">
+            <Input className="px-2!" type="time" value={t.time} onChange={(e) => update(day, tpl[day].map((x, j) => (j === i ? { ...x, time: e.target.value } : x)))} aria-label="Hora" />
+            <Input className="px-2!"
               type="number"
               inputMode="numeric"
               value={t.durationMin}
               onChange={(e) => update(day, tpl[day].map((x, j) => (j === i ? { ...x, durationMin: Number(e.target.value) } : x)))}
               aria-label="Duración (min)"
             />
-            <Select value={t.modality} onChange={(e) => update(day, tpl[day].map((x, j) => (j === i ? { ...x, modality: e.target.value as Modality } : x)))} aria-label="Modalidad">
+            <Select className="px-2!" value={t.modality} onChange={(e) => update(day, tpl[day].map((x, j) => (j === i ? { ...x, modality: e.target.value as Modality } : x)))} aria-label="Modalidad">
               <option value="in_person">Presencial</option>
               <option value="virtual">Virtual</option>
             </Select>
-            <button type="button" className="px-2 text-red-700" aria-label="Quitar" onClick={() => update(day, tpl[day].filter((_, j) => j !== i))}>
+            <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-red-700" aria-label="Quitar" onClick={() => update(day, tpl[day].filter((_, j) => j !== i))}>
               ✕
             </button>
           </li>

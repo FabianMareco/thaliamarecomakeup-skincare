@@ -77,13 +77,13 @@ export default async function AgendaPage(props: PageProps<"/panel/agenda">) {
         </div>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <Link href={href(addDaysStr(date, -step))} className="rounded-full border border-line bg-white px-4 py-2 text-sm" aria-label="Anterior">
+        <Link href={href(addDaysStr(date, -step))} className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-line bg-white px-4 text-sm" aria-label="Anterior">
           ‹
         </Link>
-        <Link href={href(today)} className="text-sm text-accent underline">
+        <Link href={href(today)} className="inline-flex min-h-11 items-center px-3 text-sm text-accent underline">
           Hoy
         </Link>
-        <Link href={href(addDaysStr(date, step))} className="rounded-full border border-line bg-white px-4 py-2 text-sm" aria-label="Siguiente">
+        <Link href={href(addDaysStr(date, step))} className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-line bg-white px-4 text-sm" aria-label="Siguiente">
           ›
         </Link>
       </div>
@@ -102,7 +102,7 @@ export default async function AgendaPage(props: PageProps<"/panel/agenda">) {
             <section key={d} className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <h2 className={cx("text-sm font-medium first-letter:uppercase", d === today && "text-accent")}>
-                  <Link href={`/panel/horarios?date=${d}`} className="hover:underline">
+                  <Link href={`/panel/horarios?date=${d}`} className="inline-block py-3 first-letter:uppercase hover:underline">
                     {fmtDateStrLong(d)}
                   </Link>
                 </h2>

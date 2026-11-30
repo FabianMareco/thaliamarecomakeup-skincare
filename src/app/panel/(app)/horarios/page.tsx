@@ -41,11 +41,11 @@ export default async function HorariosPage(props: PageProps<"/panel/horarios">) 
 
       <Card className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <Link href={`/panel/horarios?date=${addDaysStr(date, -1)}`} className="rounded-full border border-line px-4 py-2 text-sm" aria-label="Día anterior">
+          <Link href={`/panel/horarios?date=${addDaysStr(date, -1)}`} className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-line px-4 text-sm" aria-label="Día anterior">
             ‹
           </Link>
           <h2 className="text-center font-medium first-letter:uppercase">{fmtDateStrLong(date)}</h2>
-          <Link href={`/panel/horarios?date=${addDaysStr(date, 1)}`} className="rounded-full border border-line px-4 py-2 text-sm" aria-label="Día siguiente">
+          <Link href={`/panel/horarios?date=${addDaysStr(date, 1)}`} className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-line px-4 text-sm" aria-label="Día siguiente">
             ›
           </Link>
         </div>

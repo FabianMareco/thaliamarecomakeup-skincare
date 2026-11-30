@@ -113,7 +113,7 @@ function layout(ctx: MessageCtx, title: string, paragraphs: string[], cta?: { la
 ${paragraphs.map((p) => `<p style="font-size:15px;line-height:1.5;margin:0 0 12px">${p}</p>`).join("\n")}
 ${cta ? `<p style="margin:20px 0 8px"><a href="${esc(cta.url)}" style="display:inline-block;background:#8a5a4a;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-size:15px">${esc(cta.label)}</a></p>` : ""}
 </div>
-<p style="font-size:13px;color:#7a6a64;margin:16px 0 0">¿Dudas? Escribime por <a href="${esc(wa)}" style="color:#8a5a4a">WhatsApp</a>. Código de reserva: <strong>${esc(ctx.booking.code)}</strong>.</p>
+<p style="font-size:13px;color:#6b5d57;margin:16px 0 0">¿Dudas? Escribime por <a href="${esc(wa)}" style="color:#8a5a4a">WhatsApp</a>. Código de reserva: <strong>${esc(ctx.booking.code)}</strong>.</p>
 </div></body></html>`;
 }
 

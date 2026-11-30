@@ -133,7 +133,12 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
       </div>
       <label className="flex cursor-pointer items-start gap-3 text-[15px]">
         <input type="checkbox" className="mt-1 h-5 w-5 accent-[var(--color-accent)]" checked={accept} onChange={(e) => setAccept(e.target.checked)} />
-        <span>Leí y acepto la política de reserva (la seña no se reintegra).</span>
+        <span>
+          Leí y acepto la política de reserva (la seña no se reintegra).{" "}
+          <a href="/turnos/terminos" target="_blank" rel="noopener noreferrer" className="underline">
+        Ver términos
+          </a>
+        </span>
       </label>
       {error && <Alert tone="danger">{error}</Alert>}
       <Button type="submit" className="w-full" disabled={pending || !accept}>

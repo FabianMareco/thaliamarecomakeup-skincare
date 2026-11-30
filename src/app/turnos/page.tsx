@@ -5,7 +5,11 @@ import { WhatsAppButton } from "@/components/site";
 import { formatARS } from "@/lib/domain/money";
 import { getTenant } from "@/server/repo/tenant";
 
-export const metadata: Metadata = { title: "Turnos" };
+export const metadata: Metadata = {
+  title: "Reservá tu turno",
+  description: "Reservá online tu tratamiento facial o pedí tu fecha de maquillaje y peinado con Thalia Mareco, en Zona Tribunales, CABA.",
+  alternates: { canonical: "/turnos" },
+};
 
 const ENTRIES = [
   {
@@ -39,14 +43,22 @@ export default async function TurnosPage() {
       </div>
 
       <div className="grid gap-4">
-        {ENTRIES.map((e) => (
+        {ENTRIES.map((e, i) => (
           <Link
             key={e.href}
             href={e.href}
             className="group relative isolate overflow-hidden rounded-3xl border border-line bg-white p-6 transition-colors hover:border-accent"
           >
             {/* Imagen de fondo al 30 % de opacidad (70 % de transparencia) para que el texto se lea bien. */}
-            <Image src={e.image} alt="" fill sizes="(max-width: 672px) 100vw, 672px" className="-z-10 object-cover opacity-30 transition-opacity group-hover:opacity-40" priority />
+            <Image
+              src={e.image}
+              alt=""
+              fill
+              sizes="(max-width: 672px) 100vw, 672px"
+              className="-z-10 object-cover opacity-30 transition-opacity group-hover:opacity-40"
+              loading="eager"
+              fetchPriority={i === 0 ? "high" : "auto"}
+            />
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">{e.eyebrow}</p>
             <h2 className="mt-2 font-display text-2xl">{e.title}</h2>
             <p className="mt-1 text-[15px] text-ink/80">{e.text}</p>
