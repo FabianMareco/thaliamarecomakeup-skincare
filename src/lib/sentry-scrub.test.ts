@@ -10,7 +10,8 @@ describe("limpieza de eventos de Sentry", () => {
     expect(scrubText("TM-4821 el 12/11 a las 09:00")).toBe("TM-4821 el 12/11 a las 09:00");
   });
   it("oculta el token de los links de pago y gestión", () => {
-    const token = "4Ui2D9bXHHdGCf7kdEYUDUDQ0GYDlnW8IQgwoPjkc6c";
+    // Token inventado (no es un secreto): solo tiene la forma de los links de reserva.
+  const token = "token-de-prueba-no-es-real-0000000000000";
     expect(scrubText(`https://x.app/turnos/gestionar/${token}?a=1`)).toBe("https://x.app/turnos/gestionar/[token]?a=1");
     expect(scrubText(`/turnos/pago/${token}`)).toBe("/turnos/pago/[token]");
     expect(scrubText("/turnos/estetica")).toBe("/turnos/estetica");

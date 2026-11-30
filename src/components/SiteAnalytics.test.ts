@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { cleanAnalyticsEvent } from "./SiteAnalytics";
 
-const token = "4Ui2D9bXHHdGCf7kdEYUDUDQ0GYDlnW8IQgwoPjkc6c";
+// Token inventado (no es un secreto): solo tiene la forma de los links de reserva.
+const token = "token-de-prueba-no-es-real-0000000000000";
 const ev = (url: string) => ({ type: "pageview" as const, url });
 
 describe("estadísticas de visitas", () => {
