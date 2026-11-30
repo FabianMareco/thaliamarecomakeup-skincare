@@ -22,9 +22,12 @@ export const privateDataCollection = {
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const PHONE = /\+?\d[\d\s-]{7,}\d/g;
+// Los links de pago y gestión llevan el token personal de la reserva: quien lo tenga
+// puede abrirla. Nunca debe quedar en Sentry (URL, transacción, tags, breadcrumbs).
+const TOKEN_PATH = /(\/turnos\/(?:pago|gestionar))\/[A-Za-z0-9_-]{10,}/g;
 
 export function scrubText(s: string): string {
-  return s.replace(EMAIL, "[email]").replace(PHONE, "[teléfono]");
+  return s.replace(TOKEN_PATH, "$1/[token]").replace(EMAIL, "[email]").replace(PHONE, "[teléfono]");
 }
 
 export function scrubEvent(event: ErrorEvent): ErrorEvent | null {
@@ -41,6 +44,10 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent | null {
     delete event.request.headers;
     delete event.request.data;
     if (event.request.url) event.request.url = scrubText(event.request.url);
+  }
+  if (event.transaction) event.transaction = scrubText(event.transaction);
+  for (const [k, v] of Object.entries(event.tags ?? {})) {
+    if (typeof v === "string") event.tags![k] = scrubText(v);
   }
   delete event.user;
   return event;
