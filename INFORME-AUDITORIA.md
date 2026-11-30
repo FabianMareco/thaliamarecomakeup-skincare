@@ -1,8 +1,8 @@
-# Informe de auditoría de seguridad — Turnos Thalia Mareco
+# Informe de auditoría — Turnos Thalia Mareco
 
-- **Fecha:** 23/11/2026
-- **Alcance:** primera pasada (seguridad): fases 0 a 6 y 10 del prompt de auditoría v2. Legal, SEO y rendimiento (fases 7 a 9) quedan para una segunda pasada.
-- **Rama:** `claude/new-session-psw1is` · PR [#5](https://github.com/FabianMareco/thaliamarecomakeup-skincare/pull/5)
+- **Fechas:** 23/11/2026 (primera pasada: seguridad, fases 0 a 6 y 10) y 30/11/2026 (segunda pasada: legal, SEO y rendimiento, fases 7 a 9).
+- **Alcance:** las 10 fases del prompt de auditoría v2.
+- **PRs:** [#5](https://github.com/FabianMareco/thaliamarecomakeup-skincare/pull/5), [#6](https://github.com/FabianMareco/thaliamarecomakeup-skincare/pull/6), [#7](https://github.com/FabianMareco/thaliamarecomakeup-skincare/pull/7), [#8](https://github.com/FabianMareco/thaliamarecomakeup-skincare/pull/8) y el de la segunda pasada.
 - **Entorno de pruebas:** build de producción local contra los emuladores de Firebase, con datos de prueba. No se hizo ninguna prueba contra producción.
 
 ## Resumen del riesgo
@@ -79,9 +79,13 @@ Verificación final: lint y tipos sin errores, 54 tests unitarios, 41 de integra
 1. ~~Publicar el PR #5~~ Hecho: PR #5 (23/11) y PR #6 (24/11).
 2. **Revisar si alguien aprovechó el error.** En Vercel → proyecto → Logs, filtrar por `/panel/pacientes` y `/panel/reservas` con respuesta 307 en fechas anteriores al deploy. Si aparecen IPs desconocidas, consultarlo con un profesional por la Ley 25.326.
 3. ~~Activar la CSP completa~~ Hecho el 24/11 (PR #7).
-4. **Corregir `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` en Vercel.** Tiene el valor con los símbolos de la plantilla (`<"…">`). Debe quedar `turnos-thalia.firebaseapp.com`, sin comillas ni `<>`, y luego redeploy.
-5. **Activar Sentry.** Crear el proyecto en sentry.io, cargar `NEXT_PUBLIC_SENTRY_DSN` en Vercel y configurar las alertas (pasos en el PR #7).
+4. ~~Corregir `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` en Vercel~~ Hecho por Fabián (verificado en la CSP de producción el 30/11).
+5. ~~Activar Sentry~~ Hecho el 30/11: proyecto `turnos-thalia` (región US), DSN cargado, error de prueba recibido sin datos personales, "Prevent Storing of IP Addresses" activado. El token de los links se oculta desde el PR #8.
 6. **Volver a revisar `firebase-admin`.** Cuando salga una versión 14 compatible con Vercel, actualizar y correr `npm audit --omit=dev`.
+7. **Revisión legal de los borradores.** `/turnos/privacidad` y `/turnos/terminos` están marcados "BORRADOR – revisar con un profesional". Conviene que los revise un abogado, sobre todo por las señas no reintegrables, la inscripción de la base de datos en la AAIP y el "botón de arrepentimiento" de la Resolución 424/2020 para contrataciones online.
+8. **Decidir el plazo de conservación.** Hoy las reservas y los comprobantes se guardan sin vencimiento (la política lo dice así). Si Thalia y Fabián deciden un plazo (por ejemplo, borrar comprobantes 12 meses después del turno), se programa en el cron y se actualiza la política.
+9. **Limpieza automática de los registros de límites.** En la consola de Firebase → Firestore → TTL, crear una política sobre el campo `expiresAt` de la colección de límites de intentos (`rateLimits`), para que se borren solos al vencer. No contienen datos personales (solo códigos cifrados).
+10. **Opcional: medición de visitas.** No hay analytics. Si se quiere, Vercel Web Analytics no usa cookies (no requiere banner); habría que mencionarlo en la política de privacidad.
 
 ## Claves a rotar
 
@@ -90,6 +94,37 @@ Ninguna: no se encontraron secretos en el código, el bundle ni el historial de 
 ## Riesgos aceptados
 
 - 8 avisos moderados de la cadena de `firebase-admin` 13 (uuid, gaxios, retry-request y otros), en código que la app no usa. La corrección exige `firebase-admin` 14, que falla en Vercel con `ERR_REQUIRE_ESM`. Aceptado por Fabián el 23/11/2026, hasta que exista una 14 compatible.
+
+## Segunda pasada: legal, SEO y rendimiento (30/11/2026)
+
+| # | Punto | Estado | Qué encontré | Qué hice | Archivos |
+|---|---|---|---|---|---|
+| 28 | Política de privacidad | 🔧 / ⚠️ | Solo había un aviso breve, que además decía que no se comparten datos con terceros (no es exacto). | Página `/turnos/privacidad` basada en lo que el sistema guarda (incluye comprobantes, alias de reintegro e IP cifrada), con los servicios que procesan datos, cookies, conservación, derechos y la leyenda de la AAIP. Aviso breve corregido. Borrador para revisión legal. | `src/app/turnos/privacidad/`, `src/components/legal.tsx`, `src/components/site.tsx` |
+| 29 | Retención y backups | ⚠️ | No hay borrado automático de reservas ni comprobantes. | Documentado tal cual en la política. Decisión de plazo pendiente (punto 8). | — |
+| 30 | Términos y condiciones | 🔧 / ⚠️ | No existían. | Página `/turnos/terminos` con seña, cancelación, reprogramación y maquillaje, tomando los valores del panel. Borrador para revisión legal. | `src/app/turnos/terminos/` |
+| 31 | Cookies y enlaces legales | ✅ / 🔧 | Solo existe la cookie de sesión del panel: no hace falta banner. | Enlaces a privacidad y términos en el pie y junto a la casilla de aceptación de ambos formularios. | `BookingWizard.tsx`, `MakeupForm.tsx` |
+| 32 | Títulos y descripciones | 🔧 | Las páginas públicas no tenían descripción propia. | Descripciones únicas (120 a 134 caracteres), títulos de hasta 51 caracteres y URL canónica. | `src/app/layout.tsx`, páginas de `/turnos` |
+| 33 | Imagen al compartir | 🔧 | No había. | Imagen de marca de 1200×630 en JPG de 64 KB (WhatsApp descarta las de más de ~300 KB), Open Graph y Twitter. | `src/app/opengraph-image.jpg`, `twitter-image.jpg` |
+| 34 | Favicon y manifest | 🔧 | Era el favicon de la plantilla de Next.js. | Ícono "TM" de la marca (favicon, icon, apple-icon) y manifest para "agregar a inicio". | `src/app/*icon*`, `src/app/manifest.ts`, `public/icons/` |
+| 35 | sitemap y robots | 🔧 | No había. | `sitemap.xml` con las 5 páginas públicas y `robots.txt` sin anunciar rutas privadas. `X-Robots-Tag: noindex` en `/panel`, `/api` y los links de pago y gestión. | `src/app/sitemap.ts`, `src/app/robots.ts`, `next.config.ts` |
+| 36 | Páginas 404 y de error | 🔧 | Se veían las páginas por defecto. | `not-found`, `error` y `global-error` propios, con aviso a Sentry. | `src/app/not-found.tsx`, `error.tsx`, `global-error.tsx` |
+| 37 | Enlaces rotos | ✅ | Se recorrieron las 5 páginas públicas: ninguno roto. | — | — |
+| 38 | CTA principal | ✅ | Cada página tiene uno claro (reservar, solicitar fecha, WhatsApp). | — | — |
+| 39 | Imágenes | ✅ / 🔧 | Ya usaban `next/image` y son livianas (16 y 76 KB). | La primera tarjeta se carga con prioridad (`fetchPriority`; `priority` está deprecado en Next 16). | `src/app/turnos/page.tsx` |
+| 40 | Lighthouse (celular) | 🔧 | Rendimiento 83 en `/turnos`; Sentry sumaba ~180 KB al JavaScript inicial. | Sentry se carga cuando el navegador queda libre, sin sesiones ni mapa de rutas. Rendimiento 91 a 95 en las 4 páginas públicas. | `src/instrumentation-client.ts`, `next.config.ts` |
+| 41 | Textos alternativos | ✅ | Las imágenes decorativas tienen `alt=""` y las informativas, descripción. | — | — |
+| 42 | Contraste | 🔧 | El gris secundario y el verde de WhatsApp no llegaban a 4,5:1. | Colores ajustados (5,5:1 y 5,4:1) en el sitio, el panel, los emails y las imágenes. Accesibilidad 100. | `globals.css`, `site.tsx`, panel, `messages.ts`, `images.tsx` |
+| 43 | Celular (360, 390 y 768 px) | 🔧 | Sin scroll horizontal. Botones chicos en el panel. | Botones y links del panel de al menos 44 px. Filas de horarios compactas. En 360 px la modalidad se ve "Presen…" (la letra no se achica para que el iPhone no agrande la pantalla al tocar). | panel |
+| 44 | Analytics | ➖ | No hay medición de visitas. | Opcional (punto 10 de pendientes). | — |
+
+**Lighthouse final** (celular, build de producción local):
+
+| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
+|---|---|---|---|---|
+| `/turnos` | 91–92 | 100 | 100 | 100 |
+| `/turnos/estetica` | 91–92 | 100 | 100 | 100 |
+| `/turnos/maquillaje` | 92 | 100 | 100 | 100 |
+| `/turnos/privacidad` | 95 | 100 | 100 | 100 |
 
 ## Notas fuera de seguridad
 
