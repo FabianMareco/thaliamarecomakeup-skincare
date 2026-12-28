@@ -10,6 +10,7 @@ const ITEMS = [
   { href: "/panel/horarios", label: "Horarios", main: true },
   { href: "/panel/pacientes", label: "Pacientes", main: true },
   { href: "/panel/servicios", label: "Servicios", main: false },
+  { href: "/panel/posteos", label: "Posteos", main: false },
   { href: "/panel/fotos", label: "Fotos", main: false },
   { href: "/panel/resenas", label: "Reseñas", main: false },
   { href: "/panel/configuracion", label: "Configuración", main: false },
@@ -29,7 +30,7 @@ export function PanelNav({ pending, reviews = 0, variant }: { pending: number; r
 
   if (variant === "top") {
     return (
-      <nav className="mx-auto max-w-3xl overflow-x-auto px-2">
+      <nav className="mx-auto max-w-4xl overflow-x-auto px-2">
         <ul className="flex gap-0.5 text-[11px] font-semibold uppercase tracking-[0.11em]">
           {ITEMS.map((i) => (
             <li key={i.href} className={cx(i.main && "hidden md:block")}>
