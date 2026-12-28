@@ -7,8 +7,8 @@
  * cumplen contraste AA; el rosa viejo puro solo va en títulos grandes y detalles.
  */
 @theme inline {
-  --color-ivory: #f8ecea;
-  --color-paper: #fdf8f7;
+  --color-ivory: #f6efed;
+  --color-paper: #fcf8f7;
   --color-champagne: #d8c6b8;
   --color-rosewood: #a77c79;
   --color-rosewood-dark: #855c59;
@@ -17,14 +17,14 @@
   --color-taupe: #6e5f58;
 
   /* Nombres que usan el sitio y el panel. */
-  --color-cream: #f8ecea;
-  --color-sand: #f2e2de;
-  --color-blush: #ecd3cd;
+  --color-cream: #f6efed;
+  --color-sand: #eee2de;
+  --color-blush: #e9d6d0;
   --color-ink: #302724;
   --color-muted: #6e5f58;
   --color-accent: #855c59;
   --color-accent-dark: #6b4744;
-  --color-line: #e6cdc7;
+  --color-line: #e3d1cb;
 
   /* Tonos de la agenda y las tarjetas del panel. */
   --color-peach: #ffcdb2;
@@ -87,7 +87,7 @@ html {
 }
 
 body {
-  background: #f8ecea;
+  background: #f6efed;
   color: #302724;
   font-feature-settings: "ss01", "kern";
 }
