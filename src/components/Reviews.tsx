@@ -51,7 +51,7 @@ export function ReviewCard({ review: r, clamp = false, className }: { review: Pu
 export function NoReviews() {
   return (
     <p className="border-l-2 border-champagne bg-paper px-5 py-4 text-[15px] leading-relaxed text-muted">
-      Todavía no hay reseñas publicadas. ¿Te atendiste con Thalia? Tu opinión ayuda a otras personas a elegir.
+      Todavía no hay reseñas publicadas. ¿Te atendiste conmigo? Dejame tu reseña: tu opinión ayuda a otras personas a elegir.
     </p>
   );
 }
