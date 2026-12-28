@@ -5,12 +5,14 @@ import { arDateStr } from "@/lib/domain/time";
 import { ChangePassword } from "./ChangePassword";
 import { ConfigForm } from "./ConfigForm";
 import { ExportCard } from "./ExportCard";
+import { SystemStatus } from "./SystemStatus";
+import { healthItems, lastCronRun } from "@/server/health";
 
 export const metadata = { title: "Configuración" };
 
 export default async function ConfiguracionPage() {
   const admin = await requireAdmin();
-  const t = await getTenant();
+  const [t, lastRun] = await Promise.all([getTenant(), lastCronRun()]);
   return (
     <div className="space-y-6">
       <h1 className="font-display text-[2.1rem] font-medium leading-[1.05] tracking-[-0.01em]">Configuración</h1>
@@ -20,6 +22,7 @@ export default async function ConfiguracionPage() {
           <ChangePassword email={admin.email} />
         </Card>
       )}
+      <SystemStatus items={healthItems(lastRun)} />
       <ExportCard today={arDateStr(new Date())} />
       <ConfigForm
         initial={{

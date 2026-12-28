@@ -375,3 +375,22 @@ export async function saveConfigAction(input: ConfigInput) {
     await updateTenant(next);
   });
 }
+
+// ---- Estado del sistema ----
+
+/** Manda un email de prueba a tu email de avisos, para confirmar que los emails salen. */
+export const sendTestEmailAction = async () =>
+  admin(async () => {
+    const tenant = await loadTenant();
+    if (!tenant.notificationEmail) throw new UserError("Cargá primero tu email de avisos en Configuración.");
+    const { emailProvider } = await import("@/server/notify/providers");
+    const r = await emailProvider().send({
+      to: tenant.notificationEmail,
+      subject: "Prueba de emails · Panel de Thalia Mareco",
+      html: "<p>¡Hola, Thalia!</p><p>Este es un email de prueba enviado desde tu panel. Si te llegó, los avisos por email de tu web funcionan bien.</p>",
+      text: "¡Hola, Thalia! Este es un email de prueba enviado desde tu panel. Si te llegó, los avisos por email de tu web funcionan bien.",
+    });
+    if (r.status === "sent") return { to: tenant.notificationEmail };
+    if (r.status === "skipped") throw new UserError("No hay servicio de email configurado en el servidor.");
+    throw new UserError(`El servicio de email respondió con un error: ${r.error ?? "desconocido"}`);
+  });
