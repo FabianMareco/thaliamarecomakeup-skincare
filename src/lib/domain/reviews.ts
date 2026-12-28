@@ -71,7 +71,8 @@ export const googleReviewSchema = z.object({
 });
 export type GoogleReviewInput = z.input<typeof googleReviewSchema>;
 
-export type ReviewSettings = { googleUrl: string };
+/** googleImportedAt: cuándo se importaron las reseñas de Google del PDF (una sola vez). */
+export type ReviewSettings = { googleUrl: string; googleImportedAt?: Date };
 
 /** Solo links de Google (Maps / perfil de empresa / g.page / share.google), para que el botón no lleve a cualquier sitio. */
 export function isGoogleReviewsUrl(url: string): boolean {

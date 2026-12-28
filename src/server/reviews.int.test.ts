@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { agoToDate, GOOGLE_REVIEWS_IMPORT } from "@/lib/domain/googleReviewsImport";
 import { createBackup, restoreBackup } from "./backup";
 import {
   addGoogleReview,
@@ -6,6 +7,7 @@ import {
   createReview,
   deleteReview,
   getReviewSettings,
+  importGoogleReviews,
   listReviews,
   publicReviews,
   setGoogleReviewsUrl,
@@ -80,5 +82,28 @@ describe("reseñas", () => {
     await expect(setGoogleReviewsUrl("https://google.com.evil.io/x")).rejects.toThrow();
     await setGoogleReviewsUrl("");
     expect((await getReviewSettings()).googleUrl).toBe("");
+  });
+
+  it("importa las reseñas de Google una sola vez, en el orden original y sin la de Darío", async () => {
+    expect(GOOGLE_REVIEWS_IMPORT).toHaveLength(53);
+    expect(GOOGLE_REVIEWS_IMPORT.some((g) => /malerba/i.test(g.name))).toBe(false);
+    expect(await importGoogleReviews()).toBe(53);
+    const pub = await publicReviews(100);
+    expect(pub).toHaveLength(53);
+    expect(pub.every((r) => r.source === "google" && r.status === "approved" && r.rating === 5)).toBe(true);
+    expect(pub[0].name).toBe("moldea textil");
+    expect(pub.at(-1)!.name).toBe("Analía Belén Chávez Prado");
+    expect((await getReviewSettings()).googleImportedAt).toBeInstanceOf(Date);
+    await expect(importGoogleReviews()).rejects.toThrow(/ya se importaron/);
+    expect(await listReviews()).toHaveLength(53);
+  });
+
+  it("calcula la fecha aproximada desde el «hace…» de Google", () => {
+    const base = new Date("2026-12-27T12:00:00-03:00");
+    expect(agoToDate("2 semanas atrás", base).toISOString().slice(0, 10)).toBe("2026-12-13");
+    expect(agoToDate("Hace un mes", base).toISOString().slice(0, 10)).toBe("2026-11-27");
+    expect(agoToDate("Hace 4 meses", base).toISOString().slice(0, 10)).toBe("2026-08-27");
+    expect(agoToDate("Hace un año", base).toISOString().slice(0, 10)).toBe("2025-12-27");
+    expect(agoToDate("Hace 2 años", base).toISOString().slice(0, 10)).toBe("2024-12-27");
   });
 });

@@ -9,7 +9,9 @@ import {
   type ReviewSettings,
   type ReviewStatus,
 } from "@/lib/domain/reviews";
-import { cols, fromSnap, toData } from "./db";
+import { GOOGLE_REVIEWS_IMPORT, agoToDate } from "@/lib/domain/googleReviewsImport";
+import { cols, fromSnap, revive, toData } from "./db";
+import { db } from "./firebase";
 import { UserError } from "./errors";
 
 // Reseñas: se crean pendientes y Thalia decide cuáles se publican.
@@ -85,7 +87,7 @@ export async function addGoogleReview(input: GoogleReviewInput, now = new Date()
 
 export async function getReviewSettings(): Promise<ReviewSettings> {
   const snap = await cols.siteSettings().doc("reviews").get();
-  return { googleUrl: "", ...(snap.exists ? (snap.data() as Partial<ReviewSettings>) : {}) };
+  return { googleUrl: "", ...(snap.exists ? revive<Partial<ReviewSettings>>(snap.data()) : {}) };
 }
 
 export async function setGoogleReviewsUrl(url: string): Promise<void> {
@@ -93,4 +95,35 @@ export async function setGoogleReviewsUrl(url: string): Promise<void> {
   if (clean && !isGoogleReviewsUrl(clean))
     throw new UserError("Pegá el link de tu perfil de Google Maps (por ejemplo https://maps.app.goo.gl/… o https://share.google/…).");
   await cols.siteSettings().doc("reviews").set({ googleUrl: clean }, { merge: true });
+}
+
+/**
+ * Publica de una vez las reseñas de Google transcriptas (lib/domain/googleReviewsImport).
+ * Se puede hacer una sola vez: si Thalia después borra alguna, no vuelve a aparecer.
+ * Cada una queda con la fecha aproximada de Google, así el muro respeta el orden original.
+ */
+export async function importGoogleReviews(now = new Date()): Promise<number> {
+  const settingsRef = cols.siteSettings().doc("reviews");
+  return db().runTransaction(async (tx) => {
+    const snap = await tx.get(settingsRef);
+    if (snap.exists && snap.data()?.googleImportedAt) throw new UserError("Las reseñas de Google ya se importaron.");
+    GOOGLE_REVIEWS_IMPORT.forEach((g, i) => {
+      const p = googleReviewSchema.parse({ name: g.name, rating: g.rating, text: g.text });
+      // Un segundo de diferencia entre las del mismo «hace…» mantiene el orden del PDF.
+      const at = new Date(agoToDate(g.ago).getTime() - i * 1000);
+      const review: Review = {
+        id: `google-${g.key}`,
+        name: p.name,
+        rating: p.rating,
+        text: p.text,
+        status: "approved",
+        source: "google",
+        createdAt: at,
+        approvedAt: at,
+      };
+      tx.set(cols.reviews().doc(review.id), toData(review));
+    });
+    tx.set(settingsRef, { googleImportedAt: now }, { merge: true });
+    return GOOGLE_REVIEWS_IMPORT.length;
+  });
 }

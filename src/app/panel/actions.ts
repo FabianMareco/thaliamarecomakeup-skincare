@@ -29,7 +29,7 @@ import {
 import { acceptMakeup, type OverlapWarning } from "@/server/flows/makeup";
 import { isGalleryKind, MAX_MEDIA_CAPTION, MAX_MEDIA_TITLE } from "@/lib/domain/siteMedia";
 import { moveSiteMedia, setGalleryEnabled, updateSiteMediaInfo } from "@/server/siteMedia";
-import { addGoogleReview, deleteReview, setGoogleReviewsUrl, setReviewStatus } from "@/server/reviews";
+import { addGoogleReview, deleteReview, importGoogleReviews, setGoogleReviewsUrl, setReviewStatus } from "@/server/reviews";
 import type { GoogleReviewInput } from "@/lib/domain/reviews";
 import { createAdminBooking } from "@/server/flows/manualBooking";
 import { updatePatient, type PatientInput } from "@/server/flows/patients";
@@ -279,6 +279,10 @@ export async function addGoogleReviewAction(input: GoogleReviewInput) {
   return admin(async () => {
     await addGoogleReview(input);
   });
+}
+
+export async function importGoogleReviewsAction() {
+  return admin(() => importGoogleReviews());
 }
 
 export async function setGoogleReviewsUrlAction(url: string) {

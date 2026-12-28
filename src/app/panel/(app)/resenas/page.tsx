@@ -5,7 +5,8 @@ import { REVIEW_LINE_LABEL, type ReviewStatus } from "@/lib/domain/reviews";
 import { fmtDateTimeLong } from "@/lib/domain/time";
 import { requireAdmin } from "@/server/auth";
 import { getReviewSettings, listReviews } from "@/server/reviews";
-import { GoogleReviewForm, GoogleUrlForm, ReviewActions } from "./ReviewActions";
+import { GOOGLE_REVIEWS_IMPORT } from "@/lib/domain/googleReviewsImport";
+import { GoogleImport, GoogleReviewForm, GoogleUrlForm, ReviewActions } from "./ReviewActions";
 
 export const metadata = { title: "Reseñas" };
 
@@ -30,6 +31,16 @@ export default async function ResenasPanelPage({ searchParams }: PageProps<"/pan
         Las clientas dejan su reseña desde la web (<strong>Reseñas</strong>, en el pie de página). Ninguna se publica hasta que la aprobás. Podés
         ocultar una publicada cuando quieras.
       </p>
+      {!settings.googleImportedAt && (
+        <Card className="space-y-3 border-rosewood bg-paper">
+          <h2 className="font-display text-2xl font-medium">Tus reseñas de Google, listas</h2>
+          <p className="text-sm leading-relaxed text-muted">
+            Ya están transcriptas {GOOGLE_REVIEWS_IMPORT.length} reseñas de tu perfil de Google, tal cual las escribieron tus clientas. Al publicarlas
+            aparecen en la web con la marca «Google». Después podés ocultar o borrar las que quieras.
+          </p>
+          <GoogleImport count={GOOGLE_REVIEWS_IMPORT.length} />
+        </Card>
+      )}
       <nav className="flex gap-1 overflow-x-auto text-sm" aria-label="Estado">
         {TABS.map((t) => (
           <Link

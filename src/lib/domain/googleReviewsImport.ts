@@ -1,0 +1,365 @@
+// Reseñas del perfil de Google de Thalia, copiadas tal cual (ortografía y emojis originales)
+// del PDF capturado el 27/12/2026, de la más reciente a la más antigua. Se publican una sola
+// vez desde Panel → Reseñas → «Importar»; después cada una se puede ocultar o borrar.
+// Google muestra fechas relativas («hace 8 meses»): la fecha se calcula desde la captura.
+
+export const GOOGLE_IMPORT_CAPTURED_AT = "2026-12-27T12:00:00-03:00";
+
+export type GoogleImportReview = { key: string; name: string; rating: number; ago: string; text: string };
+
+export const GOOGLE_REVIEWS_IMPORT: GoogleImportReview[] = [
+  {
+    key: "01-moldea-textil",
+    name: "moldea textil",
+    rating: 5,
+    ago: "2 semanas atrás",
+    text: "Elegí a Thalía para mi casamiento y fue la mejor decisión. Yo no tenía muy claro qué estilo buscar para el pelo y el maquillaje, pero ella me guió con muchísima paciencia y criterio. Hicimos dos sesiones previas en su consultorio —que es divino y súper acogedor— para preparar la piel, y además me armó una rutina con productos ideales para mí. El día de la boda me sentí como una princesa y el peinado me quedó tan impecable que ni me lo quería sacar. Destaco no solo su profesionalismo, sino su calidez y empatía. Como yo misma suelo leer reseñas acá antes de elegir un servicio, dejo mi granito de arena para recomendarla al 100 %. Gracias, Thali! — Amorina.",
+  },
+  {
+    key: "02-rocio-ramirez",
+    name: "Rocio Ramirez",
+    rating: 5,
+    ago: "2 semanas atrás",
+    text: "El maquillaje de Thali es todo lo que está bien! ✨️💗",
+  },
+  {
+    key: "03-maria-laura-taraborrelli",
+    name: "Maria Laura Taraborrelli",
+    rating: 5,
+    ago: "2 semanas atrás",
+    text: "Hermoso tu trabajo y profesionalidad. Divina Thalia gracias 🫶",
+  },
+  {
+    key: "04-cecilia-gutierrez",
+    name: "Cecilia Gutiérrez",
+    rating: 5,
+    ago: "2 semanas atrás",
+    text: "ES LO LAS BUENO Q HAY EN LIMPIEZA FACIAL Y TRATAMIENTO PARA LA PIEL !!!RECOMENDABLE AL 100%",
+  },
+  { key: "05-lara-rojas", name: "LARA ROJAS", rating: 5, ago: "2 semanas atrás", text: "Excelencia total Amén este makeup 🙌🏻😍🙌🏻" },
+  {
+    key: "06-lourdes-sasvari",
+    name: "Lourdes Sasvari",
+    rating: 5,
+    ago: "2 semanas atrás",
+    text: "Supeeerr recomendable , salís diosisima ! 🫶🏻 la atención un mil !!!",
+  },
+  {
+    key: "07-yarmelis-oropeza",
+    name: "yarmelis oropeza",
+    rating: 5,
+    ago: "2 semanas atrás",
+    text: "Super Genia, hice varias sesiones de limpieza con ella y me encantaron ademas de todo lo que me enseño para el cuidado..Ya varios de mi familia han pasado por sus manos 🤗🩷",
+  },
+  {
+    key: "08-eva-icikson",
+    name: "Eva Icikson",
+    rating: 5,
+    ago: "Hace un mes",
+    text: "Recomiendo a Thalía 100%, su atención y dedicación es impecable. Es una excelente profesional y sabe muchísimo. Lamentable no vivo en Buenos Aires pero cada vez que vengo me agendo un turno con ella. ❣️🌟",
+  },
+  {
+    key: "09-jessica-munoz",
+    name: "Jessica Muñoz",
+    rating: 5,
+    ago: "Hace 4 meses",
+    text: "Thali es lo mas! Excelente asesoramiento, atención y resultados.. tengo una leve rosácea y mi piel mejoró muchísimo, ella está en cada detalle y te ayuda siempre! Tiene 2 michi ayudantes que te vienen a ronronear y te hacen relajar aún más (son las mejores 🤭)",
+  },
+  {
+    key: "10-maca-alvarez",
+    name: "Maca Alvarez",
+    rating: 5,
+    ago: "Hace 4 meses",
+    text: "Ya tuve dos sesiones con thali, más allá de que es una Genia y una gran profesional (te explica todo lo que te hace, se preocupa por entender tu piel y tus necesidades) tiene una gran calidad humana. Vas contenta de que te toca un turno con ella. La recomiendo al 100% no se pierdan la experiencia",
+  },
+  {
+    key: "11-luciana-targise",
+    name: "Luciana Targise",
+    rating: 5,
+    ago: "Hace 4 meses",
+    text: "Hicimos maquillaje y peinado para cumple de 15 , y fotos .Divina súper profesional y dura el peinado y maquillaje todaaa la fiesta impecable .Gracias Thalia x acompañarnos en este momento tan especial…súper",
+  },
+  {
+    key: "12-rocio-segal",
+    name: "Rocio Segal",
+    rating: 5,
+    ago: "Hace 5 meses",
+    text: "El famoso “fui buscando cobre y encontré oro” Thalía es una excelente profesional , el estudio está impecable y es super acogedor. Como si un buen servicio de cosmetologia no fuera suficiente, también acompaña la sesión con masajes por lo cual invita a la relajación total! Hace 3 meses que la elijo para mi limpieza mensual y lo seguiré haciendo!",
+  },
+  {
+    key: "13-jazmin-guiance",
+    name: "Jazmin Guiance",
+    rating: 5,
+    ago: "Hace 8 meses",
+    text: "Es espectacular todos los trabajos que hace, la mejor atención, se procupa por la comodidad de la que atiende. Trabajo perfecto. La super recomiendo. ❤️",
+  },
+  {
+    key: "14-valentina-rosa",
+    name: "Valentina Rosa",
+    rating: 5,
+    ago: "Hace 8 meses",
+    text: "La conocí a Thali por una gift card que me regalaron amigas hace un año y desde ahí no dejé de ir, he probado muchisimas profesionales y nadie me atendió como ella, desde el asesoramiento, hasta el espacio cuidado y tiempo que se toma con cada paciente, es un 10/10. La super recomiendo.",
+  },
+  {
+    key: "15-andrea-karam",
+    name: "Andrea Karam",
+    rating: 5,
+    ago: "Hace 8 meses",
+    text: "Servicio 100% recomendable!!! Thalía super profesional y con una energía hermosa, me realizó peinado y maquillaje! Quedo tal cual todo lo que le pedí, me duró toda la noche impecable hasta el labial, todo intacto post fiesta.. además tengo que mencionar que soy súper alérgica, pero trabaja con productos de muy buena calidad por lo que mi piel estuvo intacta y cuidada en todo momento!!! La volvería a elegir para cada evento al que tenga que asistir sin dudarlo!!!!!!",
+  },
+  {
+    key: "16-brenda-medeiros",
+    name: "brenda medeiros",
+    rating: 5,
+    ago: "Hace 8 meses",
+    text: "Excelente profesional! Súper atenta en cuanto al cuidado de la piel y el maquillaje. No sabía que hacerme ya que no suelo maquillarme tanto y me ayudo que se sienta natural y no cargado como quería. El peinado fue de dioses! Baile toda la noche en el casamiento y no se me desarmó en ningún momento! Volvería sin dudas a confiar en ella para próximos eventos! 🫶🏽🤍",
+  },
+  {
+    key: "17-gabriela-torres",
+    name: "Gabriela Torres",
+    rating: 5,
+    ago: "Hace 10 meses",
+    text: "Thalía es una excelente profesional y persona. La conocí por sus servicios de cosmetología pero también hace maquillajes, cejas y peinados para eventos. Siempre te recibe con la mejor energía y consulta tus antecedentes antes de hacer un tratamiento. La camilla tiene un sistema masajeador que es increíble para relajarse. La super recomiendo!! Te vas de su estudio siempre brillando!",
+  },
+  {
+    key: "18-maria-belen-perez",
+    name: "Maria Belen Perez",
+    rating: 5,
+    ago: "Hace 10 meses",
+    text: "Thalia realizo mi peinado para el dia de mi boda. Sin dudas ella es una excelente profesional! Es muy atenta, cuidadosa y detallista! Estoy muy conforme con su trabajo y con la experiencia en si: la prueba de peinado y el peinado el dia del civil. Durante la prueba me mostró distintas opciones y supo interpretar a la perfección lo que yo quería. Me senti muy bien y estoy feliz con el resultado final. El peinado me duró muchisimo tiempo! Además ofrece maquillaje y tratamientos faciales. Super completo! Trabaja con productos de excelente calidad. La recomiendo y seguramente volveré!",
+  },
+  {
+    key: "19-susana-acevedo",
+    name: "Susana Acevedo",
+    rating: 5,
+    ago: "Hace 10 meses",
+    text: "Super profesional, cosmeticos de primeras marcas, cordial, amena y excelente en asesoria en cuanto a tipo de maquillaje y peinado acorde a la vestimenta y al evento. La recomiendo con absoluta seguridad por que es una profesional preparada en todo lo que hace.",
+  },
+  {
+    key: "20-barbara-iglesias",
+    name: "Bárbara Iglesias",
+    rating: 5,
+    ago: "Hace 11 meses",
+    text: "Excelente experiencia. Thalía es super profesional, puntual y detallista. Me encantó el maquillaje! duró perfecto y me sentí cómoda todo el tiempo. Sin dudas la volvería a elegir ♥️",
+  },
+  {
+    key: "21-nora-catoira",
+    name: "Nora Catoira",
+    rating: 5,
+    ago: "Hace 11 meses",
+    text: "Un cálido espacio guiado por su anfitriona que con su atención y dedicación logra lo mejor de vos ! super recomendable ! una experiencia maravillosa!!",
+  },
+  {
+    key: "22-sheina-maleh",
+    name: "Sheina Maleh",
+    rating: 5,
+    ago: "Hace un año",
+    text: "Super dulce! Muy prolija y atenta a los comentarios para que la clients este 100% conforme!",
+  },
+  {
+    key: "23-vanesa-delgadino",
+    name: "Vanesa Delgadino",
+    rating: 5,
+    ago: "Hace un año",
+    text: "El trabajo de Thalia es impecable, es detallista, tiene muy buen gusto y manejo de interpretar lo que quiere la clienta. Me hice dos maquillajes para eventos muy distintos y cada maquillaje fue acorde a la ocasión y mis preferencias. La super recomiendo!!",
+  },
+  {
+    key: "24-stella-garcia",
+    name: "Stella Garcia",
+    rating: 5,
+    ago: "Hace un año",
+    text: "Si buscás una profesional en maquillaje y peinado, no lo dudes, es ella! Por su paciencia, dedicación y profesionalismo! Gracias genia! 😘",
+  },
+  { key: "25-maria-cantos", name: "Maria Cantos", rating: 5, ago: "Hace un año", text: "Recomiendo muy buena maquilladora peinadora muy dulce" },
+  { key: "26-nereida-aleman", name: "Nereida Aleman", rating: 5, ago: "Hace un año", text: "Me encanta, excelente atención 😊" },
+  {
+    key: "27-jimena-dalo",
+    name: "Jimena Dalo",
+    rating: 5,
+    ago: "Hace un año",
+    text: "Thali, nos encantó el trabajo! Fuiste súper dedicada y buscaste lo que nos quería mejor a cada una. Me encantó como quedó el maquillaje y me duró toda la noche, con llanto y todo 🙌 Gracias🙌💖💖",
+  },
+  {
+    key: "28-pauli-trepiana",
+    name: "pauli trepiana",
+    rating: 5,
+    ago: "Hace un año",
+    text: "Thalía una genia.Nos maquilló y peinó para el 15 de mí hija. Todo excelente. La recomiendo 100%",
+  },
+  {
+    key: "29-luisana-melgar",
+    name: "Luisana Melgar",
+    rating: 5,
+    ago: "Hace un año",
+    text: "Mi experiencia con Thali fue la mejor, muy amorosa, te hace todo tal cual vos lo queres, buena onda todo, ame y la contrataría otra vez 💕",
+  },
+  {
+    key: "30-naara-villa",
+    name: "Naara Villa",
+    rating: 5,
+    ago: "Hace un año",
+    text: "Increíble !!! Nos dejó hermosas para el 15 de mi hija ! Y nos duroooo todo el evento ! Un verdadero éxito encontrarte Tali!! Voy por mi limpieza facial en breve 🫶🏻🫶🏻🫶🏻",
+  },
+  {
+    key: "31-susana-melgar",
+    name: "Susana Melgar",
+    rating: 5,
+    ago: "Hace un año",
+    text: "Una genia … La atención la buena vibra, su paciencia y tranquilidad que me dio en ese momento no tiene precio La dejo a mi hija hermosa y a mi también gracias Thalía . SOS una excelente maquilladora y el peinado q me hiciste me encantó ❤️🥰 Muy buena vibra siempre y que vengan más éxitos 💋💋🫶👏",
+  },
+  {
+    key: "32-maribel-diaz",
+    name: "Maribel DiaZ",
+    rating: 5,
+    ago: "Hace un año",
+    text: "Thalia es una genia y una gran profesional, excelente trabajo, muy dedicada . Amamos como maquillo mi hermana en sus 15. Muchas gracias. 😊 ❤️",
+  },
+  { key: "33-benjamin-di-tella", name: "Benjamin Di Tella", rating: 5, ago: "Hace un año", text: "Nunca me senti tan hermose. Una artista." },
+  {
+    key: "34-emm-z",
+    name: "Emm Z.",
+    rating: 5,
+    ago: "Hace un año",
+    text: "Thalia es una gran profesional. Carismática y detallista, no se le escapa ninguna arista de su trabajo. Además, súper divertido trabajar con ella, hace de tu día más importante, una experiencia divina desde el inicio. Cómo cosmetóloga, es excelente y sabe lo que hace. Magia, brillos y saber. Sin dudas, voy a seguir yendo",
+  },
+  {
+    key: "35-laura-montes",
+    name: "Laura Montes",
+    rating: 5,
+    ago: "Hace un año",
+    text: "Thalia es la mejor.! Me encanta maquillarme con ella para cada evento que tengo, siempre me duran toda la noche. Usa productos increíbles y su trabajo es súper prolijo. Más que recomendable.!",
+  },
+  { key: "36-julieta-ibanez", name: "Julieta Ibañez", rating: 5, ago: "Hace un año", text: "Excelente atención y profesionalismo ❤️" },
+  {
+    key: "37-liz-gonzalez",
+    name: "Liz Gonzalez",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Atenderse con Thali es garantía de confianza que vas a salir con un skincare super profesional, quedás en las mejores manos 💆🏼‍♀️✨️ con un asesoramiento personalizado y las mejores recomendaciones siempre. También brinda clases de Makeup para principiante y profesional, una Genia !",
+  },
+  {
+    key: "38-fabiola-duran",
+    name: "Fabiola Duran",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Me hizo sentir como una reina,me explicó todo a detalle. La verdad muy linda experiencia y volveré ❤️❤️",
+  },
+  {
+    key: "39-nayla-dominguez",
+    name: "Nayla Dominguez",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Desde que llegas hasta que te vas, todo es perfecto y cuidado. La atención personalizada, las consultas sobre tus cuidados de la piel, la asesoría. Todo pensado para la relajación y el disfrute.",
+  },
+  {
+    key: "40-grecia-marin",
+    name: "Grecia Marin",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Excelente servicio.. Fui atendida por Thalia y quedé encantada, su profesionalismo, conocimiento y dedicación hacen que la experiencia sea maravillosa..",
+  },
+  {
+    key: "41-fiorella-botti",
+    name: "Fiorella Botti",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Thalii!!⭐️, hermoso el maquillaje y peinado q me hiciste para mis 15!!, su atención 10 de 10, es un amor total🤍",
+  },
+  {
+    key: "42-luisanna-giorgetti",
+    name: "Luisanna Giorgetti",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Thali es una genia! Te explica todo con mucha paciencia y dedicación. Sus manos son mágicas! Desde limpiezas hasta laminado de cejas o maquillaje, siempre hace todo con amor y es súper perfeccionista en su trabajo ❤️",
+  },
+  {
+    key: "43-gabs-torres",
+    name: "Gabs Torres",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Thali es buenisima en todo lo que hace, tiene mucha dedicación y sabe un montón. Me hice una limpieza profunda con peeling y me dejó la piel increíble. Super recomiendo",
+  },
+  {
+    key: "44-camila-testa",
+    name: "Camila Testa",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Thali es un amor, me maquillo en varias oportunidades, es muy prolija y detallista ❤️",
+  },
+  {
+    key: "45-constanza-ricci",
+    name: "Constanza Ricci",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Una genia Thali! Tanto en maquillaje como en cosmetología. El lugar es tal cual se ve en las fotos, hermoso y super limpio",
+  },
+  {
+    key: "46-belen-lopez",
+    name: "Belén López",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Fui a hacerme una limpieza facial, me encantó el resultado y el trato. La cosmetologa es recibida de la UBA y te explica con detalle todo sobre la piel, recomiendo",
+  },
+  {
+    key: "47-cinthia-lovera",
+    name: "Cinthia Lovera",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Thalia es una profesional con todas las letras, cuando te explica lo que necesita tu piel, se hace muy facil de entenderla, y mas alla de eso trabaja hermoso, tanto en el maquillaje como en cosmetologia, 100% recomendable",
+  },
+  {
+    key: "48-victoria-kustermann",
+    name: "Victoria Kustermann",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "El tiempo y el amor que dedica nunca lo encontré en otro lugar! Amo ir a lo de thalia porque de verdad que te vas con la piel increible",
+  },
+  {
+    key: "49-mel-zerda",
+    name: "Mel Zerda",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Me encanta el espacio y Thalia es una gran profesional! Súper recomendable todos los tratamientos y la dedicación que le pone. Ame el perfilado de cejas la verdad soy bastante hincha con el asunto y ella me escucho y tuvo paciencia en el proceso",
+  },
+  {
+    key: "50-vicky-garcia",
+    name: "Vicky Garcia",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Mi experiencia fue y es 1000/10 La manera de trabajar , el cuidado , la paciencia, todo! Me maquillo cuando me case y luego para un evento. Les dejo de cuando me case para que vean como transforma todo.",
+  },
+  {
+    key: "51-sol-canelas",
+    name: "Sol Canelas",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Atenderse con Thalia es lo más 🧡😭 Es súper dedicada y atenta! Te recibe con una merienda y se acuerda de todos los detalles. El servicio es excelente y sumada la charla se pasan las horas volando 🫶🏼",
+  },
+  {
+    key: "52-leticia-duarte",
+    name: "Leticia Duarte",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "Mi experiencia la mejor 10 de 10 hace un año que me atiendo con thalia y no la cambio por nada ...brinda excelente servicios y muy buen precio a parte es un amor de persona",
+  },
+  {
+    key: "53-analia-belen-chavez-prado",
+    name: "Analía Belén Chávez Prado",
+    rating: 5,
+    ago: "Hace 2 años",
+    text: "La mejor, súper recomendable 💝☺️",
+  },
+];
+
+/** Fecha aproximada a partir del «hace…» de Google, contada desde la captura. */
+export function agoToDate(ago: string, capturedAt = new Date(GOOGLE_IMPORT_CAPTURED_AT)): Date {
+  const d = new Date(capturedAt);
+  const s = ago.toLowerCase();
+  const n = /(\d+)/.exec(s)?.[1];
+  const qty = n ? Number(n) : 1;
+  if (s.includes("semana")) d.setDate(d.getDate() - 7 * qty);
+  else if (s.includes("día") || s.includes("dia")) d.setDate(d.getDate() - qty);
+  else if (s.includes("mes")) d.setMonth(d.getMonth() - qty);
+  else if (s.includes("año")) d.setFullYear(d.getFullYear() - qty);
+  return d;
+}
