@@ -78,7 +78,7 @@ export default async function MaquillajePage() {
                     .map((s) => (
                       <li key={s.id} className="border-t border-champagne/20 py-3">
                         <div className="flex items-baseline justify-between gap-3">
-                          <span className="text-[#f2e2de]">{s.name}</span>
+                          <span className="text-[#eee2de]">{s.name}</span>
                           <span className="shrink-0 font-semibold tabular-nums text-ivory">{formatARS(s.price)}</span>
                         </div>
                         {s.includesTrial && <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.14em] text-champagne">Incluye prueba</span>}
