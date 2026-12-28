@@ -27,7 +27,7 @@ export function ReviewForm() {
           ¡Gracias por tu <em>reseña</em>!
         </p>
         <p className="mx-auto max-w-sm text-[15px] leading-relaxed text-muted">
-          Thalia la va a leer y, cuando la apruebe, aparece publicada en la web.
+          La voy a leer con mucho cariño y, apenas la apruebe, aparece publicada en la web.
         </p>
       </div>
     );
@@ -120,7 +120,7 @@ export function ReviewForm() {
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
         />
-        <span>Acepto que Thalia publique mi reseña en su web con el nombre que escribí.</span>
+        <span>Acepto que publiques mi reseña en tu web con el nombre que escribí.</span>
       </label>
 
       {error && <Alert tone="danger">{error}</Alert>}

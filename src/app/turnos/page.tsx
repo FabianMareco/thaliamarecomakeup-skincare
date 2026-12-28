@@ -12,7 +12,7 @@ import { getGallerySettings, listSiteMedia } from "@/server/siteMedia";
 import { GalleryStrip } from "@/components/GalleryStrip";
 import { ReviewsWall } from "@/components/Reviews";
 import { toPublicReview } from "@/lib/domain/reviews";
-import { getReviewSettings, publicReviews } from "@/server/reviews";
+import { ensureGoogleReviewsImported, getReviewSettings, publicReviews } from "@/server/reviews";
 
 export const metadata: Metadata = {
   title: "Reservá tu turno",
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TurnosPage() {
+  await ensureGoogleReviewsImported();
   const [tenant, skincare, makeup, media, gallerySettings, reviews, reviewSettings] = await Promise.all([
     getTenant(),
     listServices({ line: "skincare", activeOnly: true }),
@@ -132,7 +133,7 @@ export default async function TurnosPage() {
                 Maquillaje <em>&amp; peinado</em>
               </>
             }
-            text="Para novias, quinceañeras, eventos y producciones. Contanos la fecha y Thalia te confirma si la tiene disponible."
+            text="Para novias, quinceañeras, eventos y producciones. Contame la fecha y te confirmo si la tengo disponible."
             cta="Solicitar fecha"
             image="/images/turnos/maquillaje-y-peinado.jpg"
           />
@@ -192,7 +193,7 @@ export default async function TurnosPage() {
               Regalá una <em className="text-champagne!">experiencia</em>
             </h2>
             <p className="max-w-md text-[15px] leading-relaxed text-champagne/90">
-              Un tratamiento facial o un maquillaje para una amiga, tu mamá o alguien especial. Lo armás en un minuto y Thalia te manda la tarjeta.
+              Un tratamiento facial o un maquillaje para una amiga, tu mamá o alguien especial. Lo armás en un minuto y te mando la tarjeta.
             </p>
           </div>
           <Link

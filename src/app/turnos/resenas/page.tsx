@@ -3,7 +3,7 @@ import { Container } from "@/components/editorial";
 import { GoogleLink, Stars } from "@/components/Reviews";
 import { PageTitle } from "@/components/ui";
 import { averageRating, toPublicReview } from "@/lib/domain/reviews";
-import { getReviewSettings, publicReviews } from "@/server/reviews";
+import { ensureGoogleReviewsImported, getReviewSettings, publicReviews } from "@/server/reviews";
 import { ReviewForm } from "./ReviewForm";
 import { ReviewsGrid } from "./ReviewsGrid";
 
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ResenasPage() {
+  await ensureGoogleReviewsImported();
   const [reviews, settings] = await Promise.all([publicReviews(500), getReviewSettings()]);
   const avg = reviews.length >= 3 ? averageRating(reviews) : null;
   return (
@@ -22,7 +23,7 @@ export default async function ResenasPage() {
         eyebrow="Reseñas"
         title={
           <>
-            Lo que dicen <em>las clientas</em>
+            Lo que dicen <em>mis clientas</em>
           </>
         }
       >
@@ -34,7 +35,7 @@ export default async function ResenasPage() {
             </span>
           </span>
         ) : (
-          "Opiniones reales de personas que se atendieron en el estudio."
+          "Opiniones reales de personas que se atendieron conmigo."
         )}
       </PageTitle>
 
@@ -58,8 +59,8 @@ export default async function ResenasPage() {
             ¿Querés dejar <em>tu reseña</em>?
           </h2>
           <p className="text-[15px] leading-relaxed text-muted">
-            Si te atendiste con Thalia, contanos tu experiencia. Recomendar su trabajo ayuda a que más personas la conozcan. Las reseñas se publican
-            después de que Thalia las lee.
+            ¿Te atendiste conmigo? Contame cómo fue tu experiencia. Tu recomendación me ayuda muchísimo a que más personas me conozcan. Leo cada
+            reseña antes de publicarla.
           </p>
         </div>
         <div className="rounded-[4px] border border-line bg-paper p-6 sm:p-9">

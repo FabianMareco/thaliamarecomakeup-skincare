@@ -37,10 +37,10 @@ export default async function RegalarPage() {
         </PageTitle>
         <ol className="space-y-5 border-t border-line pt-8">
           {[
-            ["Elegís el regalo", "Un servicio puntual, o dejás que Thalia recomiende el ideal."],
-            ["Lo pedís por WhatsApp", "Se abre el chat con tu pedido listo. Thalia te pasa el pago y los detalles."],
+            ["Elegís el regalo", "Un servicio puntual, o dejás que te recomiende el ideal."],
+            ["Lo pedís por WhatsApp", "Se abre el chat con tu pedido listo y te paso el pago y los detalles."],
             ["Recibís la tarjeta", "Digital para mandar por WhatsApp, o impresa para entregar en mano."],
-            ["La persona reserva", "Escribe a Thalia con su tarjeta y elige el día que le quede cómodo."],
+            ["La persona reserva", "Me escribe con su tarjeta y elige el día que le quede cómodo."],
           ].map(([t, d], i) => (
             <li key={t} className="flex gap-4">
               <span className="font-display text-3xl leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>

@@ -41,7 +41,7 @@ export function GiftForm({ options, whatsapp }: { options: GiftOption[]; whatsap
     >
       <Field label="¿Qué querés regalar?" htmlFor="g-service">
         <Select id="g-service" value={f.service} onChange={set("service")}>
-          <option value="">Que Thalia me recomiende</option>
+          <option value="">Quiero que me recomiendes</option>
           {groups.map((g) => (
             <optgroup key={g} label={g}>
               {options
@@ -91,7 +91,7 @@ export function GiftForm({ options, whatsapp }: { options: GiftOption[]; whatsap
         Enviar pedido por WhatsApp <span aria-hidden>→</span>
       </button>
       <p className="text-center text-xs leading-relaxed text-muted">
-        Se abre WhatsApp con tu pedido listo. Thalia te responde con el pago y la tarjeta de regalo. No se cobra nada desde esta página.
+        Se abre WhatsApp con tu pedido listo. Te respondo con el pago y la tarjeta de regalo. No se cobra nada desde esta página.
       </p>
     </form>
   );

@@ -127,3 +127,17 @@ export async function importGoogleReviews(now = new Date()): Promise<number> {
     return GOOGLE_REVIEWS_IMPORT.length;
   });
 }
+
+/**
+ * Publica las reseñas de Google la primera vez que alguien abre la web, sin esperar a
+ * que Thalia toque el botón. Si ya se importaron, no hace nada (una lectura). Si dos
+ * visitas llegan a la vez, la transacción deja pasar a una sola.
+ */
+export async function ensureGoogleReviewsImported(): Promise<void> {
+  if ((await getReviewSettings()).googleImportedAt) return;
+  try {
+    await importGoogleReviews();
+  } catch (e) {
+    if (!(e instanceof UserError)) throw e;
+  }
+}
