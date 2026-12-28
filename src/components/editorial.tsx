@@ -5,6 +5,9 @@ import { cx } from "./ui";
 
 // Piezas editoriales del sitio público: encabezado, pie, contenedor y espacios para fotos.
 
+/** La web sale el 1/1/2027: el © nunca muestra un año anterior, y después sigue al año en curso. */
+const LAUNCH_YEAR = 2027;
+
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cx("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>{children}</div>;
 }
@@ -98,7 +101,7 @@ export function SiteFooter({ name, zone, whatsapp }: { name: string; zone: strin
         </div>
         {/* Firma del sitio */}
         <div className="mt-6 flex flex-col gap-2 border-t border-line pt-5 text-[12px] leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Thalia Mareco. Todos los derechos reservados.</p>
+          <p>© {Math.max(new Date().getFullYear(), LAUNCH_YEAR)} Thalia Mareco. Todos los derechos reservados.</p>
           <p>
             Desarrollado por{" "}
             <a
