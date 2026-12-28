@@ -120,12 +120,17 @@ export type HistoryEntry = {
   note?: string;
 };
 
+export type MakeupAddition = { serviceId: string; name: string; price: number; quantity: number };
+
 export type MakeupDetails = {
   eventDate: string;
   readyByTime: string;
   location: "studio" | "home";
   homeAddress?: string;
+  /** Personas con el servicio principal. */
   peopleCount: number;
+  /** Otras personas con otro servicio (por ejemplo, la mamá de la novia con un maquillaje social). */
+  additions?: MakeupAddition[];
   comments?: string;
   preferredTrialDate?: string;
   finalPrice?: number;

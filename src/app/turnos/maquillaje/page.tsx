@@ -4,7 +4,7 @@ import { WhatsAppButton } from "@/components/site";
 import { WA_MESSAGES } from "@/lib/domain/whatsappMessages";
 import { cx } from "@/components/ui";
 import { MAKEUP_CATEGORIES, MAKEUP_SERVICES_NOTE } from "@/lib/domain/defaults";
-import { formatARS, makeupGroupPrice } from "@/lib/domain/money";
+import { formatARS } from "@/lib/domain/money";
 import { GalleryStrip } from "@/components/GalleryStrip";
 import { galleryItems } from "@/lib/domain/siteMedia";
 import { arDateStr } from "@/lib/domain/time";
@@ -97,10 +97,9 @@ export default async function MaquillajePage() {
           </div>
           <div className="space-y-2">
             <p>
-              Si se preparan varias personas (por ejemplo, la quinceañera con su mamá o la novia con sus damas), el precio se multiplica por la
-              cantidad
-              {services[0] ? `: 3 personas con un servicio de ${formatARS(services[0].price)} son ${formatARS(makeupGroupPrice(services[0].price, 3))}` : ""}. En
-              el formulario ves la cuenta antes de enviar.
+              Si se preparan varias personas, cada una va con su servicio y su precio: por ejemplo, la novia con su combo de Novias y la mamá
+              con un maquillaje de Sociales y eventos. En el formulario sumás cada servicio con su cantidad de personas y ves la cuenta
+              completa antes de enviar.
             </p>
             <p>{MAKEUP_SERVICES_NOTE}</p>
           </div>

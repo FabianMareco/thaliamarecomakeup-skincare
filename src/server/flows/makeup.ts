@@ -3,7 +3,7 @@ import { eventInterval, findOverlapping, trialInterval, type Interval } from "@/
 import { normalizePhone } from "@/lib/domain/phone";
 import { arDateStr, arLocalToInstant, arTimeStr } from "@/lib/domain/time";
 import { ACTIVE_STATUSES, transition } from "@/lib/domain/transitions";
-import type { Booking } from "@/lib/domain/types";
+import type { Booking, MakeupAddition } from "@/lib/domain/types";
 import { acceptMakeupSchema, firstError, makeupRequestSchema, type AcceptMakeupInput, type MakeupRequestInput } from "@/lib/schemas";
 import { UserError } from "../errors";
 import { db } from "../firebase";
@@ -29,6 +29,12 @@ export async function createMakeupRequest(
   if (input.eventDate < arDateStr(now)) throw new UserError("La fecha del evento ya pasó.");
   const service = await getService(input.serviceId);
   if (!service || !service.active || service.line !== "makeup") throw new UserError("El servicio no está disponible.");
+  const additions: MakeupAddition[] = [];
+  for (const a of input.additions) {
+    const s = await getService(a.serviceId);
+    if (!s || !s.active || s.line !== "makeup") throw new UserError("Uno de los servicios que sumaste no está disponible.");
+    additions.push({ serviceId: s.id, name: s.name, price: s.price, quantity: a.quantity });
+  }
 
   const tenant = await loadTenant();
   const code = await uniqueBookingCode();
@@ -51,6 +57,7 @@ export async function createMakeupRequest(
         location: input.location,
         homeAddress: input.location === "home" ? input.homeAddress : undefined,
         peopleCount: input.peopleCount,
+        additions: additions.length > 0 ? additions : undefined,
         comments: input.comments || undefined,
         preferredTrialDate: service.includesTrial && input.preferredTrialDate ? input.preferredTrialDate : undefined,
       },

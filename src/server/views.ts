@@ -1,5 +1,5 @@
 import { clientOptions, refundDeadline, type ClientOptions } from "@/lib/domain/availability";
-import { bookingTotal, serviceLabel } from "@/lib/domain/money";
+import { bookingTotal, makeupLines, makeupPeople, serviceLabel, type MakeupLine } from "@/lib/domain/money";
 import type { Booking, BookingStatus, Line, Modality, Tenant } from "@/lib/domain/types";
 import { calendarLinks } from "./calendar";
 import { paymentMethodFor, type PaymentStartResult } from "./payments";
@@ -29,6 +29,8 @@ export type PublicBooking = {
     finalPrice?: number;
     travelFee?: number;
     peopleCount: number;
+    /** Detalle por servicio, cuando hay personas con servicios distintos. */
+    lines?: MakeupLine[];
   };
   depositAmount: number;
   depositStatus: Booking["deposit"]["status"];
@@ -56,7 +58,8 @@ function toPublic(b: Booking): PublicBooking {
       trialTime: b.makeup.trialTime,
       finalPrice: b.makeup.finalPrice,
       travelFee: b.makeup.travelFee,
-      peopleCount: b.makeup.peopleCount,
+      peopleCount: makeupPeople(makeupLines(b)),
+      lines: b.makeup.additions?.length ? makeupLines(b) : undefined,
     },
     depositAmount: b.deposit.amount,
     depositStatus: b.deposit.status,

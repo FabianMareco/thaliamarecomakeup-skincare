@@ -1,5 +1,5 @@
 import { refundDeadline } from "@/lib/domain/availability";
-import { bookingTotal, formatARS, serviceLabel } from "@/lib/domain/money";
+import { bookingTotal, formatARS, makeupLines, makeupLinesText, makeupPeople, serviceLabel } from "@/lib/domain/money";
 import { waLink } from "@/lib/domain/phone";
 import { fmtDateStrLong, fmtDateTimeLong } from "@/lib/domain/time";
 import type { Booking, Tenant } from "@/lib/domain/types";
@@ -43,7 +43,9 @@ export function bookingDetails(b: Booking, tenant: Tenant): string {
     if (b.makeup.startTime) lines.push(`*Inicio:* ${b.makeup.startTime} hs`);
     lines.push(`*Lista a las:* ${b.makeup.readyByTime} hs`);
     if (b.makeup.trialDate && b.makeup.trialTime) lines.push(`*Prueba:* ${capitalize(fmtDateStrLong(b.makeup.trialDate))}, ${b.makeup.trialTime} hs`);
-    if (b.makeup.peopleCount > 1) lines.push(`*Personas:* ${b.makeup.peopleCount}`);
+    const items = makeupLines(b);
+    if (items.length > 1) lines.push(`*Servicios:* ${makeupLinesText(items)}`);
+    if (makeupPeople(items) > 1) lines.push(`*Personas:* ${makeupPeople(items)}`);
   }
   const where = place(b, tenant, confirmed);
   if (where) lines.push(`*Lugar:* ${where}`);
