@@ -108,5 +108,8 @@ export async function runTick(now = new Date()): Promise<TickReport> {
   // pero así no se acumulan en la base).
   report.rateLimitsPurged = await purgeExpiredRateLimits(now);
 
+  // 6. Última ejecución, para el «Estado del sistema» del panel.
+  await cols.siteSettings().doc("cron").set({ lastRunAt: now }, { merge: true });
+
   return report;
 }

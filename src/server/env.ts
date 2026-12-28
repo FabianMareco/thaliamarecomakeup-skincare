@@ -1,4 +1,5 @@
 import "server-only";
+import { siteUrl } from "@/lib/site-url";
 
 // Variables de entorno del servidor (sección 15). Se leen en cada acceso para
 // que los tests puedan ajustarlas.
@@ -13,7 +14,7 @@ export const env = {
     return opt("TENANT_ID") ?? "thalia";
   },
   get baseUrl() {
-    return (opt("BASE_URL") ?? "http://localhost:3000").replace(/\/$/, "");
+    return siteUrl();
   },
   get adminUids(): string[] {
     return (opt("ADMIN_UIDS") ?? "")
