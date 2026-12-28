@@ -10,7 +10,9 @@ import { listServices } from "@/server/repo/services";
 import { getTenant } from "@/server/repo/tenant";
 import { getGallerySettings, listSiteMedia } from "@/server/siteMedia";
 import { GalleryStrip } from "@/components/GalleryStrip";
+import { AboutEyebrow, AboutVideo } from "@/components/AboutVideo";
 import { ReviewsWall } from "@/components/Reviews";
+import { ABOUT_TEXT } from "@/lib/domain/about";
 import { toPublicReview } from "@/lib/domain/reviews";
 import { ensureGoogleReviewsImported, getReviewSettings, publicReviews } from "@/server/reviews";
 
@@ -36,6 +38,7 @@ export default async function TurnosPage() {
     (g) => g.items.length > 0,
   );
   const photo = media.find((m) => m.kind === "portrait");
+  const avatar = gallerySettings.avatar ? media.find((m) => m.kind === "avatar") : undefined;
   const studio = media.filter((m) => m.kind === "studio");
   const [first, ...rest] = tenant.name.split(" ");
   const makeupKinds = new Set(makeup.map((s) => s.category)).size;
@@ -140,6 +143,28 @@ export default async function TurnosPage() {
         </div>
       </Container>
 
+      {/* Quién soy */}
+      <Container className="pt-16 sm:pt-20">
+        <div className="grid items-center gap-8 border border-line bg-paper p-6 sm:grid-cols-[220px_1fr] sm:gap-10 sm:p-10 lg:grid-cols-[260px_1fr]">
+          <AboutVideo className="mx-auto w-full max-w-[260px]" />
+          <div>
+            <AboutEyebrow avatar={avatar ? siteMediaUrl(avatar) : undefined}>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">Quién soy</p>
+              <h2 className="mt-3 font-display text-4xl font-medium leading-none sm:text-[44px]">
+                Hola, soy <em>Thalia</em>
+              </h2>
+            </AboutEyebrow>
+            <p className="mt-5 line-clamp-6 text-[16px] leading-relaxed text-muted sm:line-clamp-none">{ABOUT_TEXT}</p>
+            <Link
+              href="/turnos/sobre-mi"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-ink underline-offset-4 hover:text-accent hover:underline"
+            >
+              Conocé más sobre mí <span aria-hidden>→</span>
+            </Link>
+          </div>
+        </div>
+      </Container>
+
       {/* El estudio (solo con fotos reales subidas desde el panel). */}
       {studio.length > 0 && (
         <Container className="pt-16 sm:pt-20">
@@ -217,7 +242,7 @@ export default async function TurnosPage() {
             </Link>
           )}
         </div>
-        <ReviewsWall reviews={reviews.slice(0, 5).map(toPublicReview)} total={reviews.length} googleUrl={reviewSettings.googleUrl || undefined} />
+        <ReviewsWall reviews={reviews.map(toPublicReview)} total={reviews.length} googleUrl={reviewSettings.googleUrl || undefined} />
       </Container>
 
       {/* Políticas */}

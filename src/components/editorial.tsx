@@ -34,6 +34,9 @@ export function SiteHeader({ name }: { name: string }) {
           <Link href="/turnos/maquillaje" className="hidden py-3 transition-colors hover:text-accent sm:inline">
             Makeup
           </Link>
+          <Link href="/turnos/sobre-mi" className="hidden py-3 transition-colors hover:text-accent md:inline">
+            Sobre mí
+          </Link>
           <Link
             href="/turnos/estetica"
             className="inline-flex min-h-11 items-center rounded-[3px] bg-espresso px-4 text-ivory transition-colors hover:bg-espresso-soft sm:px-5"
@@ -66,6 +69,11 @@ export function SiteFooter({ name, zone, whatsapp }: { name: string; zone: strin
               <li>
                 <Link href="/turnos/maquillaje" className="inline-block py-1.5 hover:text-accent">
                   Maquillaje y peinado
+                </Link>
+              </li>
+              <li>
+                <Link href="/turnos/sobre-mi" className="inline-block py-1.5 hover:text-accent">
+                  Sobre mí
                 </Link>
               </li>
               <li>

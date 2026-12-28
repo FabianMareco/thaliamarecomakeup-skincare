@@ -1,15 +1,19 @@
 // Fotos propias del sitio que Thalia sube desde el panel (nunca fotos de stock).
 
-/** portrait: retrato de la portada · studio: el estudio · skincare/makeup: galería de trabajos y resultados. */
-export type SiteMediaKind = "portrait" | "studio" | "skincare" | "makeup";
+/** portrait: retrato de la portada · avatar: foto chiquita de «Quién soy» · studio: el estudio · skincare/makeup: galerías. */
+export type SiteMediaKind = "portrait" | "avatar" | "studio" | "skincare" | "makeup";
 export type GalleryKind = "skincare" | "makeup";
 
 export const GALLERY_KINDS: GalleryKind[] = ["skincare", "makeup"];
 
-export const SITE_MEDIA_LIMITS: Record<SiteMediaKind, number> = { portrait: 1, studio: 6, skincare: 30, makeup: 30 };
+export const SITE_MEDIA_LIMITS: Record<SiteMediaKind, number> = { portrait: 1, avatar: 1, studio: 6, skincare: 30, makeup: 30 };
 
 export const SITE_MEDIA_LABELS: Record<SiteMediaKind, { title: string; hint: string }> = {
   portrait: { title: "Tu retrato", hint: "Aparece en la portada. Vertical, con buena luz, idealmente de 1600 px de alto o más." },
+  avatar: {
+    title: "Tu foto de «Quién soy»",
+    hint: "Una foto tuya de cara, tipo retrato. Se muestra redonda junto a «Hola, soy Thalia», en la portada y en «Sobre mí».",
+  },
   studio: { title: "El estudio", hint: "Fotos del espacio, la camilla, los productos o un tratamiento en curso. Aparecen en la portada. Hasta 6." },
   skincare: {
     title: "Resultados · Skincare",
@@ -42,16 +46,23 @@ export type SiteMedia = {
   beforeVersion?: number;
 };
 
-/** Qué galerías se muestran en la web (las prende Thalia desde el panel). Apagadas por defecto. */
-export type GallerySettings = Record<GalleryKind, boolean>;
-export const DEFAULT_GALLERY_SETTINGS: GallerySettings = { skincare: false, makeup: false };
+/** Secciones con foto que Thalia prende o apaga desde el panel: las galerías y su foto de «Quién soy». */
+export type ToggleKind = GalleryKind | "avatar";
+
+/** Qué se muestra en la web. Todo apagado por defecto. */
+export type GallerySettings = Record<ToggleKind, boolean>;
+export const DEFAULT_GALLERY_SETTINGS: GallerySettings = { skincare: false, makeup: false, avatar: false };
 
 export function isSiteMediaKind(v: unknown): v is SiteMediaKind {
-  return v === "portrait" || v === "studio" || v === "skincare" || v === "makeup";
+  return v === "portrait" || v === "avatar" || v === "studio" || v === "skincare" || v === "makeup";
 }
 
 export function isGalleryKind(v: unknown): v is GalleryKind {
   return v === "skincare" || v === "makeup";
+}
+
+export function isToggleKind(v: unknown): v is ToggleKind {
+  return isGalleryKind(v) || v === "avatar";
 }
 
 /** Sufijo del archivo de la foto de «antes» (mismo id + sufijo). */

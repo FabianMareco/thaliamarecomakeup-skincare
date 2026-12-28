@@ -27,7 +27,7 @@ import {
   type ResendKind,
 } from "@/server/flows/admin";
 import { acceptMakeup, type OverlapWarning } from "@/server/flows/makeup";
-import { isGalleryKind, MAX_MEDIA_CAPTION, MAX_MEDIA_TITLE } from "@/lib/domain/siteMedia";
+import { isToggleKind, MAX_MEDIA_CAPTION, MAX_MEDIA_TITLE } from "@/lib/domain/siteMedia";
 import { moveSiteMedia, setGalleryEnabled, updateSiteMediaInfo } from "@/server/siteMedia";
 import { addGoogleReview, deleteReview, importGoogleReviews, setGoogleReviewsUrl, setReviewStatus } from "@/server/reviews";
 import type { GoogleReviewInput } from "@/lib/domain/reviews";
@@ -301,7 +301,7 @@ export async function deleteReviewAction(reviewId: string) {
 
 export async function setGalleryEnabledAction(kind: string, enabled: boolean) {
   return admin(async () => {
-    if (!isGalleryKind(kind)) throw new UserError("Sección inválida.");
+    if (!isToggleKind(kind)) throw new UserError("Sección inválida.");
     await setGalleryEnabled(kind, enabled === true);
   });
 }

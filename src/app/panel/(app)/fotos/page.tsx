@@ -9,6 +9,7 @@ export const metadata = { title: "Fotos del sitio" };
 
 const ALT: Record<SiteMediaKind, string> = {
   portrait: "Thalia Mareco",
+  avatar: "Thalia Mareco",
   studio: "Estudio de Thalia",
   skincare: "Resultado de un tratamiento facial",
   makeup: "Maquillaje realizado por Thalia",
@@ -61,6 +62,41 @@ export default async function FotosPage() {
           </Card>
         );
       })}
+
+      {/* Foto de «Quién soy» (habilitable) */}
+      {(() => {
+        const items = of("avatar");
+        const label = SITE_MEDIA_LABELS.avatar;
+        return (
+          <Card className="space-y-4">
+            <div>
+              <h2 className="font-display text-2xl font-medium">{label.title}</h2>
+              <p className="text-xs leading-relaxed text-muted">{label.hint}</p>
+            </div>
+            <GalleryToggle
+              kind="avatar"
+              enabled={settings.avatar}
+              count={items.length}
+              shownHint="Se ve redonda junto a «Hola, soy Thalia»."
+              emptyHint="Está habilitada, pero no se ve hasta que subas tu foto."
+            />
+            <div className="flex items-center gap-4">
+              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-line bg-sand">
+                {items[0] ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={siteMediaUrl(items[0])} alt={label.title} className="absolute inset-0 h-full w-full object-cover" />
+                ) : (
+                  <span className="absolute inset-0 flex items-center justify-center font-display text-2xl text-muted">TM</span>
+                )}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <PhotoUpload endpoint="/api/panel/fotos" fields={{ kind: "avatar", alt: ALT.avatar }} label={items[0] ? "Cambiar foto" : "Subir foto"} variant="primary" />
+                {items[0] && <PhotoDelete url={`/api/panel/fotos?id=${encodeURIComponent(items[0].id)}`} label="Borrar" />}
+              </div>
+            </div>
+          </Card>
+        );
+      })()}
 
       {/* Retrato y estudio */}
       {(["portrait", "studio"] as const).map((kind) => {

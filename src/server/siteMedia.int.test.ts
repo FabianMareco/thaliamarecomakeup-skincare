@@ -29,7 +29,7 @@ beforeEach(async () => {
 describe("galería de trabajos y resultados", () => {
   it("está apagada por defecto y solo se publica al habilitarla", async () => {
     await addSiteMedia("skincare", JPG, { alt: "x" });
-    expect(await getGallerySettings()).toEqual({ skincare: false, makeup: false });
+    expect(await getGallerySettings()).toEqual({ skincare: false, makeup: false, avatar: false });
     expect(await publicGallery("skincare")).toEqual([]);
     await setGalleryEnabled("skincare", true);
     expect(await publicGallery("skincare")).toHaveLength(1);
