@@ -12,7 +12,7 @@ import { getGallerySettings, listSiteMedia } from "@/server/siteMedia";
 import { GalleryStrip } from "@/components/GalleryStrip";
 import { ReviewsWall } from "@/components/Reviews";
 import { toPublicReview } from "@/lib/domain/reviews";
-import { getReviewSettings, publicReviews } from "@/server/reviews";
+import { ensureGoogleReviewsImported, getReviewSettings, publicReviews } from "@/server/reviews";
 
 export const metadata: Metadata = {
   title: "Reservá tu turno",
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TurnosPage() {
+  await ensureGoogleReviewsImported();
   const [tenant, skincare, makeup, media, gallerySettings, reviews, reviewSettings] = await Promise.all([
     getTenant(),
     listServices({ line: "skincare", activeOnly: true }),

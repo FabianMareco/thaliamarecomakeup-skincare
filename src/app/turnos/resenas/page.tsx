@@ -3,7 +3,7 @@ import { Container } from "@/components/editorial";
 import { GoogleLink, Stars } from "@/components/Reviews";
 import { PageTitle } from "@/components/ui";
 import { averageRating, toPublicReview } from "@/lib/domain/reviews";
-import { getReviewSettings, publicReviews } from "@/server/reviews";
+import { ensureGoogleReviewsImported, getReviewSettings, publicReviews } from "@/server/reviews";
 import { ReviewForm } from "./ReviewForm";
 import { ReviewsGrid } from "./ReviewsGrid";
 
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ResenasPage() {
+  await ensureGoogleReviewsImported();
   const [reviews, settings] = await Promise.all([publicReviews(500), getReviewSettings()]);
   const avg = reviews.length >= 3 ? averageRating(reviews) : null;
   return (

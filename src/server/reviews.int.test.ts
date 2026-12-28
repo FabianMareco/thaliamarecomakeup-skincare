@@ -7,6 +7,7 @@ import {
   createReview,
   deleteReview,
   getReviewSettings,
+  ensureGoogleReviewsImported,
   importGoogleReviews,
   listReviews,
   publicReviews,
@@ -105,5 +106,14 @@ describe("reseñas", () => {
     expect(agoToDate("Hace 4 meses", base).toISOString().slice(0, 10)).toBe("2026-08-27");
     expect(agoToDate("Hace un año", base).toISOString().slice(0, 10)).toBe("2025-12-27");
     expect(agoToDate("Hace 2 años", base).toISOString().slice(0, 10)).toBe("2024-12-27");
+  });
+
+  it("las publica solas la primera vez que se abre la web, una sola vez aunque lleguen visitas a la vez", async () => {
+    await Promise.all([ensureGoogleReviewsImported(), ensureGoogleReviewsImported(), ensureGoogleReviewsImported()]);
+    expect(await listReviews()).toHaveLength(53);
+    const one = (await publicReviews(100))[0];
+    await deleteReview(one.id);
+    await ensureGoogleReviewsImported();
+    expect(await listReviews()).toHaveLength(52);
   });
 });
