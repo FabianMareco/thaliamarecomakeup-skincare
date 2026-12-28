@@ -11,7 +11,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
 
   return (
     <html lang="es-AR">
-      <body style={{ margin: 0, minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#faf6f3", color: "#3b2f2f", fontFamily: "system-ui, sans-serif" }}>
+      <body style={{ margin: 0, minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f5f0e9", color: "#302724", fontFamily: "system-ui, sans-serif" }}>
         <title>Algo salió mal · Thalia Mareco</title>
         <main style={{ maxWidth: 420, padding: 24, textAlign: "center" }}>
           <h1 style={{ fontSize: 28, margin: "0 0 12px" }}>Algo salió mal</h1>

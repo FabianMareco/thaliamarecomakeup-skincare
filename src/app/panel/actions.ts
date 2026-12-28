@@ -27,6 +27,8 @@ import {
   type ResendKind,
 } from "@/server/flows/admin";
 import { acceptMakeup, type OverlapWarning } from "@/server/flows/makeup";
+import { isGalleryKind, MAX_MEDIA_CAPTION, MAX_MEDIA_TITLE } from "@/lib/domain/siteMedia";
+import { moveSiteMedia, setGalleryEnabled, updateSiteMediaInfo } from "@/server/siteMedia";
 import { createAdminBooking } from "@/server/flows/manualBooking";
 import { updatePatient, type PatientInput } from "@/server/flows/patients";
 import { closeDay, copyPreviousWeek, createSlot, deleteSlot, generateRange, saveWeeklyTemplate, updateSlot } from "@/server/flows/schedule";
@@ -224,8 +226,12 @@ const serviceSchema = z.object({
   line: z.enum(["skincare", "makeup"]),
   category: z.string().trim().min(1, "Indicá la categoría").max(60),
   name: z.string().trim().min(2, "Indicá el nombre").max(120),
-  description: z.string().trim().max(500).optional(),
-  badge: z.string().trim().max(40).optional(),
+  description: z.string().trim().max(1500, "La descripción puede tener hasta 1500 caracteres.").optional(),
+  badge: z
+    .string()
+    .trim()
+    .max(40, "La etiqueta es un texto corto de hasta 40 caracteres (ej.: \"Ideal 1ª sesión\"). El texto largo va en la descripción.")
+    .optional(),
   price: z.coerce.number().int().min(0),
   durationMin: z.coerce.number().int().min(10).max(600).optional(),
   modality: z.enum(["in_person", "virtual"]),
@@ -249,8 +255,38 @@ export async function saveServiceAction(input: z.input<typeof serviceSchema>) {
       durationMin: s.line === "skincare" ? s.durationMin : undefined,
       modality: s.line === "makeup" ? "in_person" : s.modality,
       includesTrial: s.line === "makeup" ? !!s.includesTrial : undefined,
+      // La foto se sube aparte (ruta /api/panel/servicios/imagen): se conserva al guardar.
+      imageVersion: existing?.imageVersion,
     };
     await saveService(service);
+  });
+}
+
+// ---- Fotos del sitio ----
+
+export async function setGalleryEnabledAction(kind: string, enabled: boolean) {
+  return admin(async () => {
+    if (!isGalleryKind(kind)) throw new UserError("Sección inválida.");
+    await setGalleryEnabled(kind, enabled === true);
+  });
+}
+
+const mediaInfoSchema = z.object({
+  title: z.string().max(MAX_MEDIA_TITLE, `El título puede tener hasta ${MAX_MEDIA_TITLE} caracteres.`).optional(),
+  caption: z.string().max(MAX_MEDIA_CAPTION, `El texto puede tener hasta ${MAX_MEDIA_CAPTION} caracteres.`).optional(),
+});
+
+export async function updateSiteMediaInfoAction(mediaId: string, input: z.input<typeof mediaInfoSchema>) {
+  return admin(async () => {
+    const p = mediaInfoSchema.safeParse(input);
+    if (!p.success) throw new UserError(p.error.issues[0].message);
+    await updateSiteMediaInfo(id(mediaId), p.data);
+  });
+}
+
+export async function moveSiteMediaAction(mediaId: string, dir: number) {
+  return admin(async () => {
+    await moveSiteMedia(id(mediaId), dir < 0 ? -1 : 1);
   });
 }
 

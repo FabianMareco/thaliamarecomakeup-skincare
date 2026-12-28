@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { cardTone } from "@/components/palette";
-import { Badge, Button, Card, cx, Field, Input, Select } from "@/components/ui";
+import { Badge, Button, Card, cx, Field, Input, Select, Textarea } from "@/components/ui";
+import { serviceImageUrl } from "@/lib/domain/serviceImage";
 import { formatARS } from "@/lib/domain/money";
 import type { Line, Service } from "@/lib/domain/types";
 import { Feedback, useAction } from "../../_components/actions";
+import { PhotoDelete, PhotoUpload } from "../../_components/PhotoUpload";
 import { saveServiceAction } from "../../actions";
 
 type Draft = {
@@ -21,6 +23,7 @@ type Draft = {
   includesTrial: boolean;
   active: boolean;
   order: string;
+  imageVersion?: number;
 };
 
 const toDraft = (s: Service): Draft => ({
@@ -36,6 +39,7 @@ const toDraft = (s: Service): Draft => ({
   includesTrial: !!s.includesTrial,
   active: s.active,
   order: String(s.order),
+  imageVersion: s.imageVersion,
 });
 
 export function ServicesEditor({ services }: { services: Service[] }) {
@@ -55,7 +59,11 @@ export function ServicesEditor({ services }: { services: Service[] }) {
       </div>
 
       {editing ? (
-        <ServiceForm draft={editing} onClose={() => setEditing(null)} />
+        <ServiceForm
+          key={editing.id ?? "nuevo"}
+          draft={{ ...editing, imageVersion: services.find((x) => x.id === editing.id)?.imageVersion }}
+          onClose={() => setEditing(null)}
+        />
       ) : (
         <Button
           className="w-full"
@@ -152,13 +160,18 @@ function ServiceForm({ draft, onClose }: { draft: Draft; onClose: () => void }) 
         </div>
       )}
       {d.line === "skincare" && (
-        <Field label="Etiqueta (opcional)" htmlFor="s-badge" hint='Ej.: "Ideal 1ª sesión"'>
-          <Input id="s-badge" value={d.badge} onChange={set("badge")} />
+        <Field label="Etiqueta (opcional)" htmlFor="s-badge" hint={`Sello corto que aparece arriba de la tarjeta, ej.: "Ideal 1ª sesión". ${d.badge.length}/40`}>
+          <Input id="s-badge" maxLength={40} value={d.badge} onChange={set("badge")} />
         </Field>
       )}
-      <Field label="Descripción (opcional)" htmlFor="s-desc">
-        <Input id="s-desc" value={d.description} onChange={set("description")} />
+      <Field
+        label="Descripción (opcional)"
+        htmlFor="s-desc"
+        hint={`${d.description.length}/1500 caracteres. En la web se ven las primeras líneas y el resto con "Ver más". Podés usar saltos de línea.`}
+      >
+        <Textarea id="s-desc" rows={6} maxLength={1500} value={d.description} onChange={set("description")} />
       </Field>
+      {d.line === "skincare" && <ServicePhoto id={d.id} version={draft.imageVersion} name={d.name} />}
       {d.line === "makeup" && (
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" className="h-5 w-5" checked={d.includesTrial} onChange={(e) => setD({ ...d, includesTrial: e.target.checked })} />
@@ -195,5 +208,34 @@ function ServiceForm({ draft, onClose }: { draft: Draft; onClose: () => void }) 
         </Button>
       </div>
     </Card>
+  );
+}
+
+/** Foto de fondo de la tarjeta del servicio (al 50 % en la web). */
+function ServicePhoto({ id, version, name }: { id?: string; version?: number; name: string }) {
+  if (!id) {
+    return <p className="rounded-[3px] bg-sand/70 p-3 text-xs text-muted">Guardá el servicio primero; después podés agregarle una foto.</p>;
+  }
+  const url = serviceImageUrl({ id, imageVersion: version });
+  return (
+    <div className="space-y-3 rounded-[4px] border border-line p-4">
+      <div>
+        <p className="text-[13px] font-semibold">Foto de la tarjeta (opcional)</p>
+        <p className="text-xs leading-relaxed text-muted">
+          Va de fondo al 50 %, con el nombre y la descripción encima. Usá fotos tuyas, con buena luz. Se achica sola antes de subirse.
+        </p>
+      </div>
+      {url && (
+        <div className="relative aspect-[4/3] w-full max-w-xs overflow-hidden rounded-[3px] border border-line bg-paper">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={url} alt={`Foto de ${name}`} className="absolute inset-0 h-full w-full object-cover opacity-50" />
+          <p className="absolute inset-x-3 bottom-3 font-display text-xl font-semibold leading-tight">{name}</p>
+        </div>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <PhotoUpload endpoint="/api/panel/servicios/imagen" fields={{ serviceId: id }} label={url ? "Cambiar foto" : "Subir foto"} />
+        {url && <PhotoDelete url={`/api/panel/servicios/imagen?serviceId=${encodeURIComponent(id)}`} />}
+      </div>
+    </div>
   );
 }

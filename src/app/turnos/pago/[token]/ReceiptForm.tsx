@@ -30,7 +30,7 @@ export function ReceiptForm({ token }: { token: string }) {
 
   return (
     <form
-      className="space-y-4 rounded-2xl border border-line bg-white p-5"
+      className="space-y-4 rounded-[4px] border border-line bg-paper p-5 sm:p-6"
       onSubmit={(e) => {
         e.preventDefault();
         setError(null);
@@ -64,7 +64,7 @@ export function ReceiptForm({ token }: { token: string }) {
           accept={ACCEPT}
           required
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-sand file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-accent"
+          className="block w-full text-sm file:mr-3 file:rounded-[3px] file:border file:border-espresso/25 file:bg-ivory file:px-4 file:py-2.5 file:text-xs file:font-semibold file:uppercase file:tracking-[0.12em] file:text-ink"
         />
       </Field>
       <Field

@@ -10,6 +10,7 @@ const ITEMS = [
   { href: "/panel/horarios", label: "Horarios", main: true },
   { href: "/panel/pacientes", label: "Pacientes", main: true },
   { href: "/panel/servicios", label: "Servicios", main: false },
+  { href: "/panel/fotos", label: "Fotos", main: false },
   { href: "/panel/configuracion", label: "Configuración", main: false },
 ];
 

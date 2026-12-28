@@ -15,10 +15,10 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
       <h1 className="font-display text-3xl">Algo salió mal</h1>
       <p className="text-muted">Hubo un problema al cargar esta página. Probá de nuevo en unos segundos.</p>
       <div className="mt-2 flex flex-wrap justify-center gap-3">
-        <button onClick={() => retry()} className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-white">
+        <button onClick={() => retry()} className="inline-flex min-h-12 items-center justify-center rounded-[3px] bg-espresso px-6 py-3 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-ivory hover:bg-espresso-soft">
           Reintentar
         </button>
-        <Link href="/turnos" className="inline-flex min-h-11 items-center rounded-full border border-line px-6 py-3">
+        <Link href="/turnos" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] border border-espresso/25 px-6 py-3 text-[12.5px] font-semibold uppercase tracking-[0.14em] hover:border-espresso hover:bg-paper">
           Ir a turnos
         </Link>
       </div>

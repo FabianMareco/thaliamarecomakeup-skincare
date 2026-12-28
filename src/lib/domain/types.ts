@@ -58,6 +58,8 @@ export type Service = {
   includesTrial?: boolean;
   active: boolean;
   order: number;
+  /** Si tiene foto: versión (fecha en ms) para armar la URL y que el navegador no use una vieja. */
+  imageVersion?: number;
 };
 
 export type SlotStatus = "open" | "held" | "booked";

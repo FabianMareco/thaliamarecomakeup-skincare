@@ -18,7 +18,7 @@ export default async function GestionarPage(props: PageProps<"/turnos/gestionar/
   const wa = `Hola! Te escribo por la reserva ${b.code}`;
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto w-full max-w-2xl space-y-6 px-5 py-12 sm:py-16">
       <PageTitle eyebrow={`Reserva ${b.code}`} title="Mi reserva" />
       <BookingSummary b={b} address={view.address} />
 
@@ -34,13 +34,13 @@ export default async function GestionarPage(props: PageProps<"/turnos/gestionar/
             href={view.calendar.google}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line bg-white px-5 text-[15px] font-medium hover:bg-sand"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] border border-espresso/25 px-6 py-3 text-[12.5px] font-semibold uppercase tracking-[0.14em] hover:border-espresso hover:bg-paper"
           >
             📅 Agregar a Google Calendar
           </a>
           <a
             href={view.calendar.ics}
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-white px-5 text-[15px] font-medium hover:bg-sand"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] border border-espresso/25 px-6 py-3 text-[12.5px] font-semibold uppercase tracking-[0.14em] hover:border-espresso hover:bg-paper"
           >
             Otro calendario (iPhone, Outlook)
           </a>
@@ -91,7 +91,7 @@ export default async function GestionarPage(props: PageProps<"/turnos/gestionar/
         </Alert>
       )}
 
-      <details className="rounded-2xl bg-sand/60 p-4 text-sm leading-relaxed">
+      <details className="border-l-2 border-champagne bg-paper px-5 py-4 text-sm leading-relaxed">
         <summary className="cursor-pointer font-medium">Política de reserva</summary>
         <p className="mt-2">{view.policy}</p>
       </details>

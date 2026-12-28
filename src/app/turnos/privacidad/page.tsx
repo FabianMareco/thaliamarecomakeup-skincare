@@ -15,7 +15,7 @@ export default async function PrivacidadPage() {
   const t = await getTenant();
   const wa = t.whatsappNumber;
   return (
-    <article className="space-y-8">
+    <article className="mx-auto w-full max-w-2xl space-y-8 px-5 py-12 sm:py-16">
       <PageTitle eyebrow="Legal" title="Política de privacidad" />
       <DraftNotice />
 

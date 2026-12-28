@@ -31,10 +31,18 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
 
   if (done) {
     return (
-      <Alert tone="ok" title="¡Recibimos tu solicitud!">
-        Thalia la va a revisar y, si tiene la fecha disponible, te manda por email y WhatsApp el precio final y el link para abonar la seña.
-        Te enviamos un email con el resumen.
-      </Alert>
+      <div role="status" className="animate-reveal space-y-4 py-6 text-center">
+        <span aria-hidden className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-champagne font-display text-2xl text-accent">
+          ✓
+        </span>
+        <p className="font-display text-[32px] font-medium leading-tight">
+          ¡Recibimos tu <em>solicitud</em>!
+        </p>
+        <p className="mx-auto max-w-sm text-[15px] leading-relaxed text-muted">
+          Thalia la va a revisar y, si tiene la fecha disponible, te manda por email y WhatsApp el precio final y el link para abonar la seña.
+          Te enviamos un email con el resumen.
+        </p>
+      </div>
     );
   }
 
@@ -54,7 +62,7 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
           });
           if (r.ok) {
             setDone(true);
-            window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+            document.getElementById("solicitud")?.scrollIntoView({ behavior: "smooth", block: "start" });
           } else setError(r.error);
         });
       }}
@@ -89,14 +97,14 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
         </Field>
       )}
       <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">Lugar</legend>
-        <div className="flex gap-2">
+        <legend className="mb-1.5 text-[13px] font-semibold tracking-[0.02em]">Lugar</legend>
+        <div className="grid grid-cols-2 overflow-hidden rounded-[3px] border border-line">
           {(["studio", "home"] as const).map((v) => (
             <label
               key={v}
               className={cx(
-                "flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-full border px-4 text-[15px]",
-                f.location === v ? "border-accent bg-accent text-white" : "border-line bg-white",
+                "flex min-h-12 cursor-pointer items-center justify-center px-4 text-[14px] font-semibold transition-colors has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent",
+                f.location === v ? "bg-espresso text-ivory" : "bg-paper text-ink hover:bg-sand",
               )}
             >
               <input type="radio" name="location" className="sr-only" checked={f.location === v} onChange={() => setF({ ...f, location: v })} />
@@ -132,16 +140,17 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
         </label>
       </div>
       <label className="flex cursor-pointer items-start gap-3 text-[15px]">
-        <input type="checkbox" className="mt-1 h-5 w-5 accent-[var(--color-accent)]" checked={accept} onChange={(e) => setAccept(e.target.checked)} />
+        <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#302724]" checked={accept} onChange={(e) => setAccept(e.target.checked)} />
         <span>
           Leí y acepto la política de reserva (la seña no se reintegra).{" "}
-          <a href="/turnos/terminos" target="_blank" rel="noopener noreferrer" className="underline">
+          <a href="/turnos/terminos" target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2">
         Ver términos
           </a>
         </span>
       </label>
       {error && <Alert tone="danger">{error}</Alert>}
-      <Button type="submit" className="w-full" disabled={pending || !accept}>
+      <Button type="submit" className="w-full" disabled={pending || !accept} aria-busy={pending}>
+        {pending && <span aria-hidden className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-r-transparent" />}
         {pending ? "Enviando…" : "Enviar solicitud"}
       </Button>
     </form>

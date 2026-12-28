@@ -19,7 +19,7 @@ export default async function PagoPage(props: PageProps<"/turnos/pago/[token]">)
   const place = b.line === "makeup" ? "la fecha" : "el horario";
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto w-full max-w-2xl space-y-6 px-5 py-12 sm:py-16">
       <PageTitle eyebrow={`Reserva ${b.code}`} title={payment ? "Transferí la seña" : "Tu reserva"} />
       <BookingSummary b={b} />
 
@@ -122,7 +122,7 @@ export default async function PagoPage(props: PageProps<"/turnos/pago/[token]">)
       )}
 
       <div className="space-y-3 pt-2">
-        <details className="rounded-2xl bg-sand/60 p-4 text-sm leading-relaxed">
+        <details className="border-l-2 border-champagne bg-paper px-5 py-4 text-sm leading-relaxed">
           <summary className="cursor-pointer font-medium">Política de reserva</summary>
           <p className="mt-2">{view.policy}</p>
         </details>
