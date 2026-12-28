@@ -84,7 +84,7 @@ export default async function TurnosPage() {
                 <dt className="sr-only">Makeup</dt>
                 <dd>
                   <span className="block font-display text-[28px] font-medium leading-tight text-ink">{makeupKinds}</span>
-                  tipos de servicio de maquillaje
+                  tipos de servicios de maquillaje
                 </dd>
               </div>
             )}
