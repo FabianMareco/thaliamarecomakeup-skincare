@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AboutEyebrow, AboutVideo } from "@/components/AboutVideo";
 import { Container } from "@/components/editorial";
+import { SocialLinks } from "@/components/Social";
 import { WhatsAppButton } from "@/components/site";
 import { ButtonLink } from "@/components/ui";
 import { ABOUT_HIGHLIGHTS, ABOUT_TEXT } from "@/lib/domain/about";
@@ -43,6 +44,11 @@ export default async function SobreMiPage() {
         </div>
         <div className="mt-4">
           <WhatsAppButton number={tenant.whatsappNumber} text={WA_MESSAGES.about} />
+        </div>
+        <div className="mt-10 border-t border-line pt-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">Seguime en mis redes</p>
+          <p className="mt-2 text-[14px] text-muted">Mirá mis trabajos y novedades en Instagram y TikTok.</p>
+          <SocialLinks className="mt-4" />
         </div>
       </div>
     </Container>

@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { SocialLinks } from "./Social";
 import type { CSSProperties, ReactNode } from "react";
 import { PrivacyNotice } from "./site";
 import { cx } from "./ui";
 
 // Piezas editoriales del sitio público: encabezado, pie, contenedor y espacios para fotos.
+
+/** La web sale el 1/1/2027: el © nunca muestra un año anterior, y después sigue al año en curso. */
+const LAUNCH_YEAR = 2027;
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cx("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>{children}</div>;
@@ -91,6 +95,8 @@ export function SiteFooter({ name, zone, whatsapp }: { name: string; zone: strin
           <div>
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-muted">Contacto</p>
             {whatsapp}
+            <p className="mb-2 mt-6 text-[11px] font-semibold uppercase tracking-[0.24em] text-muted">Seguime</p>
+            <SocialLinks labels className="flex-col items-start gap-0" />
           </div>
         </div>
         <div className="mt-10 border-t border-line pt-6">
@@ -98,7 +104,7 @@ export function SiteFooter({ name, zone, whatsapp }: { name: string; zone: strin
         </div>
         {/* Firma del sitio */}
         <div className="mt-6 flex flex-col gap-2 border-t border-line pt-5 text-[12px] leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Thalia Mareco. Todos los derechos reservados.</p>
+          <p>© {Math.max(new Date().getFullYear(), LAUNCH_YEAR)} Thalia Mareco. Todos los derechos reservados.</p>
           <p>
             Desarrollado por{" "}
             <a
