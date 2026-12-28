@@ -21,14 +21,42 @@ export function makeupDeposit(
   return { deposit, balance: finalPrice - deposit + travelFee };
 }
 
+/** Una línea de una solicitud de maquillaje: un servicio, su precio por persona y cuántas personas lo toman. */
+export type MakeupLine = { name: string; price: number; quantity: number };
+
+const qty = (n: number) => (Number.isFinite(n) ? Math.max(1, Math.floor(n)) : 1);
+
 /**
- * Makeup: los precios de lista son por persona. Precio estimado de una
- * solicitud = precio del servicio × cantidad de personas (sin viático).
- * Es el mismo que se propone en el panel al aceptar; Thalia puede ajustarlo.
+ * Líneas de una solicitud de maquillaje: el servicio principal por la cantidad
+ * de personas, más cada servicio sumado (otra persona con otro servicio).
  */
-export function makeupGroupPrice(unitPrice: number, peopleCount: number): number {
-  const people = Number.isFinite(peopleCount) ? Math.max(1, Math.floor(peopleCount)) : 1;
-  return unitPrice * people;
+export function makeupLines(b: {
+  service: { name: string; price: number };
+  makeup?: { peopleCount: number; additions?: MakeupLine[] };
+}): MakeupLine[] {
+  return [
+    { name: b.service.name, price: b.service.price, quantity: qty(b.makeup?.peopleCount ?? 1) },
+    ...(b.makeup?.additions ?? []).map((a) => ({ name: a.name, price: a.price, quantity: qty(a.quantity) })),
+  ];
+}
+
+/**
+ * Makeup: los precios de lista son por persona y cada persona puede tener un
+ * servicio distinto. Estimado = suma de precio × personas de cada línea (sin
+ * viático). Es el que se propone en el panel al aceptar; Thalia puede ajustarlo.
+ */
+export function makeupEstimate(lines: MakeupLine[]): number {
+  return lines.reduce((sum, l) => sum + l.price * qty(l.quantity), 0);
+}
+
+/** Total de personas de una solicitud de maquillaje. */
+export function makeupPeople(lines: MakeupLine[]): number {
+  return lines.reduce((sum, l) => sum + qty(l.quantity), 0);
+}
+
+/** Detalle en una línea, ej. "1 × Combo maquillaje + peinado ($300.000) + 1 × Maquillaje social ($150.000)". */
+export function makeupLinesText(lines: MakeupLine[]): string {
+  return lines.map((l) => `${qty(l.quantity)} × ${l.name} (${formatARS(l.price)}${qty(l.quantity) > 1 ? " c/u" : ""})`).join(" + ");
 }
 
 export type Extra = { serviceId?: string; name: string; price: number };

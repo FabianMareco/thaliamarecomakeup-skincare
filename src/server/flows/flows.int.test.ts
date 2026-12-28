@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { isSlotFree } from "@/lib/domain/availability";
 import { seedServiceId } from "@/lib/domain/defaults";
+import { makeupEstimate, makeupLines } from "@/lib/domain/money";
 import { arLocalToInstant } from "@/lib/domain/time";
 import { env } from "../env";
 import { bucket } from "../firebase";
@@ -37,6 +38,7 @@ const LIMPIEZA = seedServiceId({ line: "skincare", category: "Tratamientos facia
 const ASESORIA = seedServiceId({ line: "skincare", category: "Asesoría", name: "Asesoría virtual + armado de rutina" });
 const COMBO = seedServiceId({ line: "makeup", category: "Sociales y eventos", name: "Combo maquillaje + peinado" });
 const NOVIAS_COMBO = seedServiceId({ line: "makeup", category: "Novias", name: "Combo pruebas + makeup y peinado" });
+const SOCIAL = seedServiceId({ line: "makeup", category: "Sociales y eventos", name: "Maquillaje o peinado profesional para eventos" });
 
 // Lunes 2/11/2026, 08:00 en Buenos Aires.
 const NOW = arLocalToInstant("2026-11-02", "08:00");
@@ -365,6 +367,27 @@ describe("Fase 5 — maquillaje", () => {
     const done = await approveReceipt(bookingId, NOW);
     expect(done.status).toBe("confirmed");
     expect(sent.some((s) => s.template === "turno_confirmado")).toBe(true);
+  });
+
+  it("una novia suma a otras personas con otro servicio, cada una con su precio", async () => {
+    const { bookingId } = await createMakeupRequest(
+      { ...request, serviceId: NOVIAS_COMBO, peopleCount: 1, additions: [{ serviceId: SOCIAL, quantity: 2 }] },
+      { now: NOW },
+    );
+    const b = (await getBooking(bookingId))!;
+    // Nombre y precio salen del servicio guardado, no de lo que manda el navegador.
+    expect(b.makeup!.additions).toEqual([{ serviceId: SOCIAL, name: "Maquillaje o peinado profesional para eventos", price: 150000, quantity: 2 }]);
+    expect(makeupEstimate(makeupLines(b))).toBe(490000 + 2 * 150000);
+    const admin = sent.find((x) => x.subject?.startsWith("Nueva solicitud de maquillaje"));
+    expect(admin?.html).toContain("2 × Maquillaje o peinado profesional para eventos ($150.000 c/u)");
+    expect(admin?.html).toContain("Personas: 3");
+
+    await expect(createMakeupRequest({ ...request, additions: [{ serviceId: LIMPIEZA, quantity: 1 }] }, { now: NOW })).rejects.toThrow(
+      "Uno de los servicios que sumaste no está disponible.",
+    );
+    await expect(createMakeupRequest({ ...request, peopleCount: 20, additions: [{ serviceId: SOCIAL, quantity: 11 }] }, { now: NOW })).rejects.toThrow(
+      "Para más de 30 personas escribime por WhatsApp",
+    );
   });
 
   it("vence si no sube el comprobante en 48 hs y avisa a Thalia", async () => {

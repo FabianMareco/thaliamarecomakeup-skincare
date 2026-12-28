@@ -1,6 +1,7 @@
 import { Countdown } from "@/components/client-bits";
 import { Alert, Badge, Card, Row } from "@/components/ui";
 import { fmtDateTimeShort } from "@/lib/domain/time";
+import { makeupLines, makeupPeople } from "@/lib/domain/money";
 import { manualMessages } from "@/server/notify/manual";
 import { pendingLists, upcomingConfirmed } from "@/server/panel";
 import { getTenant } from "@/server/repo/tenant";
@@ -76,7 +77,7 @@ export default async function PendientesPage() {
               b={b}
               extra={
                 <p className="mt-2 text-sm text-muted">
-                  {b.makeup?.location === "home" ? `A domicilio (${b.makeup.homeAddress})` : "Estudio"} · {b.makeup?.peopleCount} persona(s) · Tocá para aceptar o rechazar
+                  {b.makeup?.location === "home" ? `A domicilio (${b.makeup.homeAddress})` : "Estudio"} · {makeupPeople(makeupLines(b))} persona(s) · Tocá para aceptar o rechazar
                 </p>
               }
             />

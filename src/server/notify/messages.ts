@@ -1,5 +1,5 @@
 import { refundDeadline } from "@/lib/domain/availability";
-import { formatARS, serviceLabel } from "@/lib/domain/money";
+import { formatARS, makeupEstimate, makeupLines, makeupLinesText, makeupPeople, serviceLabel } from "@/lib/domain/money";
 import { waLink } from "@/lib/domain/phone";
 import { fmtDateStrLong, fmtDateTimeLong } from "@/lib/domain/time";
 import type { Booking, Tenant } from "@/lib/domain/types";
@@ -242,8 +242,9 @@ export function clientEmail(event: ClientEvent, ctx: MessageCtx): EmailContent {
     case "makeup_request_received":
       return email(ctx, `Recibimos tu solicitud (${b.code})`, `¡Hola ${name}! Recibimos tu solicitud`, [
         `<strong>${svc}</strong> para el ${when}.`,
+        b.makeup?.additions?.length ? `Servicios: ${esc(makeupLinesText(makeupLines(b)))}.` : "",
         "Thalia la va a revisar y, si tiene la fecha disponible, te manda por email y WhatsApp el precio final y el link para abonar la seña.",
-      ]);
+      ].filter(Boolean));
   }
 }
 
@@ -274,7 +275,8 @@ export function adminEmail(event: AdminEvent, ctx: MessageCtx): EmailContent {
     case "admin_makeup_request":
       return email(ctx, `Nueva solicitud de maquillaje ${b.code}`, "Nueva solicitud de maquillaje", [
         `${who} pide <strong>${svc}</strong> para el ${when}.`,
-        b.makeup ? `Lugar: ${b.makeup.location === "home" ? `a domicilio (${esc(b.makeup.homeAddress ?? "")})` : "estudio"} · Personas: ${b.makeup.peopleCount}` : "",
+        b.makeup?.additions?.length ? `Servicios: ${esc(makeupLinesText(makeupLines(b)))} · Estimado: <strong>${formatARS(makeupEstimate(makeupLines(b)))}</strong>` : "",
+        b.makeup ? `Lugar: ${b.makeup.location === "home" ? `a domicilio (${esc(b.makeup.homeAddress ?? "")})` : "estudio"} · Personas: ${makeupPeople(makeupLines(b))}` : "",
         b.makeup?.comments ? `Comentarios: <em>${esc(b.makeup.comments)}</em>` : "",
       ].filter(Boolean), cta);
     case "admin_cancelled":

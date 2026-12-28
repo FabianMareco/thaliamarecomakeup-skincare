@@ -9,7 +9,7 @@ import {
   isSlotFree,
   refundDeadline,
 } from "./availability";
-import { balanceFor, bookingTotal, listPrice, makeupDeposit, makeupGroupPrice, skincareDeposit } from "./money";
+import { balanceFor, bookingTotal, listPrice, makeupDeposit, makeupEstimate, makeupLines, makeupLinesText, makeupPeople, skincareDeposit } from "./money";
 import { displayPhone, normalizePhone } from "./phone";
 import { validateReceipt, MAX_RECEIPT_BYTES } from "./receipts";
 import { dueReminderOffsets, offsetsToMarkSent } from "./reminders";
@@ -51,12 +51,19 @@ describe("seña", () => {
     expect(makeupDeposit(240000, 50, 15000)).toEqual({ deposit: 120000, balance: 135000 });
     expect(makeupDeposit(150001, 50).deposit).toBe(75001);
   });
-  it("maquillaje grupal: precio por persona × cantidad", () => {
-    expect(makeupGroupPrice(150000, 1)).toBe(150000);
-    expect(makeupGroupPrice(150000, 3)).toBe(450000);
-    expect(makeupGroupPrice(150000, 0)).toBe(150000);
-    expect(makeupGroupPrice(150000, NaN)).toBe(150000);
-    expect(makeupDeposit(makeupGroupPrice(240000, 3), 50).deposit).toBe(360000);
+  it("maquillaje grupal: cada persona con su servicio y su precio", () => {
+    const solo = makeupLines({ service: { name: "Combo", price: 240000 }, makeup: { peopleCount: 3 } });
+    expect(makeupEstimate(solo)).toBe(720000);
+    expect(makeupDeposit(makeupEstimate(solo), 50).deposit).toBe(360000);
+    const novia = makeupLines({
+      service: { name: "Combo maquillaje + peinado", price: 300000 },
+      makeup: { peopleCount: 1, additions: [{ name: "Maquillaje social", price: 150000, quantity: 2 }] },
+    });
+    expect(makeupEstimate(novia)).toBe(600000);
+    expect(makeupPeople(novia)).toBe(3);
+    expect(makeupLinesText(novia)).toBe("1 × Combo maquillaje + peinado ($300.000) + 2 × Maquillaje social ($150.000 c/u)");
+    expect(makeupEstimate([{ name: "x", price: 150000, quantity: 0 }])).toBe(150000);
+    expect(makeupEstimate([{ name: "x", price: 150000, quantity: NaN }])).toBe(150000);
   });
 });
 

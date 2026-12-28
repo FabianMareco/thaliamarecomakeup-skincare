@@ -2,10 +2,35 @@
 
 import { useState, useTransition } from "react";
 import { Alert, Button, cx, Field, Input, Select, Textarea } from "@/components/ui";
-import { formatARS, makeupDeposit, makeupGroupPrice } from "@/lib/domain/money";
+import { formatARS, makeupDeposit, makeupEstimate, makeupPeople, type MakeupLine } from "@/lib/domain/money";
 import { requestMakeup } from "../actions";
 
 type ServiceItem = { id: string; name: string; category: string; price: number; includesTrial: boolean };
+type AdditionRow = { key: number; serviceId: string; quantity: string };
+
+const MAX_ADDITIONS = 5;
+const MAX_PEOPLE = 30;
+const toQty = (v: string) => Math.min(MAX_PEOPLE, Math.max(1, Math.floor(Number(v)) || 1));
+
+/** Opciones del select agrupadas por categoría, con el precio por persona. */
+function ServiceOptions({ services }: { services: ServiceItem[] }) {
+  return (
+    <>
+      <option value="">Elegí un servicio</option>
+      {[...new Set(services.map((s) => s.category))].map((cat) => (
+        <optgroup key={cat} label={cat}>
+          {services
+            .filter((s) => s.category === cat)
+            .map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name} — {formatARS(s.price)} c/u
+              </option>
+            ))}
+        </optgroup>
+      ))}
+    </>
+  );
+}
 
 export function MakeupForm({ services, today, depositPercent }: { services: ServiceItem[]; today: string; depositPercent: number }) {
   const [f, setF] = useState({
@@ -22,13 +47,23 @@ export function MakeupForm({ services, today, depositPercent }: { services: Serv
     preferredTrialDate: "",
     website: "",
   });
+  const [additions, setAdditions] = useState<AdditionRow[]>([]);
+  const [nextKey, setNextKey] = useState(1);
   const [accept, setAccept] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [pending, start] = useTransition();
   const service = services.find((s) => s.id === f.serviceId);
-  const people = Math.min(30, Math.max(1, Math.floor(Number(f.peopleCount)) || 1));
-  const estimate = service ? makeupGroupPrice(service.price, people) : 0;
+  const lines: MakeupLine[] = service
+    ? [
+        { name: service.name, price: service.price, quantity: toQty(f.peopleCount) },
+        ...additions.flatMap((a) => {
+          const s = services.find((x) => x.id === a.serviceId);
+          return s ? [{ name: s.name, price: s.price, quantity: toQty(a.quantity) }] : [];
+        }),
+      ]
+    : [];
+  const setAddition = (key: number, patch: Partial<AdditionRow>) => setAdditions(additions.map((a) => (a.key === key ? { ...a, ...patch } : a)));
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
 
   if (done) {
@@ -58,6 +93,7 @@ export function MakeupForm({ services, today, depositPercent }: { services: Serv
           const r = await requestMakeup({
             ...f,
             peopleCount: Number(f.peopleCount),
+            additions: additions.map((a) => ({ serviceId: a.serviceId, quantity: Number(a.quantity) })),
             homeAddress: f.location === "home" ? f.homeAddress : undefined,
             preferredTrialDate: service?.includesTrial ? f.preferredTrialDate : "",
             acceptPolicies: accept as true,
@@ -71,20 +107,62 @@ export function MakeupForm({ services, today, depositPercent }: { services: Serv
     >
       <Field label="Servicio" htmlFor="serviceId" hint="Los precios son por persona.">
         <Select id="serviceId" required value={f.serviceId} onChange={set("serviceId")}>
-          <option value="">Elegí un servicio</option>
-          {[...new Set(services.map((s) => s.category))].map((cat) => (
-            <optgroup key={cat} label={cat}>
-              {services
-                .filter((s) => s.category === cat)
-                .map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name} — {formatARS(s.price)} c/u
-                  </option>
-                ))}
-            </optgroup>
-          ))}
+          <ServiceOptions services={services} />
         </Select>
       </Field>
+      <Field label="Personas con este servicio" htmlFor="peopleCount" hint="Contándote a vos, si es para vos.">
+        <Input id="peopleCount" type="number" inputMode="numeric" min={1} max={MAX_PEOPLE} required value={f.peopleCount} onChange={set("peopleCount")} />
+      </Field>
+      <fieldset className="space-y-3">
+        <legend className="sr-only">Otras personas con otro servicio</legend>
+        {additions.map((a, i) => (
+          <div key={a.key} className="space-y-3 rounded-[3px] border border-line bg-paper/60 p-4">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Otro servicio {i + 1}</p>
+              <button
+                type="button"
+                onClick={() => setAdditions(additions.filter((x) => x.key !== a.key))}
+                className="min-h-11 px-2 text-[13px] font-semibold text-muted underline-offset-4 hover:text-accent hover:underline"
+              >
+                Quitar
+              </button>
+            </div>
+            <Field label="Servicio" htmlFor={`add-${a.key}-service`}>
+              <Select id={`add-${a.key}-service`} required value={a.serviceId} onChange={(e) => setAddition(a.key, { serviceId: e.target.value })}>
+                <ServiceOptions services={services} />
+              </Select>
+            </Field>
+            <Field label="Personas con este servicio" htmlFor={`add-${a.key}-qty`}>
+              <Input
+                id={`add-${a.key}-qty`}
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={MAX_PEOPLE}
+                required
+                value={a.quantity}
+                onChange={(e) => setAddition(a.key, { quantity: e.target.value })}
+              />
+            </Field>
+          </div>
+        ))}
+        {additions.length < MAX_ADDITIONS && (
+          <button
+            type="button"
+            onClick={() => {
+              setAdditions([...additions, { key: nextKey, serviceId: "", quantity: "1" }]);
+              setNextKey(nextKey + 1);
+            }}
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[3px] border border-dashed border-espresso/30 px-4 text-[14px] font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            <span aria-hidden>+</span> Sumar otra persona con otro servicio
+          </button>
+        )}
+        <p className="text-[12.5px] leading-relaxed text-muted">
+          Por ejemplo, la novia con su combo y la mamá con un maquillaje social: cada persona con su servicio y su precio.
+        </p>
+      </fieldset>
+      {lines.length > 0 && <GroupEstimate lines={lines} depositPercent={depositPercent} home={f.location === "home"} />}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Fecha del evento" htmlFor="eventDate">
           <Input id="eventDate" type="date" required min={today} value={f.eventDate} onChange={set("eventDate")} />
@@ -120,10 +198,6 @@ export function MakeupForm({ services, today, depositPercent }: { services: Serv
           <Input id="homeAddress" required value={f.homeAddress} onChange={set("homeAddress")} />
         </Field>
       )}
-      <Field label="Cantidad de personas" htmlFor="peopleCount" hint="Cuántas personas se maquillan o peinan, contándote a vos.">
-        <Input id="peopleCount" type="number" inputMode="numeric" min={1} max={30} required value={f.peopleCount} onChange={set("peopleCount")} />
-      </Field>
-      {service && <GroupEstimate name={service.name} unitPrice={service.price} people={people} total={estimate} depositPercent={depositPercent} home={f.location === "home"} />}
       <Field label="Nombre y apellido" htmlFor="name">
         <Input id="name" autoComplete="name" required value={f.name} onChange={set("name")} />
       </Field>
@@ -160,37 +234,35 @@ export function MakeupForm({ services, today, depositPercent }: { services: Serv
   );
 }
 
-/** Cuenta a la vista: servicio × personas = estimado, con la seña. Así no hay dudas en pedidos grupales. */
-function GroupEstimate({
-  name,
-  unitPrice,
-  people,
-  total,
-  depositPercent,
-  home,
-}: {
-  name: string;
-  unitPrice: number;
-  people: number;
-  total: number;
-  depositPercent: number;
-  home: boolean;
-}) {
+/** Cuenta a la vista: cada servicio × sus personas, el total y la seña. Así no hay dudas en pedidos grupales. */
+function GroupEstimate({ lines, depositPercent, home }: { lines: MakeupLine[]; depositPercent: number; home: boolean }) {
+  const total = makeupEstimate(lines);
+  const people = makeupPeople(lines);
   const { deposit } = makeupDeposit(total, depositPercent);
   return (
     <div aria-live="polite" className="rounded-[3px] border border-line bg-paper p-4 text-[14px]">
       <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Tu estimado</p>
-      <p className="text-muted">{name}</p>
-      <dl className="mt-2 space-y-1.5">
-        <div className="flex items-baseline justify-between gap-3">
-          <dt>
-            {formatARS(unitPrice)} × {people} {people === 1 ? "persona" : "personas"}
+      <dl className="space-y-2.5">
+        {lines.map((l, i) => (
+          <div key={i} className="flex items-baseline justify-between gap-3">
+            <dt className="min-w-0">
+              <span className="block">{l.name}</span>
+              <span className="text-[12.5px] text-muted">
+                {formatARS(l.price)} × {l.quantity} {l.quantity === 1 ? "persona" : "personas"}
+              </span>
+            </dt>
+            <dd className="shrink-0 tabular-nums">{formatARS(l.price * l.quantity)}</dd>
+          </div>
+        ))}
+        <div className="flex items-baseline justify-between gap-3 border-t border-line pt-2">
+          <dt className="font-semibold">
+            Total{people > 1 ? ` · ${people} personas` : ""}
           </dt>
           <dd className="font-display text-[22px] font-medium tabular-nums text-ink">{formatARS(total)}</dd>
         </div>
-        <div className="flex items-baseline justify-between gap-3 border-t border-line pt-1.5 text-muted">
+        <div className="flex items-baseline justify-between gap-3 text-muted">
           <dt>Seña ({depositPercent} %), cuando te confirme la fecha</dt>
-          <dd className="tabular-nums">{formatARS(deposit)}</dd>
+          <dd className="shrink-0 tabular-nums">{formatARS(deposit)}</dd>
         </div>
       </dl>
       <p className="mt-2 text-[12.5px] leading-relaxed text-muted">

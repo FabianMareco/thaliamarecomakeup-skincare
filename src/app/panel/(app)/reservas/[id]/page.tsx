@@ -6,7 +6,7 @@ import { fmtDateStrLong, fmtDateTimeShort } from "@/lib/domain/time";
 import { DEPOSIT_LABEL, STATUS_LABEL } from "@/lib/domain/transitions";
 import { manageUrl, paymentUrl } from "@/server/links";
 import { manualMessages } from "@/server/notify/manual";
-import { bookingTotal, makeupGroupPrice, serviceLabel } from "@/lib/domain/money";
+import { bookingTotal, makeupEstimate, makeupLines, makeupPeople, serviceLabel } from "@/lib/domain/money";
 import { getBooking } from "@/server/repo/bookings";
 import { getService, listServices } from "@/server/repo/services";
 import { getTenant } from "@/server/repo/tenant";
@@ -89,7 +89,14 @@ export default async function ReservaPage(props: PageProps<"/panel/reservas/[id]
           <Row label="Lista a las">{b.makeup.readyByTime} hs</Row>
           {b.makeup.startTime && <Row label="Inicio">{b.makeup.startTime} hs</Row>}
           <Row label="Lugar">{b.makeup.location === "home" ? `Domicilio: ${b.makeup.homeAddress}` : "Estudio"}</Row>
-          <Row label="Personas">{b.makeup.peopleCount}</Row>
+          {makeupLines(b).map((l, i) => (
+            <Row key={i} label={i === 0 ? "Servicios" : ""}>
+              {l.quantity} × {l.name} · {money(l.price)}
+              {l.quantity > 1 ? " c/u" : ""}
+            </Row>
+          ))}
+          <Row label="Personas">{makeupPeople(makeupLines(b))}</Row>
+          <Row label="Estimado de lista">{money(makeupEstimate(makeupLines(b)))}</Row>
           {b.makeup.preferredTrialDate && <Row label="Prueba preferida">{fmtDateStrLong(b.makeup.preferredTrialDate)}</Row>}
           {b.makeup.trialDate && <Row label="Prueba">{`${fmtDateStrLong(b.makeup.trialDate)} ${b.makeup.trialTime} hs`}</Row>}
           {b.makeup.finalPrice !== undefined && <Row label="Precio final">{money(b.makeup.finalPrice)}</Row>}
@@ -110,7 +117,7 @@ export default async function ReservaPage(props: PageProps<"/panel/reservas/[id]
           <h2 className="font-medium">Aceptar o rechazar la solicitud</h2>
           <AcceptMakeupForm
             bookingId={b.id}
-            defaultPrice={makeupGroupPrice(service?.price ?? b.service.price, b.makeup.peopleCount)}
+            defaultPrice={makeupEstimate(makeupLines({ service: { name: b.service.name, price: service?.price ?? b.service.price }, makeup: b.makeup }))}
             includesTrial={!!service?.includesTrial}
             preferredTrialDate={b.makeup.preferredTrialDate ?? ""}
             homeService={b.makeup.location === "home"}

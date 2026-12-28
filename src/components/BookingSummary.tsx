@@ -31,6 +31,11 @@ export function BookingSummary({ b, address }: { b: PublicBooking; address?: str
           <Row label="Lista a las">{b.makeup.readyByTime} hs</Row>
           {b.makeup.startTime && <Row label="Inicio">{b.makeup.startTime} hs</Row>}
           <Row label="Lugar">{b.makeup.location === "home" ? "A domicilio" : "Estudio"}</Row>
+          {b.makeup.lines?.map((l, i) => (
+            <Row key={i} label={i === 0 ? "Servicios" : ""}>
+              {l.quantity} × {l.name}
+            </Row>
+          ))}
           {b.makeup.peopleCount > 1 && <Row label="Personas">{b.makeup.peopleCount}</Row>}
           {b.makeup.trialDate && (
             <Row label="Prueba">

@@ -30,6 +30,15 @@ export const makeupRequestSchema = clientDataSchema
     location: z.enum(["studio", "home"]),
     homeAddress: trimmed(200).optional(),
     peopleCount: z.coerce.number().int().min(1, "Mínimo 1 persona").max(30, "Para más de 30 personas escribime por WhatsApp"),
+    additions: z
+      .array(
+        z.object({
+          serviceId: z.string().min(1, "Elegí el servicio de cada persona que sumaste").max(150),
+          quantity: z.coerce.number().int().min(1, "Mínimo 1 persona").max(30, "Para más de 30 personas escribime por WhatsApp"),
+        }),
+      )
+      .max(5, "Podés sumar hasta 5 servicios distintos")
+      .default([]),
     comments: trimmed(1000).optional(),
     preferredTrialDate: z.union([dateStr, z.literal("")]).optional(),
     acceptPolicies: z.literal(true, "Tenés que aceptar las políticas"),
@@ -38,6 +47,10 @@ export const makeupRequestSchema = clientDataSchema
   .refine((d) => d.location !== "home" || (d.homeAddress && d.homeAddress.length >= 3), {
     message: "Indicá la dirección o el barrio",
     path: ["homeAddress"],
+  })
+  .refine((d) => d.peopleCount + d.additions.reduce((s, a) => s + a.quantity, 0) <= 30, {
+    message: "Para más de 30 personas escribime por WhatsApp",
+    path: ["additions"],
   });
 export type MakeupRequestInput = z.input<typeof makeupRequestSchema>;
 
