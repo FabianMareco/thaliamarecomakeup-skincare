@@ -224,8 +224,12 @@ const serviceSchema = z.object({
   line: z.enum(["skincare", "makeup"]),
   category: z.string().trim().min(1, "Indicá la categoría").max(60),
   name: z.string().trim().min(2, "Indicá el nombre").max(120),
-  description: z.string().trim().max(500).optional(),
-  badge: z.string().trim().max(40).optional(),
+  description: z.string().trim().max(1500, "La descripción puede tener hasta 1500 caracteres.").optional(),
+  badge: z
+    .string()
+    .trim()
+    .max(40, "La etiqueta es un texto corto de hasta 40 caracteres (ej.: \"Ideal 1ª sesión\"). El texto largo va en la descripción.")
+    .optional(),
   price: z.coerce.number().int().min(0),
   durationMin: z.coerce.number().int().min(10).max(600).optional(),
   modality: z.enum(["in_person", "virtual"]),
@@ -249,6 +253,8 @@ export async function saveServiceAction(input: z.input<typeof serviceSchema>) {
       durationMin: s.line === "skincare" ? s.durationMin : undefined,
       modality: s.line === "makeup" ? "in_person" : s.modality,
       includesTrial: s.line === "makeup" ? !!s.includesTrial : undefined,
+      // La foto se sube aparte (ruta /api/panel/servicios/imagen): se conserva al guardar.
+      imageVersion: existing?.imageVersion,
     };
     await saveService(service);
   });

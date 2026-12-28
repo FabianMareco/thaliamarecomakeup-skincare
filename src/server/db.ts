@@ -16,6 +16,7 @@ export const cols = {
   notifications: () => tenantRef().collection("notifications"),
   rateLimits: () => tenantRef().collection("rateLimits"),
   receiptFiles: () => tenantRef().collection("receiptFiles"),
+  serviceImages: () => tenantRef().collection("serviceImages"),
 };
 
 /** Convierte recursivamente los Timestamp de Firestore en Date. */
