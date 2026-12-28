@@ -16,7 +16,7 @@ import { agenda, type AgendaItem } from "./panel";
 
 // Misma paleta y tipografías que la web (globals.css): marfil, papel, champagne,
 // rosa viejo y espresso; Cormorant Garamond para títulos y Manrope para el texto.
-const C = {
+export const C = {
   ivory: "#f6efed",
   paper: "#fcf8f7",
   sand: "#eee2de",
@@ -30,12 +30,12 @@ const C = {
   ok: "#3f6b4e",
   warn: "#8a5a1c",
 };
-const DISPLAY = "Cormorant Garamond";
-const SANS = "Manrope";
+export const DISPLAY = "Cormorant Garamond";
+export const SANS = "Manrope";
 
 type Font = { name: string; data: Buffer; weight: 400 | 500 | 600; style: "normal" | "italic" };
 let fontsPromise: Promise<Font[]> | undefined;
-function fonts() {
+export function fonts() {
   fontsPromise ??= Promise.all(
     (
       [
@@ -55,7 +55,7 @@ function fonts() {
 }
 
 /** Sobretítulo en versalitas espaciadas, con el filete champagne de la web. */
-function Eyebrow({ children, size = 22 }: { children: string; size?: number }) {
+export function Eyebrow({ children, size = 22 }: { children: string; size?: number }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
       <div style={{ display: "flex", width: 56, height: 2, background: C.champagne }} />
@@ -65,7 +65,7 @@ function Eyebrow({ children, size = 22 }: { children: string; size?: number }) {
 }
 
 /** Logo como en el encabezado de la web: nombre en Cormorant y bajada en versalitas. */
-function Logo({ name, size }: { name: string; size: number }) {
+export function Logo({ name, size }: { name: string; size: number }) {
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", fontFamily: DISPLAY, fontSize: size, fontWeight: 500, lineHeight: 1 }}>{name}</div>
@@ -77,7 +77,7 @@ function Logo({ name, size }: { name: string; size: number }) {
 }
 
 export type ImageFormat = "story" | "post";
-const SIZES: Record<ImageFormat, { width: number; height: number }> = {
+export const SIZES: Record<ImageFormat, { width: number; height: number }> = {
   story: { width: 1080, height: 1920 },
   post: { width: 1080, height: 1350 },
 };

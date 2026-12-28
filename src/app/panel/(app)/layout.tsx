@@ -14,7 +14,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
   return (
     <div className="flex min-h-full flex-1 flex-col pb-20 md:pb-0">
       <header className="sticky top-0 z-20 border-b border-line bg-ivory/95 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 pt-4 pb-3">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 pt-4 pb-3">
           <Link href="/panel" className="block leading-none">
             <span className="block font-display text-[24px] font-medium tracking-[0.01em] text-ink">Thalia Mareco</span>
             <span className="mt-1.5 block text-[9.5px] font-semibold uppercase tracking-[0.34em] text-muted">Panel · Skincare · Makeup</span>
@@ -32,7 +32,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
         </div>
         <PanelNav pending={counts.total} reviews={reviews} variant="top" />
       </header>
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">{children}</main>
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">{children}</main>
       <PanelNav pending={counts.total} reviews={reviews} variant="bottom" />
     </div>
   );
