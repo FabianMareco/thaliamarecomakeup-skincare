@@ -87,6 +87,11 @@ export default async function ResenasPanelPage({ searchParams }: PageProps<"/pan
             cambiarlo.
           </p>
         </div>
+        {settings.googleImportedAt && (
+          <p className="rounded-[3px] border border-green-700/25 bg-green-50 px-3 py-2 text-sm text-green-900">
+            ✓ Las reseñas de tu Google ya están publicadas (importadas el {fmtDateTimeLong(settings.googleImportedAt)}). Las ves en «Publicadas».
+          </p>
+        )}
         <GoogleUrlForm initial={settings.googleUrl} />
         <div className="border-t border-line pt-5">
           <GoogleReviewForm />

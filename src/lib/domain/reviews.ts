@@ -23,6 +23,13 @@ export type Review = {
   ipHash?: string;
 };
 
+/** Lo que se muestra en la web: nunca el hash de IP ni datos internos. */
+export type PublicReview = Pick<Review, "id" | "name" | "line" | "rating" | "text" | "source">;
+
+export function toPublicReview(r: Review): PublicReview {
+  return { id: r.id, name: r.name, rating: r.rating, text: r.text, ...(r.line ? { line: r.line } : {}), ...(r.source ? { source: r.source } : {}) };
+}
+
 export const REVIEW_NAME_MAX = 60;
 export const REVIEW_TEXT_MIN = 10;
 export const REVIEW_TEXT_MAX = 800;

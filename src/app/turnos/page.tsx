@@ -11,6 +11,7 @@ import { getTenant } from "@/server/repo/tenant";
 import { getGallerySettings, listSiteMedia } from "@/server/siteMedia";
 import { GalleryStrip } from "@/components/GalleryStrip";
 import { ReviewsWall } from "@/components/Reviews";
+import { toPublicReview } from "@/lib/domain/reviews";
 import { getReviewSettings, publicReviews } from "@/server/reviews";
 
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ export default async function TurnosPage() {
     listServices({ line: "makeup", activeOnly: true }),
     listSiteMedia(),
     getGallerySettings(),
-    publicReviews(12),
+    publicReviews(500),
     getReviewSettings(),
   ]);
   // Galerías que Thalia habilitó desde el panel y que tienen fotos.
@@ -215,7 +216,7 @@ export default async function TurnosPage() {
             </Link>
           )}
         </div>
-        <ReviewsWall reviews={reviews} googleUrl={reviewSettings.googleUrl || undefined} />
+        <ReviewsWall reviews={reviews.slice(0, 5).map(toPublicReview)} total={reviews.length} googleUrl={reviewSettings.googleUrl || undefined} />
       </Container>
 
       {/* Políticas */}
@@ -291,7 +292,7 @@ function Door({
         {eyebrow}
       </p>
       <h2 className={"mt-4 font-display text-[40px] font-medium leading-none sm:text-[46px] " + (dark ? "[&_em]:text-champagne!" : "")}>{title}</h2>
-      <p className={"mt-4 max-w-[26em] text-[15px] font-medium leading-relaxed " + (dark ? "text-[#ece3d9]" : "text-ink")}>{text}</p>
+      <p className={"mt-4 max-w-[26em] text-[15px] font-medium leading-relaxed " + (dark ? "text-[#eee2de]" : "text-ink")}>{text}</p>
       <span className="mt-7 inline-flex w-fit items-center gap-2 border-b border-current pb-1 text-[12.5px] font-semibold uppercase tracking-[0.15em]">
         {cta}
         <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">

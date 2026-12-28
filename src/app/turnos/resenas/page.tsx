@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/editorial";
-import { ReviewsWall, Stars } from "@/components/Reviews";
+import { GoogleLink, Stars } from "@/components/Reviews";
 import { PageTitle } from "@/components/ui";
-import { averageRating } from "@/lib/domain/reviews";
+import { averageRating, toPublicReview } from "@/lib/domain/reviews";
 import { getReviewSettings, publicReviews } from "@/server/reviews";
 import { ReviewForm } from "./ReviewForm";
+import { ReviewsGrid } from "./ReviewsGrid";
 
 export const metadata: Metadata = {
   title: "Reseñas",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ResenasPage() {
-  const [reviews, settings] = await Promise.all([publicReviews(60), getReviewSettings()]);
+  const [reviews, settings] = await Promise.all([publicReviews(500), getReviewSettings()]);
   const avg = reviews.length >= 3 ? averageRating(reviews) : null;
   return (
     <Container className="space-y-14 py-12 sm:py-16">
@@ -37,7 +38,14 @@ export default async function ResenasPage() {
         )}
       </PageTitle>
 
-      <ReviewsWall reviews={reviews} showCta={false} googleUrl={settings.googleUrl || undefined} />
+      <div className="space-y-4">
+        <ReviewsGrid reviews={reviews.map(toPublicReview)} />
+        {settings.googleUrl && (
+          <div className="flex justify-center">
+            <GoogleLink url={settings.googleUrl} />
+          </div>
+        )}
+      </div>
 
       <section
         id="dejar-resena"
