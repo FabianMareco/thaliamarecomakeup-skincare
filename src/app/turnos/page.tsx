@@ -13,6 +13,7 @@ import { GalleryStrip } from "@/components/GalleryStrip";
 import { AboutEyebrow, AboutVideo } from "@/components/AboutVideo";
 import { ReviewsWall } from "@/components/Reviews";
 import { ABOUT_TEXT } from "@/lib/domain/about";
+import { WA_MESSAGES } from "@/lib/domain/whatsappMessages";
 import { toPublicReview } from "@/lib/domain/reviews";
 import { ensureGoogleReviewsImported, getReviewSettings, publicReviews } from "@/server/reviews";
 
@@ -263,7 +264,7 @@ export default async function TurnosPage() {
         </div>
         <div className="mt-14 flex flex-col items-start gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-2xl">¿Tenés dudas antes de reservar?</p>
-          <WhatsAppButton number={tenant.whatsappNumber} />
+          <WhatsAppButton number={tenant.whatsappNumber} text={WA_MESSAGES.general} />
         </div>
       </Container>
     </>

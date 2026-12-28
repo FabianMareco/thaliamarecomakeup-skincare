@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/editorial";
 import { WhatsAppButton } from "@/components/site";
+import { WA_MESSAGES } from "@/lib/domain/whatsappMessages";
 import { cx } from "@/components/ui";
 import { MAKEUP_CATEGORIES, MAKEUP_SERVICES_NOTE } from "@/lib/domain/defaults";
 import { formatARS } from "@/lib/domain/money";
@@ -121,7 +122,7 @@ export default async function MaquillajePage() {
               <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne">Política de reserva</p>
               <p>{tenant.policies.makeup}</p>
             </div>
-            <WhatsAppButton dark number={tenant.whatsappNumber} />
+            <WhatsAppButton dark number={tenant.whatsappNumber} text={WA_MESSAGES.makeup} />
           </div>
           <div className="rounded-[4px] bg-ivory p-6 text-ink sm:p-9">
             <MakeupForm

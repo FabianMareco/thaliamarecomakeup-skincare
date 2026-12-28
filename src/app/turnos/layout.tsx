@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { SiteFooter, SiteHeader } from "@/components/editorial";
 import { WhatsAppLink } from "@/components/site";
+import { WA_MESSAGES } from "@/lib/domain/whatsappMessages";
 import { getTenant } from "@/server/repo/tenant";
 
 export default async function TurnosLayout({ children }: LayoutProps<"/turnos">) {
@@ -15,7 +16,7 @@ export default async function TurnosLayout({ children }: LayoutProps<"/turnos">)
       <main id="contenido" className="w-full flex-1">
         {children}
       </main>
-      <SiteFooter name={tenant.name} zone={tenant.publicZone} whatsapp={<WhatsAppLink number={tenant.whatsappNumber} />} />
+      <SiteFooter name={tenant.name} zone={tenant.publicZone} whatsapp={<WhatsAppLink number={tenant.whatsappNumber} text={WA_MESSAGES.general} />} />
     </div>
   );
 }
