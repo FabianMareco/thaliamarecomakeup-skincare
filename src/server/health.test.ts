@@ -22,7 +22,8 @@ describe("estado del sistema", () => {
     vi.stubEnv("CRON_SECRET", "abc");
     const now = new Date("2027-01-10T12:00:00Z");
     const items = healthItems(new Date("2027-01-10T11:50:00Z"), now);
-    for (const k of ["url", "links", "email", "cron"]) expect(level(items, k)).toBe("ok");
+    expect(level(items, "url")).toBeUndefined();
+    for (const k of ["links", "email", "cron"]) expect(level(items, k)).toBe("ok");
     expect(JSON.stringify(items)).not.toContain("secreto-super-largo");
     expect(JSON.stringify(items)).not.toContain("re_123");
     expect(level(healthItems(new Date("2027-01-10T09:00:00Z"), now), "cron")).toBe("warn");
