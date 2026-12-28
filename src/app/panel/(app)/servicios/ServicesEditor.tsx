@@ -8,6 +8,7 @@ import { formatARS } from "@/lib/domain/money";
 import type { Line, Service } from "@/lib/domain/types";
 import { Feedback, useAction } from "../../_components/actions";
 import { PhotoDelete, PhotoUpload } from "../../_components/PhotoUpload";
+import { ServiceCardPreview } from "./ServiceCardPreview";
 import { saveServiceAction } from "../../actions";
 
 // Mismos límites que valida el servidor (panel/actions.ts).
@@ -48,7 +49,7 @@ const toDraft = (s: Service): Draft => ({
   imageOpacity: s.imageOpacity ?? IMAGE_OPACITY_DEFAULT,
 });
 
-export function ServicesEditor({ services }: { services: Service[] }) {
+export function ServicesEditor({ services, depositAmount }: { services: Service[]; depositAmount: number }) {
   const [line, setLine] = useState<Line>("skincare");
   const [editing, setEditing] = useState<Draft | null>(null);
   const list = services.filter((s) => s.line === line);
@@ -69,6 +70,7 @@ export function ServicesEditor({ services }: { services: Service[] }) {
           key={editing.id ?? "nuevo"}
           draft={{ ...editing, imageVersion: services.find((x) => x.id === editing.id)?.imageVersion }}
           onClose={() => setEditing(null)}
+          depositAmount={depositAmount}
         />
       ) : (
         <Button
@@ -126,7 +128,7 @@ export function ServicesEditor({ services }: { services: Service[] }) {
   );
 }
 
-function ServiceForm({ draft, onClose }: { draft: Draft; onClose: () => void }) {
+function ServiceForm({ draft, onClose, depositAmount }: { draft: Draft; onClose: () => void; depositAmount: number }) {
   const { pending, error, run } = useAction();
   const [d, setD] = useState(draft);
   const set = (k: keyof Draft) => (e: { target: { value: string } }) => setD({ ...d, [k]: e.target.value });
@@ -187,7 +189,7 @@ function ServiceForm({ draft, onClose }: { draft: Draft; onClose: () => void }) 
         <Counter id="s-desc-count" value={d.description.length} max={DESC_MAX} />
       </Field>
       {d.line === "skincare" && (
-        <ServicePhoto id={d.id} version={draft.imageVersion} name={d.name} opacity={d.imageOpacity} onOpacity={(v) => setD({ ...d, imageOpacity: v })} />
+        <ServicePhoto id={d.id} version={draft.imageVersion} opacity={d.imageOpacity} onOpacity={(v) => setD({ ...d, imageOpacity: v })} />
       )}
       {d.line === "makeup" && (
         <label className="flex items-center gap-2 text-sm">
@@ -199,6 +201,19 @@ function ServiceForm({ draft, onClose }: { draft: Draft; onClose: () => void }) 
         <input type="checkbox" className="h-5 w-5" checked={d.active} onChange={(e) => setD({ ...d, active: e.target.checked })} />
         Activo (visible en la web de turnos)
       </label>
+      {d.line === "skincare" && (
+        <ServiceCardPreview
+          name={d.name}
+          description={d.description}
+          badge={d.badge}
+          price={Number(d.price)}
+          durationMin={Number(d.durationMin) || undefined}
+          virtual={d.modality === "virtual"}
+          imageUrl={d.id ? serviceImageUrl({ id: d.id, imageVersion: draft.imageVersion }) : undefined}
+          opacity={serviceImageOpacity({ imageOpacity: d.imageOpacity })}
+          depositAmount={depositAmount}
+        />
+      )}
       <Feedback error={error} />
       <div className="flex gap-2">
         <Button variant="secondary" onClick={onClose} disabled={pending}>
@@ -232,13 +247,11 @@ function ServiceForm({ draft, onClose }: { draft: Draft; onClose: () => void }) 
 function ServicePhoto({
   id,
   version,
-  name,
   opacity,
   onOpacity,
 }: {
   id?: string;
   version?: number;
-  name: string;
   opacity: number;
   onOpacity: (v: number) => void;
 }) {
@@ -256,18 +269,6 @@ function ServicePhoto({
       </div>
       {url && (
         <>
-          {/* Vista previa igual a la tarjeta de la web: foto + velo claro + texto. */}
-          <div className="relative isolate aspect-[4/3] w-full max-w-xs overflow-hidden rounded-[3px] border border-line bg-paper">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={url}
-              alt={`Foto de ${name}`}
-              className="absolute inset-0 -z-10 h-full w-full object-cover"
-              style={{ opacity: serviceImageOpacity({ imageOpacity: opacity }) }}
-            />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-paper/25 via-paper/60 to-paper/90" />
-            <p className="absolute inset-x-3 bottom-3 font-display text-xl font-semibold leading-tight">{name}</p>
-          </div>
           <div className="max-w-xs space-y-1.5">
             <div className="flex items-center justify-between text-[13px]">
               <label htmlFor="s-opacity" className="font-semibold">

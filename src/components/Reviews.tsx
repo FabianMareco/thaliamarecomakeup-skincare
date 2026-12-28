@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { REVIEW_LINE_LABEL, type PublicReview } from "@/lib/domain/reviews";
+import { ReviewsCarousel } from "./ReviewsCarousel";
 import { cx } from "./ui";
 
 // Muro público de reseñas aprobadas por Thalia.
@@ -72,26 +73,17 @@ export function GoogleLink({ url }: { url: string }) {
   );
 }
 
-/** Tira de la portada: unas pocas reseñas y el acceso a todas. */
+/** Tira de la portada: todas las reseñas para deslizar, y el acceso a la grilla completa. */
 export function ReviewsWall({ reviews, total, googleUrl }: { reviews: PublicReview[]; total: number; googleUrl?: string }) {
   return (
     <div>
       {reviews.length > 0 ? (
-        <ul
-          aria-label="Reseñas de clientas"
-          className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:thin] sm:-mx-8 sm:scroll-px-8 sm:gap-4 sm:px-8"
-        >
-          {reviews.map((r) => (
-            <li key={r.id} className="flex w-[82vw] max-w-[360px] shrink-0 snap-start sm:w-[340px]">
-              <ReviewCard review={r} clamp className="w-full" />
-            </li>
-          ))}
-        </ul>
+        <ReviewsCarousel reviews={reviews} />
       ) : (
         <NoReviews />
       )}
       <div className="mt-6 flex flex-wrap gap-3">
-        {total > reviews.length && (
+        {total > 0 && (
           <Link href="/turnos/resenas" className={cx(CTA, "border-espresso bg-espresso text-ivory hover:bg-espresso-soft")}>
             Ver todas las reseñas ({total}) <span aria-hidden>→</span>
           </Link>

@@ -7,8 +7,10 @@ import {
   MAX_MEDIA_CAPTION,
   MAX_MEDIA_TITLE,
   SITE_MEDIA_LIMITS,
+  avatarUrl,
   type GalleryKind,
   type GallerySettings,
+  type ToggleKind,
   type SiteMedia,
   type SiteMediaKind,
 } from "@/lib/domain/siteMedia";
@@ -49,8 +51,8 @@ export async function addSiteMedia(
 ): Promise<SiteMedia> {
   const contentType = validate(bytes);
   const existing = await listSiteMedia(kind);
-  // El retrato es uno solo: subir otro lo reemplaza.
-  if (kind === "portrait") for (const m of existing) await deleteSiteMedia(m.id);
+  // El retrato y la foto de «Quién soy» son una sola: subir otra la reemplaza.
+  if (SITE_MEDIA_LIMITS[kind] === 1) for (const m of existing) await deleteSiteMedia(m.id);
   else if (existing.length >= SITE_MEDIA_LIMITS[kind]) {
     throw new UserError(`Llegaste al máximo de ${SITE_MEDIA_LIMITS[kind]} fotos en esta sección. Borrá alguna para subir otra.`);
   }
@@ -141,7 +143,7 @@ export async function getGallerySettings(): Promise<GallerySettings> {
   return { ...DEFAULT_GALLERY_SETTINGS, ...(snap.exists ? (snap.data() as Partial<GallerySettings>) : {}) };
 }
 
-export async function setGalleryEnabled(kind: GalleryKind, enabled: boolean): Promise<void> {
+export async function setGalleryEnabled(kind: ToggleKind, enabled: boolean): Promise<void> {
   await cols.siteSettings().doc("gallery").set({ [kind]: enabled }, { merge: true });
 }
 
@@ -149,4 +151,10 @@ export async function setGalleryEnabled(kind: GalleryKind, enabled: boolean): Pr
 export async function publicGallery(kind: GalleryKind): Promise<SiteMedia[]> {
   const [settings, items] = await Promise.all([getGallerySettings(), listSiteMedia(kind)]);
   return settings[kind] ? items : [];
+}
+
+/** URL de la foto de «Quién soy» (la que subió Thalia o la que viene con la web), o nada si la apagó. */
+export async function publicAvatarUrl(): Promise<string | undefined> {
+  const [settings, items] = await Promise.all([getGallerySettings(), listSiteMedia("avatar")]);
+  return avatarUrl(settings, items[0]);
 }

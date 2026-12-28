@@ -2,13 +2,25 @@
 
 import { useState } from "react";
 import { Button, cx, Field, Input, Textarea } from "@/components/ui";
-import { MAX_MEDIA_CAPTION, MAX_MEDIA_TITLE, siteMediaBeforeUrl, siteMediaUrl, type GalleryKind, type SiteMedia } from "@/lib/domain/siteMedia";
+import { MAX_MEDIA_CAPTION, MAX_MEDIA_TITLE, siteMediaBeforeUrl, siteMediaUrl, type SiteMedia, type ToggleKind } from "@/lib/domain/siteMedia";
 import { Feedback, useAction } from "../../_components/actions";
 import { PhotoDelete, PhotoUpload } from "../../_components/PhotoUpload";
 import { moveSiteMediaAction, setGalleryEnabledAction, updateSiteMediaInfoAction } from "../../actions";
 
 /** Interruptor para mostrar u ocultar la galería en la web. */
-export function GalleryToggle({ kind, enabled, count }: { kind: GalleryKind; enabled: boolean; count: number }) {
+export function GalleryToggle({
+  kind,
+  enabled,
+  count,
+  shownHint = "Se muestra como una tira que se desliza.",
+  emptyHint = "Está habilitada, pero no se ve hasta que subas la primera foto.",
+}: {
+  kind: ToggleKind;
+  enabled: boolean;
+  count: number;
+  shownHint?: string;
+  emptyHint?: string;
+}) {
   const { pending, error, run } = useAction();
   return (
     <div className="space-y-2">
@@ -18,8 +30,8 @@ export function GalleryToggle({ kind, enabled, count }: { kind: GalleryKind; ena
           <span className="block text-xs text-muted">
             {enabled
               ? count > 0
-                ? "Se muestra como una tira que se desliza."
-                : "Está habilitada, pero no se ve hasta que subas la primera foto."
+                ? shownHint
+                : emptyHint
               : "Podés ir cargando fotos y habilitarla cuando quieras."}
           </span>
         </span>
