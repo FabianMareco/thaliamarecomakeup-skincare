@@ -34,7 +34,7 @@ export const WHATSAPP_TEMPLATES: Partial<Record<ClientEvent, TemplateDef>> = {
   },
   payment_link_approved: {
     name: "turno_aprobado_link_pago",
-    body: "Hola {{1}}! Thalia confirmó {{2}} para el {{3}}. Para reservar, transferí la seña de {{4}} y subí el comprobante acá: {{5}} ¡Gracias!",
+    body: "Hola {{1}}! Thalía confirmó {{2}} para el {{3}}. Para reservar, transferí la seña de {{4}} y subí el comprobante acá: {{5}} ¡Gracias!",
     params: (c) => [first(c), serviceLabel(c.booking), whenText(c.booking), formatARS(c.booking.deposit.amount), c.links.payment],
   },
   resubmit_requested: {

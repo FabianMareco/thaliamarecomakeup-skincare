@@ -30,7 +30,7 @@ export const emptyBookingFields: BookingFieldsValue = {
   pricing: emptyPricing,
 };
 
-/** Busca pacientes que ya reservaron mientras Thalia escribe el nombre o el teléfono. */
+/** Busca pacientes que ya reservaron mientras Thalía escribe el nombre o el teléfono. */
 function usePatientSuggestions(query: string, enabled: boolean): PatientSuggestion[] {
   const [list, setList] = useState<PatientSuggestion[]>([]);
   useEffect(() => {
@@ -48,7 +48,7 @@ function usePatientSuggestions(query: string, enabled: boolean): PatientSuggesti
   return enabled && query.trim().length >= 2 ? list : [];
 }
 
-/** Datos de la paciente para una reserva cargada a mano por Thalia. */
+/** Datos de la paciente para una reserva cargada a mano por Thalía. */
 export function BookingFields({
   value,
   onChange,

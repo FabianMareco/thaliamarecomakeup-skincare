@@ -30,7 +30,7 @@ export default async function PendientesPage() {
       <header className="animate-reveal space-y-3">
         <Eyebrow>{fmtDateStrLong(arDateStr(new Date()))}</Eyebrow>
         <h1 className="font-display text-[2.1rem] font-medium leading-[1.05] tracking-[-0.01em]">
-          Hola, <em>Thalia</em>
+          Hola, <em>Thalía</em>
         </h1>
         <p className="text-[15px] text-muted">Esto es lo que te está esperando hoy.</p>
       </header>

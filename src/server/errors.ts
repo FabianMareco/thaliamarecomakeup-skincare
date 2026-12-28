@@ -1,4 +1,4 @@
-/** Error con un mensaje apto para mostrarle a la clienta o a Thalia. */
+/** Error con un mensaje apto para mostrarle a la clienta o a Thalía. */
 export class UserError extends Error {
   constructor(message: string) {
     super(message);

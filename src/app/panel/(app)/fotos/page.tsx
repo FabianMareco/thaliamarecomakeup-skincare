@@ -8,11 +8,11 @@ import { GalleryItemEditor, GalleryToggle } from "./GalleryEditor";
 export const metadata = { title: "Fotos del sitio" };
 
 const ALT: Record<SiteMediaKind, string> = {
-  portrait: "Thalia Mareco",
-  avatar: "Thalia Mareco",
-  studio: "Estudio de Thalia",
+  portrait: "Thalía Mareco",
+  avatar: "Thalía Mareco",
+  studio: "Estudio de Thalía",
   skincare: "Resultado de un tratamiento facial",
-  makeup: "Maquillaje realizado por Thalia",
+  makeup: "Maquillaje realizado por Thalía",
 };
 
 export default async function FotosPage() {
@@ -77,8 +77,8 @@ export default async function FotosPage() {
               kind="avatar"
               enabled={settings.avatar}
               count={items.length}
-              shownHint="Se ve redonda junto a «Hola, soy Thalia»."
-              emptyHint="Se ve redonda junto a «Hola, soy Thalia» (con la foto que viene con la web)."
+              shownHint="Se ve redonda junto a «Hola, soy Thalía»."
+              emptyHint="Se ve redonda junto a «Hola, soy Thalía» (con la foto que viene con la web)."
             />
             <div className="flex items-center gap-4">
               <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-line bg-sand">

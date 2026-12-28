@@ -16,10 +16,10 @@ import { getService } from "../repo/services";
 import { loadTenant } from "../repo/tenant";
 import { newBookingId, txReadClient, uniqueBookingCode } from "./common";
 
-// Reserva de skincare cargada a mano por Thalia, en un horario libre o en uno
+// Reserva de skincare cargada a mano por Thalía, en un horario libre o en uno
 // nuevo creado en el momento. Con la seña ya recibida queda confirmada; si
 // no, queda esperando la seña sin vencimiento (no la libera el cron) hasta que
-// Thalia la confirme desde el detalle de la reserva.
+// Thalía la confirme desde el detalle de la reserva.
 
 export async function createAdminBooking(raw: AdminBookingInput, now = new Date()): Promise<Booking> {
   const parsed = adminBookingSchema.safeParse(raw);
@@ -73,21 +73,21 @@ export async function createAdminBooking(raw: AdminBookingInput, now = new Date(
       modality: slot.modality,
       clientId: phone,
       client: { name: input.name, phone, email: input.email, firstVisit: input.firstVisit },
-      // Sin plazo para el comprobante: el horario queda retenido hasta que Thalia decida.
+      // Sin plazo para el comprobante: el horario queda retenido hasta que Thalía decida.
       deposit: { amount: deposit, method: "bank_transfer", status: "pending", receipts: [] },
       balance: { amount: balance },
       manageTokenHash: manageTokenHashFor(bookingId),
       rescheduleCount: 0,
       attendance: null,
       remindersSent: {},
-      history: [{ at: now, from: "", to: "awaiting_payment", by: "admin", note: "Cargada por Thalia" }],
+      history: [{ at: now, from: "", to: "awaiting_payment", by: "admin", note: "Cargada por Thalía" }],
       createdAt: now,
       updatedAt: now,
     };
     if (input.depositPaid) {
       b = paymentMethodFor(b).confirm(
         b,
-        { kind: "receipt", by: "admin", receipt: { path: "", uploadedAt: now, payerName: "(cargado por Thalia)", source: "admin", reviewedAt: now, result: "approved" } },
+        { kind: "receipt", by: "admin", receipt: { path: "", uploadedAt: now, payerName: "(cargado por Thalía)", source: "admin", reviewedAt: now, result: "approved" } },
         now,
       );
       b = transition(b, "approve_receipt", { at: now, by: "admin", note: "Seña recibida por fuera del sistema" });

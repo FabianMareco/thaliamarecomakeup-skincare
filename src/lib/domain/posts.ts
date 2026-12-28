@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// Plantillas de posteos para redes que Thalia arma desde el panel (Panel → Posteos).
+// Plantillas de posteos para redes que Thalía arma desde el panel (Panel → Posteos).
 // Todos los textos se editan y cualquiera puede quedar vacío. En el título, lo que va
 // entre asteriscos sale en cursiva rosa, como en la web: "Tu piel, *a medida*".
 

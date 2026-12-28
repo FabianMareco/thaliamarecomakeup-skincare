@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Thalia Mareco · Skincare & Makeup",
-    short_name: "Thalia Mareco",
+    name: "Thalía Mareco · Skincare & Makeup",
+    short_name: "Thalía Mareco",
     description: "Tratamientos faciales y maquillaje profesional en Zona Tribunales, CABA. Reservá tu turno online.",
     start_url: "/turnos",
     display: "standalone",

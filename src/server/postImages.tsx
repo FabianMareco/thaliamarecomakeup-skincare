@@ -5,7 +5,7 @@ import type { Tenant } from "@/lib/domain/types";
 import { env } from "./env";
 import { C, DISPLAY, Eyebrow, fonts, Logo, SANS, SIZES } from "./images";
 
-// Posteos para redes que Thalia arma en el panel (Panel → Posteos), con la estética de la
+// Posteos para redes que Thalía arma en el panel (Panel → Posteos), con la estética de la
 // web. Satori solo entiende flexbox: el título se arma palabra por palabra para que la
 // cursiva pueda ir en medio de una línea y todo corte bien.
 

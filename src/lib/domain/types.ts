@@ -149,7 +149,7 @@ export type Booking = {
   service: { id: string; name: string; price: number; durationMin?: number };
   /** Tratamientos agregados al principal (por ejemplo, un perfilado de cejas). */
   extras?: { serviceId?: string; name: string; price: number }[];
-  /** Precio total fijado por Thalia (combo); si no está, se usa el de lista. */
+  /** Precio total fijado por Thalía (combo); si no está, se usa el de lista. */
   totalPrice?: number;
   slotId?: string;
   startAt?: Date;

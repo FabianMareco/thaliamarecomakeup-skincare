@@ -1,4 +1,4 @@
-// Reseñas del perfil de Google de Thalia, copiadas tal cual (ortografía y emojis originales)
+// Reseñas del perfil de Google de Thalía, copiadas tal cual (ortografía y emojis originales)
 // del PDF capturado el 27/12/2026, de la más reciente a la más antigua. Se publican una sola
 // vez desde Panel → Reseñas → «Importar»; después cada una se puede ocultar o borrar.
 // Google muestra fechas relativas («hace 8 meses»): la fecha se calcula desde la captura.
@@ -27,7 +27,7 @@ export const GOOGLE_REVIEWS_IMPORT: GoogleImportReview[] = [
     name: "Maria Laura Taraborrelli",
     rating: 5,
     ago: "2 semanas atrás",
-    text: "Hermoso tu trabajo y profesionalidad. Divina Thalia gracias 🫶",
+    text: "Hermoso tu trabajo y profesionalidad. Divina Thalía gracias 🫶",
   },
   {
     key: "04-cecilia-gutierrez",
@@ -77,7 +77,7 @@ export const GOOGLE_REVIEWS_IMPORT: GoogleImportReview[] = [
     name: "Luciana Targise",
     rating: 5,
     ago: "Hace 4 meses",
-    text: "Hicimos maquillaje y peinado para cumple de 15 , y fotos .Divina súper profesional y dura el peinado y maquillaje todaaa la fiesta impecable .Gracias Thalia x acompañarnos en este momento tan especial…súper",
+    text: "Hicimos maquillaje y peinado para cumple de 15 , y fotos .Divina súper profesional y dura el peinado y maquillaje todaaa la fiesta impecable .Gracias Thalía x acompañarnos en este momento tan especial…súper",
   },
   {
     key: "12-rocio-segal",
@@ -126,7 +126,7 @@ export const GOOGLE_REVIEWS_IMPORT: GoogleImportReview[] = [
     name: "Maria Belen Perez",
     rating: 5,
     ago: "Hace 10 meses",
-    text: "Thalia realizo mi peinado para el dia de mi boda. Sin dudas ella es una excelente profesional! Es muy atenta, cuidadosa y detallista! Estoy muy conforme con su trabajo y con la experiencia en si: la prueba de peinado y el peinado el dia del civil. Durante la prueba me mostró distintas opciones y supo interpretar a la perfección lo que yo quería. Me senti muy bien y estoy feliz con el resultado final. El peinado me duró muchisimo tiempo! Además ofrece maquillaje y tratamientos faciales. Super completo! Trabaja con productos de excelente calidad. La recomiendo y seguramente volveré!",
+    text: "Thalía realizo mi peinado para el dia de mi boda. Sin dudas ella es una excelente profesional! Es muy atenta, cuidadosa y detallista! Estoy muy conforme con su trabajo y con la experiencia en si: la prueba de peinado y el peinado el dia del civil. Durante la prueba me mostró distintas opciones y supo interpretar a la perfección lo que yo quería. Me senti muy bien y estoy feliz con el resultado final. El peinado me duró muchisimo tiempo! Además ofrece maquillaje y tratamientos faciales. Super completo! Trabaja con productos de excelente calidad. La recomiendo y seguramente volveré!",
   },
   {
     key: "19-susana-acevedo",
@@ -161,7 +161,7 @@ export const GOOGLE_REVIEWS_IMPORT: GoogleImportReview[] = [
     name: "Vanesa Delgadino",
     rating: 5,
     ago: "Hace un año",
-    text: "El trabajo de Thalia es impecable, es detallista, tiene muy buen gusto y manejo de interpretar lo que quiere la clienta. Me hice dos maquillajes para eventos muy distintos y cada maquillaje fue acorde a la ocasión y mis preferencias. La super recomiendo!!",
+    text: "El trabajo de Thalía es impecable, es detallista, tiene muy buen gusto y manejo de interpretar lo que quiere la clienta. Me hice dos maquillajes para eventos muy distintos y cada maquillaje fue acorde a la ocasión y mis preferencias. La super recomiendo!!",
   },
   {
     key: "24-stella-garcia",
@@ -212,7 +212,7 @@ export const GOOGLE_REVIEWS_IMPORT: GoogleImportReview[] = [
     name: "Maribel DiaZ",
     rating: 5,
     ago: "Hace un año",
-    text: "Thalia es una genia y una gran profesional, excelente trabajo, muy dedicada . Amamos como maquillo mi hermana en sus 15. Muchas gracias. 😊 ❤️",
+    text: "Thalía es una genia y una gran profesional, excelente trabajo, muy dedicada . Amamos como maquillo mi hermana en sus 15. Muchas gracias. 😊 ❤️",
   },
   { key: "33-benjamin-di-tella", name: "Benjamin Di Tella", rating: 5, ago: "Hace un año", text: "Nunca me senti tan hermose. Una artista." },
   {
@@ -220,14 +220,14 @@ export const GOOGLE_REVIEWS_IMPORT: GoogleImportReview[] = [
     name: "Emm Z.",
     rating: 5,
     ago: "Hace un año",
-    text: "Thalia es una gran profesional. Carismática y detallista, no se le escapa ninguna arista de su trabajo. Además, súper divertido trabajar con ella, hace de tu día más importante, una experiencia divina desde el inicio. Cómo cosmetóloga, es excelente y sabe lo que hace. Magia, brillos y saber. Sin dudas, voy a seguir yendo",
+    text: "Thalía es una gran profesional. Carismática y detallista, no se le escapa ninguna arista de su trabajo. Además, súper divertido trabajar con ella, hace de tu día más importante, una experiencia divina desde el inicio. Cómo cosmetóloga, es excelente y sabe lo que hace. Magia, brillos y saber. Sin dudas, voy a seguir yendo",
   },
   {
     key: "35-laura-montes",
     name: "Laura Montes",
     rating: 5,
     ago: "Hace un año",
-    text: "Thalia es la mejor.! Me encanta maquillarme con ella para cada evento que tengo, siempre me duran toda la noche. Usa productos increíbles y su trabajo es súper prolijo. Más que recomendable.!",
+    text: "Thalía es la mejor.! Me encanta maquillarme con ella para cada evento que tengo, siempre me duran toda la noche. Usa productos increíbles y su trabajo es súper prolijo. Más que recomendable.!",
   },
   { key: "36-julieta-ibanez", name: "Julieta Ibañez", rating: 5, ago: "Hace un año", text: "Excelente atención y profesionalismo ❤️" },
   {
@@ -256,7 +256,7 @@ export const GOOGLE_REVIEWS_IMPORT: GoogleImportReview[] = [
     name: "Grecia Marin",
     rating: 5,
     ago: "Hace 2 años",
-    text: "Excelente servicio.. Fui atendida por Thalia y quedé encantada, su profesionalismo, conocimiento y dedicación hacen que la experiencia sea maravillosa..",
+    text: "Excelente servicio.. Fui atendida por Thalía y quedé encantada, su profesionalismo, conocimiento y dedicación hacen que la experiencia sea maravillosa..",
   },
   {
     key: "41-fiorella-botti",
@@ -305,7 +305,7 @@ export const GOOGLE_REVIEWS_IMPORT: GoogleImportReview[] = [
     name: "Cinthia Lovera",
     rating: 5,
     ago: "Hace 2 años",
-    text: "Thalia es una profesional con todas las letras, cuando te explica lo que necesita tu piel, se hace muy facil de entenderla, y mas alla de eso trabaja hermoso, tanto en el maquillaje como en cosmetologia, 100% recomendable",
+    text: "Thalía es una profesional con todas las letras, cuando te explica lo que necesita tu piel, se hace muy facil de entenderla, y mas alla de eso trabaja hermoso, tanto en el maquillaje como en cosmetologia, 100% recomendable",
   },
   {
     key: "48-victoria-kustermann",
@@ -319,7 +319,7 @@ export const GOOGLE_REVIEWS_IMPORT: GoogleImportReview[] = [
     name: "Mel Zerda",
     rating: 5,
     ago: "Hace 2 años",
-    text: "Me encanta el espacio y Thalia es una gran profesional! Súper recomendable todos los tratamientos y la dedicación que le pone. Ame el perfilado de cejas la verdad soy bastante hincha con el asunto y ella me escucho y tuvo paciencia en el proceso",
+    text: "Me encanta el espacio y Thalía es una gran profesional! Súper recomendable todos los tratamientos y la dedicación que le pone. Ame el perfilado de cejas la verdad soy bastante hincha con el asunto y ella me escucho y tuvo paciencia en el proceso",
   },
   {
     key: "50-vicky-garcia",
@@ -333,7 +333,7 @@ export const GOOGLE_REVIEWS_IMPORT: GoogleImportReview[] = [
     name: "Sol Canelas",
     rating: 5,
     ago: "Hace 2 años",
-    text: "Atenderse con Thalia es lo más 🧡😭 Es súper dedicada y atenta! Te recibe con una merienda y se acuerda de todos los detalles. El servicio es excelente y sumada la charla se pasan las horas volando 🫶🏼",
+    text: "Atenderse con Thalía es lo más 🧡😭 Es súper dedicada y atenta! Te recibe con una merienda y se acuerda de todos los detalles. El servicio es excelente y sumada la charla se pasan las horas volando 🫶🏼",
   },
   {
     key: "52-leticia-duarte",

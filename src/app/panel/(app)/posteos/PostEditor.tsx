@@ -15,7 +15,7 @@ import {
 } from "@/lib/domain/posts";
 
 // Editor de posteos: los textos de cada plantilla quedan guardados en este navegador
-// (localStorage), así Thalia retoma donde dejó. La foto de fondo no se guarda.
+// (localStorage), así Thalía retoma donde dejó. La foto de fondo no se guarda.
 const STORAGE_KEY = "tm-posteos-v1";
 
 type Saved = Partial<Record<PostTemplate, PostTexts>>;

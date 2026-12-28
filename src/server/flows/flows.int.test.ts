@@ -180,7 +180,7 @@ describe("Fase 3 — reserva skincare y pago por transferencia", () => {
     expect((await getBooking(bookingId))!.status).toBe("awaiting_payment");
   });
 
-  it("un comprobante solo es visible para Thalia, nunca por URL pública (Firestore, plan Spark)", async () => {
+  it("un comprobante solo es visible para Thalía, nunca por URL pública (Firestore, plan Spark)", async () => {
     const { bookingId } = await bookFuture();
     const b = await uploadReceipt(manageTokenFor(bookingId), JPG, "Clienta Uno", NOW);
     const ref = b.deposit.receipts[0].path;
@@ -252,7 +252,7 @@ describe("Fase 4 — gestión", () => {
     return { bookingId, slot, token: manageTokenFor(bookingId) };
   }
 
-  it("una reserva del mismo día no muestra datos de transferencia hasta que Thalia la aprueba", async () => {
+  it("una reserva del mismo día no muestra datos de transferencia hasta que Thalía la aprueba", async () => {
     const slot = await putSlot({ date: "2026-11-02", time: "16:00", durationMin: 120, modality: "in_person" });
     const r = await createSkincareBooking({ ...client(1), serviceId: LIMPIEZA, slotId: slot.id }, { now: NOW });
     expect(r.status).toBe("awaiting_approval");
@@ -318,7 +318,7 @@ describe("Fase 4 — gestión", () => {
     await expect(rescheduleByClient(token, s3.id, NOW)).rejects.toThrow(/WhatsApp/);
   });
 
-  it("Thalia puede cancelar ignorando la regla de 48 hs y marcar asistencia", async () => {
+  it("Thalía puede cancelar ignorando la regla de 48 hs y marcar asistencia", async () => {
     const a = await confirmed("2026-11-03", "09:00", 1);
     const b = await adminCancel(a.bookingId, { refund: true, destination: "alias.x" }, arLocalToInstant("2026-11-03", "08:00"));
     expect(b.status).toBe("cancelled_refunded");
@@ -390,7 +390,7 @@ describe("Fase 5 — maquillaje", () => {
     );
   });
 
-  it("vence si no sube el comprobante en 48 hs y avisa a Thalia", async () => {
+  it("vence si no sube el comprobante en 48 hs y avisa a Thalía", async () => {
     const { bookingId } = await createMakeupRequest(request, { now: NOW });
     await acceptMakeup(bookingId, { finalPrice: 240000, startTime: "16:00" }, NOW);
     await runTick(new Date(NOW.getTime() + 47 * H));
@@ -443,7 +443,7 @@ describe("Fase 6 — recordatorios", () => {
     expect(report24.reminders).toEqual([{ bookingId: r.bookingId, offset: 24, delivered: true }]);
   });
 
-  it("re-avisa a Thalia una sola vez por comprobante sin verificar", async () => {
+  it("re-avisa a Thalía una sola vez por comprobante sin verificar", async () => {
     const { bookingId } = await bookFuture();
     await uploadReceipt(manageTokenFor(bookingId), JPG, "Clienta Uno", NOW);
     await runTick(new Date(NOW.getTime() + 59 * MIN));
@@ -478,14 +478,14 @@ describe("Fase 2 — agenda", () => {
   });
 });
 
-describe("Reservas cargadas por Thalia", () => {
+describe("Reservas cargadas por Thalía", () => {
   const base = { serviceId: LIMPIEZA, name: "Marta Ruiz", phone: "11 6000-0001", email: "", firstVisit: false };
 
   it("en un horario libre, con la seña recibida: queda confirmada y el horario reservado", async () => {
     const slot = await putSlot({ date: "2026-11-10", time: "09:00", durationMin: 120, modality: "in_person" });
     const b = await createAdminBooking({ ...base, slotId: slot.id, depositPaid: true, notifyClient: true }, NOW);
     expect(b).toMatchObject({ status: "confirmed", deposit: { status: "verified", amount: 20000 }, balance: { amount: 30000 }, client: { phone: "+5491160000001", email: "" } });
-    expect(b.history[0]).toMatchObject({ by: "admin", note: "Cargada por Thalia" });
+    expect(b.history[0]).toMatchObject({ by: "admin", note: "Cargada por Thalía" });
     expect(await getSlot(slot.id)).toMatchObject({ status: "booked", bookingId: b.id, heldUntil: null });
     // Sin email: el aviso va solo por WhatsApp.
     expect(sent.map((s) => s.channel + ":" + (s.template ?? ""))).toEqual(["whatsapp:turno_confirmado"]);
@@ -506,7 +506,7 @@ describe("Reservas cargadas por Thalia", () => {
     // Ese horario no aparece disponible para otras clientas.
     const avail = await getAvailability(LIMPIEZA, NOW);
     expect(avail.flatMap((d) => d.slots.map((s) => s.id))).not.toContain("2026-11-12_1800");
-    // Cuando llega la seña, Thalia la confirma.
+    // Cuando llega la seña, Thalía la confirma.
     const done = await confirmDepositManually(b.id, {}, NOW);
     expect(done.status).toBe("confirmed");
     expect((await getSlot("2026-11-12_1800"))!.status).toBe("booked");
@@ -623,7 +623,7 @@ describe("Calendario, mensajes completos y reenvíos", () => {
     expect(ok).toMatch(/Agendalo en Google Calendar: http:\/\/localhost:3000\/turnos\/gestionar\/[\w-]+\/google-calendar/);
   });
 
-  it("Thalia puede reenviar el recordatorio sin alterar los recordatorios programados", async () => {
+  it("Thalía puede reenviar el recordatorio sin alterar los recordatorios programados", async () => {
     const { bookingId } = await bookFuture(1, "09:00", "2026-11-10");
     await confirmDepositManually(bookingId, {}, NOW);
     sent.length = 0;

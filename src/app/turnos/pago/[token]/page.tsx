@@ -25,7 +25,7 @@ export default async function PagoPage(props: PageProps<"/turnos/pago/[token]">)
 
       {b.status === "awaiting_approval" && (
         <Alert tone="warn" title="Tu solicitud está pendiente de confirmación">
-          Como el turno es para hoy, Thalia tiene que aprobarlo. Cuando lo apruebe te llega por email y WhatsApp el link para transferir la
+          Como el turno es para hoy, Thalía tiene que aprobarlo. Cuando lo apruebe te llega por email y WhatsApp el link para transferir la
           seña. <strong>No transfieras nada todavía.</strong>
           {b.approvalDeadline && <> Vas a tener una respuesta antes de las {arTimeStr(b.approvalDeadline)} hs.</>}
         </Alert>
@@ -33,14 +33,14 @@ export default async function PagoPage(props: PageProps<"/turnos/pago/[token]">)
 
       {b.status === "requested" && (
         <Alert tone="info" title="Recibimos tu solicitud">
-          Thalia la va a revisar y, si tiene la fecha disponible, te manda el precio final y el link para abonar la seña.
+          Thalía la va a revisar y, si tiene la fecha disponible, te manda el precio final y el link para abonar la seña.
         </Alert>
       )}
 
       {payment && (
         <>
           {payment.resubmitReason && (
-            <Alert tone="warn" title="Thalia necesita que vuelvas a enviar el comprobante">
+            <Alert tone="warn" title="Thalía necesita que vuelvas a enviar el comprobante">
               Motivo: {payment.resubmitReason}
             </Alert>
           )}
@@ -93,7 +93,7 @@ export default async function PagoPage(props: PageProps<"/turnos/pago/[token]">)
 
       {b.status === "awaiting_verification" && (
         <Alert tone="ok" title="Recibimos tu comprobante">
-          Thalia lo va a verificar y te llega la confirmación por email y WhatsApp.
+          Thalía lo va a verificar y te llega la confirmación por email y WhatsApp.
         </Alert>
       )}
 

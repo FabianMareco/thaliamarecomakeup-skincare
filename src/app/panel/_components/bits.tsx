@@ -40,7 +40,7 @@ export function BookingRow({ b, extra }: { b: Booking; extra?: React.ReactNode }
 }
 
 export function ReceiptPreview({ bookingId, index, receipt }: { bookingId: string; index: number; receipt: Receipt }) {
-  if (!receipt.path) return <p className="text-sm text-muted">Sin archivo (cargado por Thalia).</p>;
+  if (!receipt.path) return <p className="text-sm text-muted">Sin archivo (cargado por Thalía).</p>;
   const src = `/api/panel/comprobante?b=${encodeURIComponent(bookingId)}&i=${index}`;
   const isPdf = receipt.contentType === "application/pdf";
   return (

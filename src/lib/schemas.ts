@@ -71,7 +71,7 @@ const totalPriceSchema = z.union([z.literal(""), z.coerce.number().int().min(0, 
 export const pricingSchema = z.object({ extras: extrasSchema, totalPrice: totalPriceSchema });
 export type PricingInput = z.input<typeof pricingSchema>;
 
-/** Reserva cargada a mano por Thalia (por ejemplo, una clienta que reservó por WhatsApp). */
+/** Reserva cargada a mano por Thalía (por ejemplo, una clienta que reservó por WhatsApp). */
 export const adminBookingSchema = z
   .object({
     serviceId: z.string().min(1, "Elegí el tratamiento").max(150),

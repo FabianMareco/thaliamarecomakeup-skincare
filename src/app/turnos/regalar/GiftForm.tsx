@@ -5,13 +5,13 @@ import { cx, Field, Input, Select, Textarea } from "@/components/ui";
 import { waLink } from "@/lib/domain/phone";
 
 // Arma el pedido de regalo y lo abre en WhatsApp. No guarda nada ni cobra:
-// Thalia coordina el pago y la tarjeta de regalo por chat.
+// Thalía coordina el pago y la tarjeta de regalo por chat.
 
 export type GiftOption = { group: string; name: string; price: string };
 
 export function giftMessage(f: { from: string; to: string; service: string; message: string; delivery: string }): string {
   return [
-    "Hola Thalia! Quiero regalar una experiencia 🎁",
+    "Hola Thalía! Quiero regalar una experiencia 🎁",
     "",
     `Servicio: ${f.service || "a elegir (quiero que me recomiendes)"}`,
     `Para: ${f.to}`,

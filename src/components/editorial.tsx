@@ -104,7 +104,7 @@ export function SiteFooter({ name, zone, whatsapp }: { name: string; zone: strin
         </div>
         {/* Firma del sitio */}
         <div className="mt-6 flex flex-col gap-2 border-t border-line pt-5 text-[12px] leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {Math.max(new Date().getFullYear(), LAUNCH_YEAR)} Thalia Mareco. Todos los derechos reservados.</p>
+          <p>© {Math.max(new Date().getFullYear(), LAUNCH_YEAR)} Thalía Mareco. Todos los derechos reservados.</p>
           <p>
             Desarrollado por{" "}
             <a
@@ -124,7 +124,7 @@ export function SiteFooter({ name, zone, whatsapp }: { name: string; zone: strin
 }
 
 /**
- * Espacio para una foto real de Thalia. Sin foto muestra una composición tipográfica
+ * Espacio para una foto real de Thalía. Sin foto muestra una composición tipográfica
  * sobria (nunca una imagen de stock ni un recuadro vacío).
  */
 export function PhotoFrame({

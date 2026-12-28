@@ -4,7 +4,7 @@ import { getAdmin } from "@/server/auth";
 import { dayAgendaImage } from "@/server/images";
 import { loadTenant } from "@/server/repo/tenant";
 
-// Imagen con la agenda de un día y los datos de las pacientes. Solo para Thalia.
+// Imagen con la agenda de un día y los datos de las pacientes. Solo para Thalía.
 //   /api/panel/imagen/agenda?date=2026-11-16
 export async function GET(req: Request) {
   if (!(await getAdmin())) return new NextResponse("No autorizado", { status: 401 });

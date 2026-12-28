@@ -43,7 +43,7 @@ export function makeupLines(b: {
 /**
  * Makeup: los precios de lista son por persona y cada persona puede tener un
  * servicio distinto. Estimado = suma de precio × personas de cada línea (sin
- * viático). Es el que se propone en el panel al aceptar; Thalia puede ajustarlo.
+ * viático). Es el que se propone en el panel al aceptar; Thalía puede ajustarlo.
  */
 export function makeupEstimate(lines: MakeupLine[]): number {
   return lines.reduce((sum, l) => sum + l.price * qty(l.quantity), 0);
@@ -66,7 +66,7 @@ export function listPrice(servicePrice: number, extras: Extra[] = []): number {
   return servicePrice + extras.reduce((sum, e) => sum + e.price, 0);
 }
 
-/** Total a cobrar: el precio de combo que fijó Thalia o, si no hay, el de lista. */
+/** Total a cobrar: el precio de combo que fijó Thalía o, si no hay, el de lista. */
 export function bookingTotal(b: { service: { price: number }; extras?: Extra[]; totalPrice?: number }): number {
   return b.totalPrice ?? listPrice(b.service.price, b.extras);
 }

@@ -8,7 +8,7 @@ import { LoginForm } from "./LoginForm";
 
 export const metadata: Metadata = { title: "Ingresar al panel", robots: { index: false } };
 
-const PHRASES = ["Skincare & Makeup", "Thalia Mareco", "Cosmetología", "Maquillaje profesional", "Tratamientos faciales", "Novias & eventos"];
+const PHRASES = ["Skincare & Makeup", "Thalía Mareco", "Cosmetología", "Maquillaje profesional", "Tratamientos faciales", "Novias & eventos"];
 
 export default async function LoginPage() {
   if (await getAdmin()) redirect("/panel");
@@ -21,7 +21,7 @@ export default async function LoginPage() {
       <div className="animate-reveal w-full max-w-sm space-y-8 rounded-[4px] border border-champagne bg-paper/95 p-7 shadow-[0_24px_70px_-30px_rgba(48,39,36,0.55)] backdrop-blur-sm sm:p-9">
         <div className="space-y-3 text-center">
           <Eyebrow className="justify-center">Panel</Eyebrow>
-          <h1 className="font-display text-[2.6rem] font-medium leading-none tracking-[-0.01em]">Thalia Mareco</h1>
+          <h1 className="font-display text-[2.6rem] font-medium leading-none tracking-[-0.01em]">Thalía Mareco</h1>
           <p className="text-[10px] font-semibold uppercase tracking-[0.34em] text-muted">Skincare · Makeup</p>
           <span aria-hidden className="mx-auto block h-px w-10 bg-champagne" />
         </div>

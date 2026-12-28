@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 // Reseñas de clientas. Llegan desde la web como "pendientes" y solo se publican
-// cuando Thalia las aprueba desde el panel.
+// cuando Thalía las aprueba desde el panel.
 
 export type ReviewLine = "skincare" | "makeup";
 export type ReviewStatus = "pending" | "approved" | "hidden";
-/** web: la dejó la clienta en el sitio. google: Thalia la copió de su perfil de Google Maps. */
+/** web: la dejó la clienta en el sitio. google: Thalía la copió de su perfil de Google Maps. */
 export type ReviewSource = "web" | "google";
 
 export type Review = {
@@ -61,7 +61,7 @@ export function averageRating(reviews: { rating: number }[]): number | null {
   return Math.round((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) * 10) / 10;
 }
 
-/** Reseña copiada de Google por Thalia (se publica directo; el servicio es opcional). */
+/** Reseña copiada de Google por Thalía (se publica directo; el servicio es opcional). */
 export const googleReviewSchema = z.object({
   name: z
     .string()

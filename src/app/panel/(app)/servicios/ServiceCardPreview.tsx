@@ -6,7 +6,7 @@ import { formatARS, skincareDeposit } from "@/lib/domain/money";
 
 /**
  * Vista previa de la tarjeta del tratamiento, con el mismo diseño que en /turnos/estetica.
- * Se actualiza mientras Thalia escribe, sube la foto o mueve la intensidad (antes de guardar).
+ * Se actualiza mientras Thalía escribe, sube la foto o mueve la intensidad (antes de guardar).
  */
 export function ServiceCardPreview({
   name,

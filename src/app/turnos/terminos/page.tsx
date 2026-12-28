@@ -28,8 +28,8 @@ export default async function TerminosPage() {
             Al reservar, el horario queda tomado y tenés {sk.receiptUploadMinutes} minutos para transferir la seña de {formatARS(sk.depositAmount)} y subir
             el comprobante. Si no llega a tiempo, el horario se libera.
           </li>
-          <li>La reserva queda confirmada cuando Thalia verifica la transferencia. Te avisamos por email.</li>
-          {sk.sameDayRequiresApproval && <li>Los turnos para el mismo día quedan sujetos a la aprobación de Thalia.</li>}
+          <li>La reserva queda confirmada cuando Thalía verifica la transferencia. Te avisamos por email.</li>
+          {sk.sameDayRequiresApproval && <li>Los turnos para el mismo día quedan sujetos a la aprobación de Thalía.</li>}
           <li>
             Desde el link de tu reserva podés reprogramarla{sk.maxSelfReschedules > 0 ? ` (hasta ${sk.maxSelfReschedules} ${sk.maxSelfReschedules === 1 ? "vez" : "veces"})` : ""} o cancelarla
             según la política de {sk.cancellationWindowHours} hs indicada arriba.
@@ -40,11 +40,11 @@ export default async function TerminosPage() {
       <LegalSection title="Maquillaje y peinado">
         <p>{t.policies.makeup}</p>
         <ul>
-          <li>Enviar el formulario es una solicitud: la fecha queda reservada recién cuando Thalia la acepta y se acredita la seña.</li>
+          <li>Enviar el formulario es una solicitud: la fecha queda reservada recién cuando Thalía la acepta y se acredita la seña.</li>
           <li>
             Una vez aceptada, tenés {mk.receiptUploadHours} horas para transferir la seña del {mk.depositPercent} % y subir el comprobante.
           </li>
-          <li>El precio final, el horario y el viático (si es a domicilio) los confirma Thalia al aceptar la solicitud.</li>
+          <li>El precio final, el horario y el viático (si es a domicilio) los confirma Thalía al aceptar la solicitud.</li>
         </ul>
       </LegalSection>
 

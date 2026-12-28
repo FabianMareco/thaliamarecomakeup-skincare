@@ -153,7 +153,7 @@ export async function publicGallery(kind: GalleryKind): Promise<SiteMedia[]> {
   return settings[kind] ? items : [];
 }
 
-/** URL de la foto de «Quién soy» (la que subió Thalia o la que viene con la web), o nada si la apagó. */
+/** URL de la foto de «Quién soy» (la que subió Thalía o la que viene con la web), o nada si la apagó. */
 export async function publicAvatarUrl(): Promise<string | undefined> {
   const [settings, items] = await Promise.all([getGallerySettings(), listSiteMedia("avatar")]);
   return avatarUrl(settings, items[0]);

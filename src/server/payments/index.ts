@@ -53,7 +53,7 @@ export const bankTransfer: PaymentMethod = {
     return transition(withReceipt, "submit_receipt", { at, by: evidence.by });
   },
   refund(booking) {
-    // Reintegro siempre manual: Thalia transfiere y lo marca en el panel.
+    // Reintegro siempre manual: Thalía transfiere y lo marca en el panel.
     return { kind: "manual", amount: booking.deposit.amount, destination: booking.deposit.refundDestination };
   },
 };

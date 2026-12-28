@@ -105,7 +105,7 @@ export default async function MaquillajePage() {
           </div>
         </div>
 
-        {/* Galería de trabajos (Thalia la habilita desde el panel). */}
+        {/* Galería de trabajos (Thalía la habilita desde el panel). */}
         {gallery.length > 0 && (
           <section aria-labelledby="trabajos" className="border-t border-champagne/25 py-14">
             <div className="mb-2 flex items-end justify-between gap-4">
@@ -114,7 +114,7 @@ export default async function MaquillajePage() {
               </h2>
               <p className="text-[13px] text-champagne">Deslizá para ver más</p>
             </div>
-            <GalleryStrip dark label="Trabajos de maquillaje" items={galleryItems(gallery, "Maquillaje realizado por Thalia")} />
+            <GalleryStrip dark label="Trabajos de maquillaje" items={galleryItems(gallery, "Maquillaje realizado por Thalía")} />
           </section>
         )}
 

@@ -1,6 +1,6 @@
-# Turnos Thalia Mareco (Skincare + Makeup)
+# Turnos Thalía Mareco (Skincare + Makeup)
 
-Sistema de reservas: las clientas reservan tratamientos faciales o solicitan fecha de maquillaje, transfieren la seña y suben el comprobante; Thalia verifica y gestiona todo desde un panel pensado para el celular.
+Sistema de reservas: las clientas reservan tratamientos faciales o solicitan fecha de maquillaje, transfieren la seña y suben el comprobante; Thalía verifica y gestiona todo desde un panel pensado para el celular.
 
 **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Firebase (Firestore, Auth y, opcionalmente, Storage) con Admin SDK · Resend · WhatsApp Cloud API · date-fns + @date-fns/tz.
 
@@ -13,7 +13,7 @@ Sistema de reservas: las clientas reservan tratamientos faciales o solicitan fec
 | `/turnos/maquillaje` | Catálogo y solicitud de maquillaje |
 | `/turnos/pago/[token]` | Datos de transferencia y carga del comprobante |
 | `/turnos/gestionar/[token]` | Estado, reprogramación y cancelación por la clienta |
-| `/panel` | Panel de Thalia (pendientes, agenda, horarios, clientas, servicios, configuración) |
+| `/panel` | Panel de Thalía (pendientes, agenda, horarios, clientas, servicios, configuración) |
 | `/api/cron/tick` | Tarea programada (cada 15 min, `Authorization: Bearer $CRON_SECRET`) |
 
 ## Estructura
@@ -85,9 +85,9 @@ La copia incluye configuración, servicios, horarios, reservas, clientas, avisos
 ### Notas técnicas
 
 - **Links de pago/gestión:** el token es un valor de 32 bytes base64url derivado con HMAC (`LINK_SECRET`) del id de la reserva. En la base solo se guarda su hash SHA-256, y el servidor puede volver a armar el link en cada recordatorio. Cambiar `LINK_SECRET` invalida los links ya enviados.
-- **Comprobantes:** el archivo pasa por el servidor, que valida el tipo real (JPG/PNG/WEBP/PDF) y el tamaño (5 MB). Vercel limita el cuerpo de una request a ~4,5 MB, por eso el navegador achica antes las fotos grandes. Thalia los ve desde el panel, siempre con sesión.
+- **Comprobantes:** el archivo pasa por el servidor, que valida el tipo real (JPG/PNG/WEBP/PDF) y el tamaño (5 MB). Vercel limita el cuerpo de una request a ~4,5 MB, por eso el navegador achica antes las fotos grandes. Thalía los ve desde el panel, siempre con sesión.
 - **Dónde se guardan los comprobantes** (`RECEIPT_STORAGE`, ver `src/server/receiptStore.ts`):
   - `firestore` (por defecto): dentro de Firestore, partidos en pedazos de menos de 1 MB. No requiere el plan Blaze.
-  - `storage`: Firebase Storage (requiere plan Blaze). Para cambiar: pasar a Blaze, crear el bucket, publicar `npx firebase deploy --only storage`, y definir `RECEIPT_STORAGE=storage` y `FIREBASE_STORAGE_BUCKET`. Thalia los ve con una URL firmada de 5 minutos.
+  - `storage`: Firebase Storage (requiere plan Blaze). Para cambiar: pasar a Blaze, crear el bucket, publicar `npx firebase deploy --only storage`, y definir `RECEIPT_STORAGE=storage` y `FIREBASE_STORAGE_BUCKET`. Thalía los ve con una URL firmada de 5 minutos.
   - Cada comprobante guarda dónde quedó, así que al cambiar de opción los anteriores se siguen viendo.
 - **Recordatorios:** el cron "reclama" cada recordatorio en una transacción antes de enviarlo, así ejecuciones solapadas no duplican. Si fallan todos los canales, libera el reclamo para reintentar.

@@ -43,7 +43,7 @@ export function ReviewActions({ id, status }: { id: string; status: ReviewStatus
   );
 }
 
-/** Thalia pega una reseña de su perfil de Google para mostrarla en la web. */
+/** Thalía pega una reseña de su perfil de Google para mostrarla en la web. */
 export function GoogleReviewForm() {
   const { pending, error, done, run } = useAction();
   const empty = { name: "", line: "" as "" | "skincare" | "makeup", rating: 5, text: "" };

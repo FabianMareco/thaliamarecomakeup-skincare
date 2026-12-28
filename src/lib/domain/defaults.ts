@@ -11,14 +11,14 @@ const weekdaySlots: TemplateSlot[] = [
 ];
 
 export const DEFAULT_TENANT: Tenant = {
-  name: "Thalia Mareco",
+  name: "Thalía Mareco",
   whatsappNumber: "+5491158470009",
   publicZone: "Zona Tribunales, CABA",
   privateAddress: "",
   notificationEmail: "",
   timezone: "America/Argentina/Buenos_Aires",
   bankTransfer: {
-    holderName: "Thalia Evelyn Mareco Gimenez",
+    holderName: "Thalía Evelyn Mareco Gimenez",
     alias: "thalia.mareco.makeup",
     cvu: "0000003100049881664215",
     provider: "Mercado Pago",

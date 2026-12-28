@@ -20,7 +20,7 @@ import { ensureGoogleReviewsImported, getReviewSettings, publicReviews } from "@
 
 export const metadata: Metadata = {
   title: "Reservá tu turno",
-  description: "Reservá online tu tratamiento facial o pedí tu fecha de maquillaje y peinado con Thalia Mareco, en Zona Tribunales, CABA.",
+  description: "Reservá online tu tratamiento facial o pedí tu fecha de maquillaje y peinado con Thalía Mareco, en Zona Tribunales, CABA.",
   alternates: { canonical: "/turnos" },
 };
 
@@ -35,7 +35,7 @@ export default async function TurnosPage() {
     publicReviews(500),
     getReviewSettings(),
   ]);
-  // Galerías que Thalia habilitó desde el panel y que tienen fotos.
+  // Galerías que Thalía habilitó desde el panel y que tienen fotos.
   const galleries = GALLERY_KINDS.map((kind) => ({ kind, items: gallerySettings[kind] ? media.filter((m) => m.kind === kind) : [] })).filter(
     (g) => g.items.length > 0,
   );
@@ -106,7 +106,7 @@ export default async function TurnosPage() {
             .join("")
             .slice(0, 2)}
           label={tenant.name}
-          marquee={["Skincare & Makeup", "Thalia Mareco", "Cosmetología", "Maquillaje profesional", "Tratamientos faciales", "Novias & eventos"]}
+          marquee={["Skincare & Makeup", "Thalía Mareco", "Cosmetología", "Maquillaje profesional", "Tratamientos faciales", "Novias & eventos"]}
           eager
           className="aspect-[4/5] w-full animate-fade lg:max-w-none"
         />
@@ -153,7 +153,7 @@ export default async function TurnosPage() {
             <AboutEyebrow avatar={avatar}>
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">Quién soy</p>
               <h2 className="mt-3 font-display text-4xl font-medium leading-none sm:text-[44px]">
-                Hola, soy <em>Thalia</em>
+                Hola, soy <em>Thalía</em>
               </h2>
             </AboutEyebrow>
             <p className="mt-5 line-clamp-6 text-[16px] leading-relaxed text-muted sm:line-clamp-none">{ABOUT_TEXT}</p>
@@ -182,7 +182,7 @@ export default async function TurnosPage() {
           </div>
           <div className="-mx-5 mt-6 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
             {studio.map((m) => (
-              <PhotoFrame key={m.id} src={siteMediaUrl(m)} alt={m.alt || "Estudio de Thalia"} className="aspect-[4/5] w-[72vw] shrink-0 snap-start sm:w-auto" />
+              <PhotoFrame key={m.id} src={siteMediaUrl(m)} alt={m.alt || "Estudio de Thalía"} className="aspect-[4/5] w-[72vw] shrink-0 snap-start sm:w-auto" />
             ))}
           </div>
         </Container>
@@ -207,7 +207,7 @@ export default async function TurnosPage() {
                 </p>
                 <GalleryStrip
                   label={g.kind === "skincare" ? "Resultados de skincare" : "Trabajos de makeup"}
-                  items={galleryItems(g.items, g.kind === "skincare" ? "Resultado de un tratamiento facial" : "Maquillaje realizado por Thalia")}
+                  items={galleryItems(g.items, g.kind === "skincare" ? "Resultado de un tratamiento facial" : "Maquillaje realizado por Thalía")}
                 />
               </section>
             ))}
@@ -236,7 +236,7 @@ export default async function TurnosPage() {
         </div>
       </Container>
 
-      {/* Reseñas: las aprobadas por Thalia, y la invitación a dejar una. */}
+      {/* Reseñas: las aprobadas por Thalía, y la invitación a dejar una. */}
       <Container className="pt-16 sm:pt-20">
         <div className="mb-6 flex items-end justify-between gap-4 border-b border-espresso pb-4">
           <h2 className="font-display text-4xl font-medium">

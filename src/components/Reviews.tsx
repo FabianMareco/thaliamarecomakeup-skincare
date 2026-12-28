@@ -3,7 +3,7 @@ import { REVIEW_LINE_LABEL, type PublicReview } from "@/lib/domain/reviews";
 import { ReviewsCarousel } from "./ReviewsCarousel";
 import { cx } from "./ui";
 
-// Muro público de reseñas aprobadas por Thalia.
+// Muro público de reseñas aprobadas por Thalía.
 
 export function Stars({ value, className }: { value: number; className?: string }) {
   return (

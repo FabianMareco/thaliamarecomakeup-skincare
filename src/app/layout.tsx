@@ -18,11 +18,11 @@ const description = "Tratamientos faciales y maquillaje profesional en Zona Trib
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: "Thalia Mareco · Skincare & Makeup", template: "%s · Thalia Mareco" },
+  title: { default: "Thalía Mareco · Skincare & Makeup", template: "%s · Thalía Mareco" },
   description,
-  applicationName: "Thalia Mareco",
+  applicationName: "Thalía Mareco",
   // La imagen al compartir sale de app/opengraph-image.jpg y app/twitter-image.jpg.
-  openGraph: { type: "website", locale: "es_AR", siteName: "Thalia Mareco · Skincare & Makeup", description },
+  openGraph: { type: "website", locale: "es_AR", siteName: "Thalía Mareco · Skincare & Makeup", description },
   twitter: { card: "summary_large_image" },
 };
 

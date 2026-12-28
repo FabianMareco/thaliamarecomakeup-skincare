@@ -126,12 +126,12 @@ export async function confirmDepositManually(
           path: stored?.path ?? "",
           contentType: stored?.contentType,
           uploadedAt: now,
-          payerName: opts.payerName?.trim() || "(cargado por Thalia)",
+          payerName: opts.payerName?.trim() || "(cargado por Thalía)",
           source: "admin",
         };
         next = paymentMethodFor(cur).confirm(cur, { kind: "receipt", receipt, by: "admin" }, now);
       } else if (cur.status === "awaiting_verification" && stored) {
-        next = { ...cur, deposit: { ...cur.deposit, receipts: [...cur.deposit.receipts, { path: stored.path, contentType: stored.contentType, uploadedAt: now, payerName: opts.payerName?.trim() || "(cargado por Thalia)", source: "admin" }] } };
+        next = { ...cur, deposit: { ...cur.deposit, receipts: [...cur.deposit.receipts, { path: stored.path, contentType: stored.contentType, uploadedAt: now, payerName: opts.payerName?.trim() || "(cargado por Thalía)", source: "admin" }] } };
       }
       next = markLastReceipt(next, { reviewedAt: now, result: "approved" });
       next = transition(next, "approve_receipt", { at: now, by: "admin", note: "Seña confirmada por fuera del sistema" });
@@ -155,7 +155,7 @@ export async function adminReschedule(bookingId: string, newSlotId: string, now 
   return result.booking;
 }
 
-/** Mueve una reserva de skincare a otro horario (usado por Thalia y por la clienta). */
+/** Mueve una reserva de skincare a otro horario (usado por Thalía y por la clienta). */
 export async function moveToSlot(
   bookingId: string,
   newSlotId: string,
@@ -175,7 +175,7 @@ export async function moveToSlot(
     const oldSlot = await txGetSlot(tx, cur.slotId);
     const newSlot = await txGetSlot(tx, newSlotId);
     const service = { durationMin: cur.service.durationMin, modality: cur.modality ?? "in_person" };
-    // Thalia puede ignorar el horizonte de reserva; la clienta no.
+    // Thalía puede ignorar el horizonte de reserva; la clienta no.
     const horizon = by === "admin" ? 3650 : tenant.skincare.bookingHorizonDays;
     if (!newSlot || !isBookable(newSlot, service, now, horizon)) {
       throw new UserError("Ese horario ya no está disponible. Elegí otro, por favor.");
