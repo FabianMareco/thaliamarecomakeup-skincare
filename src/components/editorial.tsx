@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SocialLinks } from "./Social";
 import type { CSSProperties, ReactNode } from "react";
 import { PrivacyNotice } from "./site";
 import { cx } from "./ui";
@@ -94,6 +95,8 @@ export function SiteFooter({ name, zone, whatsapp }: { name: string; zone: strin
           <div>
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-muted">Contacto</p>
             {whatsapp}
+            <p className="mb-2 mt-6 text-[11px] font-semibold uppercase tracking-[0.24em] text-muted">Seguime</p>
+            <SocialLinks labels className="flex-col items-start gap-0" />
           </div>
         </div>
         <div className="mt-10 border-t border-line pt-6">

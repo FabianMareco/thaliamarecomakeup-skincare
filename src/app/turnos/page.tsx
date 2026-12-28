@@ -11,6 +11,7 @@ import { getTenant } from "@/server/repo/tenant";
 import { getGallerySettings, listSiteMedia } from "@/server/siteMedia";
 import { GalleryStrip } from "@/components/GalleryStrip";
 import { AboutEyebrow, AboutVideo } from "@/components/AboutVideo";
+import { SocialLinks } from "@/components/Social";
 import { ReviewsWall } from "@/components/Reviews";
 import { ABOUT_TEXT } from "@/lib/domain/about";
 import { WA_MESSAGES } from "@/lib/domain/whatsappMessages";
@@ -162,6 +163,10 @@ export default async function TurnosPage() {
             >
               Conocé más sobre mí <span aria-hidden>→</span>
             </Link>
+            <div className="mt-5 flex items-center gap-3 border-t border-line pt-5">
+              <p className="text-[13px] text-muted">Seguime en mis redes</p>
+              <SocialLinks />
+            </div>
           </div>
         </div>
       </Container>
