@@ -7,6 +7,7 @@ import {
   MAX_MEDIA_CAPTION,
   MAX_MEDIA_TITLE,
   SITE_MEDIA_LIMITS,
+  avatarUrl,
   type GalleryKind,
   type GallerySettings,
   type ToggleKind,
@@ -152,8 +153,8 @@ export async function publicGallery(kind: GalleryKind): Promise<SiteMedia[]> {
   return settings[kind] ? items : [];
 }
 
-/** La foto de «Quién soy», solo si Thalia la habilitó. */
-export async function publicAvatar(): Promise<SiteMedia | undefined> {
+/** URL de la foto de «Quién soy» (la que subió Thalia o la que viene con la web), o nada si la apagó. */
+export async function publicAvatarUrl(): Promise<string | undefined> {
   const [settings, items] = await Promise.all([getGallerySettings(), listSiteMedia("avatar")]);
-  return settings.avatar ? items[0] : undefined;
+  return avatarUrl(settings, items[0]);
 }

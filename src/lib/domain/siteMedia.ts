@@ -12,7 +12,7 @@ export const SITE_MEDIA_LABELS: Record<SiteMediaKind, { title: string; hint: str
   portrait: { title: "Tu retrato", hint: "Aparece en la portada. Vertical, con buena luz, idealmente de 1600 px de alto o más." },
   avatar: {
     title: "Tu foto de «Quién soy»",
-    hint: "Una foto tuya de cara, tipo retrato. Se muestra redonda junto a «Hola, soy Thalia», en la portada y en «Sobre mí».",
+    hint: "Se muestra redonda junto a «Hola, soy Thalia», en la portada y en «Sobre mí». Ya tiene una foto tuya; si querés, subí otra de cara, tipo retrato.",
   },
   studio: { title: "El estudio", hint: "Fotos del espacio, la camilla, los productos o un tratamiento en curso. Aparecen en la portada. Hasta 6." },
   skincare: {
@@ -49,9 +49,18 @@ export type SiteMedia = {
 /** Secciones con foto que Thalia prende o apaga desde el panel: las galerías y su foto de «Quién soy». */
 export type ToggleKind = GalleryKind | "avatar";
 
-/** Qué se muestra en la web. Todo apagado por defecto. */
+/** Qué se muestra en la web. Las galerías arrancan apagadas; la foto de «Quién soy», prendida. */
 export type GallerySettings = Record<ToggleKind, boolean>;
-export const DEFAULT_GALLERY_SETTINGS: GallerySettings = { skincare: false, makeup: false, avatar: false };
+export const DEFAULT_GALLERY_SETTINGS: GallerySettings = { skincare: false, makeup: false, avatar: true };
+
+/** Foto de «Quién soy» que viene con la web, hasta que Thalia suba otra desde el panel. */
+export const DEFAULT_AVATAR_URL = "/images/thalia-avatar.jpg";
+
+/** URL de la foto de «Quién soy» para la web, o nada si Thalia la apagó. */
+export function avatarUrl(settings: GallerySettings, uploaded?: SiteMedia): string | undefined {
+  if (!settings.avatar) return undefined;
+  return uploaded ? siteMediaUrl(uploaded) : DEFAULT_AVATAR_URL;
+}
 
 export function isSiteMediaKind(v: unknown): v is SiteMediaKind {
   return v === "portrait" || v === "avatar" || v === "studio" || v === "skincare" || v === "makeup";

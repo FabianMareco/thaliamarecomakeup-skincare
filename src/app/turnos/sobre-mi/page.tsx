@@ -3,8 +3,7 @@ import { AboutEyebrow, AboutVideo } from "@/components/AboutVideo";
 import { Container } from "@/components/editorial";
 import { ButtonLink } from "@/components/ui";
 import { ABOUT_HIGHLIGHTS, ABOUT_TEXT } from "@/lib/domain/about";
-import { siteMediaUrl } from "@/lib/domain/siteMedia";
-import { publicAvatar } from "@/server/siteMedia";
+import { publicAvatarUrl } from "@/server/siteMedia";
 
 export const metadata: Metadata = {
   title: "Sobre mí",
@@ -13,12 +12,12 @@ export const metadata: Metadata = {
 };
 
 export default async function SobreMiPage() {
-  const avatar = await publicAvatar();
+  const avatar = await publicAvatarUrl();
   return (
     <Container className="grid items-start gap-10 py-12 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
       <AboutVideo className="mx-auto w-full max-w-[380px] lg:sticky lg:top-8" />
       <div className="animate-reveal">
-        <AboutEyebrow avatar={avatar ? siteMediaUrl(avatar) : undefined}>
+        <AboutEyebrow avatar={avatar}>
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">Quién soy</p>
           <h1 className="mt-4 font-display text-[52px] font-medium leading-[0.95] sm:text-[68px]">
             Hola, soy <em>Thalia</em>

@@ -5,7 +5,7 @@ import { Container, PhotoFrame } from "@/components/editorial";
 import { WhatsAppButton } from "@/components/site";
 import { ButtonLink } from "@/components/ui";
 import { formatARS } from "@/lib/domain/money";
-import { GALLERY_KINDS, galleryItems, siteMediaUrl } from "@/lib/domain/siteMedia";
+import { avatarUrl, GALLERY_KINDS, galleryItems, siteMediaUrl } from "@/lib/domain/siteMedia";
 import { listServices } from "@/server/repo/services";
 import { getTenant } from "@/server/repo/tenant";
 import { getGallerySettings, listSiteMedia } from "@/server/siteMedia";
@@ -38,7 +38,7 @@ export default async function TurnosPage() {
     (g) => g.items.length > 0,
   );
   const photo = media.find((m) => m.kind === "portrait");
-  const avatar = gallerySettings.avatar ? media.find((m) => m.kind === "avatar") : undefined;
+  const avatar = avatarUrl(gallerySettings, media.find((m) => m.kind === "avatar"));
   const studio = media.filter((m) => m.kind === "studio");
   const [first, ...rest] = tenant.name.split(" ");
   const makeupKinds = new Set(makeup.map((s) => s.category)).size;
@@ -148,7 +148,7 @@ export default async function TurnosPage() {
         <div className="grid items-center gap-8 border border-line bg-paper p-6 sm:grid-cols-[220px_1fr] sm:gap-10 sm:p-10 lg:grid-cols-[260px_1fr]">
           <AboutVideo className="mx-auto w-full max-w-[260px]" />
           <div>
-            <AboutEyebrow avatar={avatar ? siteMediaUrl(avatar) : undefined}>
+            <AboutEyebrow avatar={avatar}>
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">Quién soy</p>
               <h2 className="mt-3 font-display text-4xl font-medium leading-none sm:text-[44px]">
                 Hola, soy <em>Thalia</em>
