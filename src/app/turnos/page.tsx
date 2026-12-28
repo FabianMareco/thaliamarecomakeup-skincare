@@ -324,7 +324,7 @@ function Door({
         {eyebrow}
       </p>
       <h2 className={"mt-4 font-display text-[40px] font-medium leading-none sm:text-[46px] " + (dark ? "[&_em]:text-champagne!" : "")}>{title}</h2>
-      <p className={"mt-4 max-w-[26em] text-[15px] font-medium leading-relaxed " + (dark ? "text-[#eee2de]" : "text-ink")}>{text}</p>
+      <p className={"mt-4 max-w-[26em] text-[15px] font-medium leading-relaxed " + (dark ? "text-[#f2e2de]" : "text-ink")}>{text}</p>
       <span className="mt-7 inline-flex w-fit items-center gap-2 border-b border-current pb-1 text-[12.5px] font-semibold uppercase tracking-[0.15em]">
         {cta}
         <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">

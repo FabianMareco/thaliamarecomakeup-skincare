@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6efed",
+  themeColor: "#f8ecea",
   // La web es solo clara: así Chrome y Samsung Internet no la oscurecen solos
   // cuando el celular está en modo oscuro (eso la hacía ver apagada).
   colorScheme: "only light",

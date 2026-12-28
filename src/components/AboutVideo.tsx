@@ -31,7 +31,7 @@ export function AboutEyebrow({ avatar, children }: { avatar?: string; children: 
           alt="Thalia Mareco"
           width={64}
           height={64}
-          className="h-16 w-16 shrink-0 rounded-full border-2 border-paper object-cover shadow-[0_0_0_1px_#e3d1cb]"
+          className="h-16 w-16 shrink-0 rounded-full border-2 border-paper object-cover shadow-[0_0_0_1px_#e6cdc7]"
         />
       )}
       <div>{children}</div>
