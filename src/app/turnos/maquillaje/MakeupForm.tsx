@@ -2,12 +2,12 @@
 
 import { useState, useTransition } from "react";
 import { Alert, Button, cx, Field, Input, Select, Textarea } from "@/components/ui";
-import { formatARS } from "@/lib/domain/money";
+import { formatARS, makeupDeposit, makeupGroupPrice } from "@/lib/domain/money";
 import { requestMakeup } from "../actions";
 
 type ServiceItem = { id: string; name: string; category: string; price: number; includesTrial: boolean };
 
-export function MakeupForm({ services, today }: { services: ServiceItem[]; today: string }) {
+export function MakeupForm({ services, today, depositPercent }: { services: ServiceItem[]; today: string; depositPercent: number }) {
   const [f, setF] = useState({
     serviceId: "",
     eventDate: "",
@@ -27,6 +27,8 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
   const [done, setDone] = useState(false);
   const [pending, start] = useTransition();
   const service = services.find((s) => s.id === f.serviceId);
+  const people = Math.min(30, Math.max(1, Math.floor(Number(f.peopleCount)) || 1));
+  const estimate = service ? makeupGroupPrice(service.price, people) : 0;
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
 
   if (done) {
@@ -36,11 +38,11 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
           ✓
         </span>
         <p className="font-display text-[32px] font-medium leading-tight">
-          ¡Recibimos tu <em>solicitud</em>!
+          ¡Recibí tu <em>solicitud</em>!
         </p>
         <p className="mx-auto max-w-sm text-[15px] leading-relaxed text-muted">
-          Thalia la va a revisar y, si tiene la fecha disponible, te manda por email y WhatsApp el precio final y el link para abonar la seña.
-          Te enviamos un email con el resumen.
+          La reviso y, si tengo la fecha disponible, te mando por email y WhatsApp el precio final y el link para abonar la seña.
+          Te mandé un email con el resumen.
         </p>
       </div>
     );
@@ -67,7 +69,7 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
         });
       }}
     >
-      <Field label="Servicio" htmlFor="serviceId">
+      <Field label="Servicio" htmlFor="serviceId" hint="Los precios son por persona.">
         <Select id="serviceId" required value={f.serviceId} onChange={set("serviceId")}>
           <option value="">Elegí un servicio</option>
           {[...new Set(services.map((s) => s.category))].map((cat) => (
@@ -76,7 +78,7 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
                 .filter((s) => s.category === cat)
                 .map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.name} — {formatARS(s.price)}
+                    {s.name} — {formatARS(s.price)} c/u
                   </option>
                 ))}
             </optgroup>
@@ -92,7 +94,7 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
         </Field>
       </div>
       {service?.includesTrial && (
-        <Field label="Fecha preferida para la prueba (opcional)" htmlFor="preferredTrialDate" hint="Thalia la confirma al aceptar.">
+        <Field label="Fecha preferida para la prueba (opcional)" htmlFor="preferredTrialDate" hint="Te la confirmo al aceptar tu solicitud.">
           <Input id="preferredTrialDate" type="date" min={today} value={f.preferredTrialDate} onChange={set("preferredTrialDate")} />
         </Field>
       )}
@@ -118,9 +120,10 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
           <Input id="homeAddress" required value={f.homeAddress} onChange={set("homeAddress")} />
         </Field>
       )}
-      <Field label="Cantidad de personas" htmlFor="peopleCount">
+      <Field label="Cantidad de personas" htmlFor="peopleCount" hint="Cuántas personas se maquillan o peinan, contándote a vos.">
         <Input id="peopleCount" type="number" inputMode="numeric" min={1} max={30} required value={f.peopleCount} onChange={set("peopleCount")} />
       </Field>
+      {service && <GroupEstimate name={service.name} unitPrice={service.price} people={people} total={estimate} depositPercent={depositPercent} home={f.location === "home"} />}
       <Field label="Nombre y apellido" htmlFor="name">
         <Input id="name" autoComplete="name" required value={f.name} onChange={set("name")} />
       </Field>
@@ -154,5 +157,45 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
         {pending ? "Enviando…" : "Enviar solicitud"}
       </Button>
     </form>
+  );
+}
+
+/** Cuenta a la vista: servicio × personas = estimado, con la seña. Así no hay dudas en pedidos grupales. */
+function GroupEstimate({
+  name,
+  unitPrice,
+  people,
+  total,
+  depositPercent,
+  home,
+}: {
+  name: string;
+  unitPrice: number;
+  people: number;
+  total: number;
+  depositPercent: number;
+  home: boolean;
+}) {
+  const { deposit } = makeupDeposit(total, depositPercent);
+  return (
+    <div aria-live="polite" className="rounded-[3px] border border-line bg-paper p-4 text-[14px]">
+      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Tu estimado</p>
+      <p className="text-muted">{name}</p>
+      <dl className="mt-2 space-y-1.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <dt>
+            {formatARS(unitPrice)} × {people} {people === 1 ? "persona" : "personas"}
+          </dt>
+          <dd className="font-display text-[22px] font-medium tabular-nums text-ink">{formatARS(total)}</dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-3 border-t border-line pt-1.5 text-muted">
+          <dt>Seña ({depositPercent} %), cuando te confirme la fecha</dt>
+          <dd className="tabular-nums">{formatARS(deposit)}</dd>
+        </div>
+      </dl>
+      <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
+        {home ? "A domicilio se suma el viático según la distancia. " : ""}Es un estimado: te confirmo el precio final al responder tu solicitud.
+      </p>
+    </div>
   );
 }

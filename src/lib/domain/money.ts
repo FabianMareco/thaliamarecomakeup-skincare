@@ -21,6 +21,16 @@ export function makeupDeposit(
   return { deposit, balance: finalPrice - deposit + travelFee };
 }
 
+/**
+ * Makeup: los precios de lista son por persona. Precio estimado de una
+ * solicitud = precio del servicio × cantidad de personas (sin viático).
+ * Es el mismo que se propone en el panel al aceptar; Thalia puede ajustarlo.
+ */
+export function makeupGroupPrice(unitPrice: number, peopleCount: number): number {
+  const people = Number.isFinite(peopleCount) ? Math.max(1, Math.floor(peopleCount)) : 1;
+  return unitPrice * people;
+}
+
 export type Extra = { serviceId?: string; name: string; price: number };
 
 /** Precio de lista: tratamiento principal más los extras. */

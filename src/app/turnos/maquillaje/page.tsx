@@ -4,7 +4,7 @@ import { WhatsAppButton } from "@/components/site";
 import { WA_MESSAGES } from "@/lib/domain/whatsappMessages";
 import { cx } from "@/components/ui";
 import { MAKEUP_CATEGORIES, MAKEUP_SERVICES_NOTE } from "@/lib/domain/defaults";
-import { formatARS } from "@/lib/domain/money";
+import { formatARS, makeupGroupPrice } from "@/lib/domain/money";
 import { GalleryStrip } from "@/components/GalleryStrip";
 import { galleryItems } from "@/lib/domain/siteMedia";
 import { arDateStr } from "@/lib/domain/time";
@@ -49,8 +49,8 @@ export default async function MaquillajePage() {
             </h1>
           </div>
           <p className="max-w-[30em] text-base leading-relaxed text-[#e2d8cd] lg:pb-2">
-            Para novias, quinceañeras, eventos y producciones, en el estudio o a domicilio. Contanos la fecha de tu evento y Thalia te confirma si la
-            tiene disponible.
+            Para novias, quinceañeras, eventos y producciones, en el estudio o a domicilio. Contame la fecha de tu evento y te confirmo si tengo
+            disponibilidad.
           </p>
         </div>
 
@@ -91,8 +91,19 @@ export default async function MaquillajePage() {
           </div>
         </section>
         <div className="grid gap-4 py-8 text-[13.5px] leading-relaxed text-[#d8cdc2] md:grid-cols-[auto_1fr] md:gap-10">
-          <p className="font-semibold text-ivory">Los precios no incluyen viáticos.</p>
-          <p>{MAKEUP_SERVICES_NOTE}</p>
+          <div className="space-y-1 font-semibold text-ivory">
+            <p>Precios por persona.</p>
+            <p>No incluyen viáticos.</p>
+          </div>
+          <div className="space-y-2">
+            <p>
+              Si se preparan varias personas (por ejemplo, la quinceañera con su mamá o la novia con sus damas), el precio se multiplica por la
+              cantidad
+              {services[0] ? `: 3 personas con un servicio de ${formatARS(services[0].price)} son ${formatARS(makeupGroupPrice(services[0].price, 3))}` : ""}. En
+              el formulario ves la cuenta antes de enviar.
+            </p>
+            <p>{MAKEUP_SERVICES_NOTE}</p>
+          </div>
         </div>
 
         {/* Galería de trabajos (Thalia la habilita desde el panel). */}
@@ -113,10 +124,10 @@ export default async function MaquillajePage() {
           <div className="space-y-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-champagne">Solicitud de fecha</p>
             <h2 id="solicitud" className="font-display text-[44px] font-medium leading-none [&_em]:text-champagne">
-              Contanos sobre <em>tu evento</em>
+              Contame sobre <em>tu evento</em>
             </h2>
             <p className="text-[15px] leading-relaxed text-[#e2d8cd]">
-              No es una reserva todavía: Thalia revisa la fecha y te responde con el precio final y el link para abonar la seña.
+              No es una reserva todavía: reviso la fecha y te respondo con el precio final y el link para abonar la seña.
             </p>
             <div className="border-l-2 border-champagne/60 pl-5 text-sm leading-relaxed text-[#d8cdc2]">
               <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne">Política de reserva</p>
@@ -128,6 +139,7 @@ export default async function MaquillajePage() {
             <MakeupForm
               services={services.map((s) => ({ id: s.id, name: s.name, category: s.category, price: s.price, includesTrial: !!s.includesTrial }))}
               today={arDateStr(new Date())}
+              depositPercent={tenant.makeup.depositPercent}
             />
           </div>
         </section>
