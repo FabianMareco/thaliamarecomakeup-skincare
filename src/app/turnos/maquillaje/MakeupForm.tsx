@@ -36,11 +36,11 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
           ✓
         </span>
         <p className="font-display text-[32px] font-medium leading-tight">
-          ¡Recibimos tu <em>solicitud</em>!
+          ¡Recibí tu <em>solicitud</em>!
         </p>
         <p className="mx-auto max-w-sm text-[15px] leading-relaxed text-muted">
-          Thalia la va a revisar y, si tiene la fecha disponible, te manda por email y WhatsApp el precio final y el link para abonar la seña.
-          Te enviamos un email con el resumen.
+          La reviso y, si tengo la fecha disponible, te mando por email y WhatsApp el precio final y el link para abonar la seña.
+          Te mandé un email con el resumen.
         </p>
       </div>
     );
@@ -92,7 +92,7 @@ export function MakeupForm({ services, today }: { services: ServiceItem[]; today
         </Field>
       </div>
       {service?.includesTrial && (
-        <Field label="Fecha preferida para la prueba (opcional)" htmlFor="preferredTrialDate" hint="Thalia la confirma al aceptar.">
+        <Field label="Fecha preferida para la prueba (opcional)" htmlFor="preferredTrialDate" hint="Te la confirmo al aceptar tu solicitud.">
           <Input id="preferredTrialDate" type="date" min={today} value={f.preferredTrialDate} onChange={set("preferredTrialDate")} />
         </Field>
       )}

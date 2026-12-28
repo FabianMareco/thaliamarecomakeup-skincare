@@ -49,8 +49,8 @@ export default async function MaquillajePage() {
             </h1>
           </div>
           <p className="max-w-[30em] text-base leading-relaxed text-[#e2d8cd] lg:pb-2">
-            Para novias, quinceañeras, eventos y producciones, en el estudio o a domicilio. Contanos la fecha de tu evento y Thalia te confirma si la
-            tiene disponible.
+            Para novias, quinceañeras, eventos y producciones, en el estudio o a domicilio. Contame la fecha de tu evento y te confirmo si tengo
+            disponibilidad.
           </p>
         </div>
 
@@ -113,10 +113,10 @@ export default async function MaquillajePage() {
           <div className="space-y-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-champagne">Solicitud de fecha</p>
             <h2 id="solicitud" className="font-display text-[44px] font-medium leading-none [&_em]:text-champagne">
-              Contanos sobre <em>tu evento</em>
+              Contame sobre <em>tu evento</em>
             </h2>
             <p className="text-[15px] leading-relaxed text-[#e2d8cd]">
-              No es una reserva todavía: Thalia revisa la fecha y te responde con el precio final y el link para abonar la seña.
+              No es una reserva todavía: reviso la fecha y te respondo con el precio final y el link para abonar la seña.
             </p>
             <div className="border-l-2 border-champagne/60 pl-5 text-sm leading-relaxed text-[#d8cdc2]">
               <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne">Política de reserva</p>
