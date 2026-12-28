@@ -21,14 +21,14 @@ export default async function PacientesPage(props: PageProps<"/panel/pacientes">
     .slice(0, 100);
   return (
     <div className="space-y-5">
-      <h1 className="font-display text-2xl">Pacientes</h1>
+      <h1 className="font-display text-[2.1rem] font-medium leading-[1.05] tracking-[-0.01em]">Pacientes</h1>
       <form action="/panel/pacientes">
         <Input name="q" type="search" defaultValue={q} placeholder="Buscar por nombre, teléfono o email" aria-label="Buscar paciente" />
       </form>
       <ul className="space-y-2">
         {list.map((c) => (
           <li key={c.id}>
-            <Link href={`/panel/pacientes/${encodeURIComponent(c.id)}`} className={`block rounded-2xl border-2 p-4 transition-colors hover:border-plum ${toneFor(c.id).card}`}>
+            <Link href={`/panel/pacientes/${encodeURIComponent(c.id)}`} className={`block rounded-[4px] border border-l-[3px] border-line p-4 transition-colors hover:border-champagne ${toneFor(c.id).card}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="truncate font-medium">{c.name}</p>

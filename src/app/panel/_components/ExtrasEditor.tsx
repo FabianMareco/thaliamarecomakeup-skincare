@@ -39,10 +39,10 @@ export function ExtrasEditor({
     onChange({ ...value, extras: value.extras.map((e, j) => (j === i ? { ...e, ...patch } : e)) });
 
   return (
-    <div className="space-y-3 rounded-xl border border-line p-3">
+    <div className="space-y-3 rounded-[3px] border border-line p-3">
       <p className="text-sm font-medium">Tratamientos extra y precio</p>
       {value.extras.map((e, i) => (
-        <div key={i} className="space-y-2 rounded-lg bg-sand/40 p-2">
+        <div key={i} className="space-y-2 rounded-[3px] bg-sand/40 p-2">
           <div className="flex items-center gap-2">
             <Select
               aria-label="Tratamiento extra"
@@ -63,7 +63,7 @@ export function ExtrasEditor({
             </Select>
             <button
               type="button"
-              className="px-2 text-red-700"
+              className="px-2 text-accent-dark"
               aria-label="Quitar extra"
               onClick={() => onChange({ ...value, extras: value.extras.filter((_, j) => j !== i) })}
             >

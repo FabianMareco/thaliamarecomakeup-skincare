@@ -15,7 +15,7 @@ function Item({ item }: { item: AgendaItem }) {
     const b = item.booking;
     const label = s.status === "open" ? "Libre" : s.status === "held" ? "Retenido" : "Reservado";
     const body = (
-      <div className={cx("rounded-xl border border-l-4 border-line px-3 py-2", COLORS[s.status])}>
+      <div className={cx("rounded-[3px] border border-l-[3px] border-line px-3 py-2", COLORS[s.status])}>
         <div className="flex items-baseline justify-between gap-2">
           <p className="font-medium tabular-nums">
             {s.time} <span className="text-xs font-normal text-muted">· {s.durationMin} min{s.modality === "virtual" ? " · virtual" : ""}</span>
@@ -34,7 +34,7 @@ function Item({ item }: { item: AgendaItem }) {
   }
   const b = item.booking;
   return (
-    <Link href={`/panel/reservas/${b.id}`} className={cx("block rounded-xl border border-l-4 border-line px-3 py-2", COLORS[item.kind])}>
+    <Link href={`/panel/reservas/${b.id}`} className={cx("block rounded-[3px] border border-l-[3px] border-line px-3 py-2", COLORS[item.kind])}>
       <div className="flex items-baseline justify-between gap-2">
         <p className="font-medium tabular-nums">
           {item.kind === "makeup_event" ? b.makeup?.startTime : b.makeup?.trialTime}{" "}
@@ -67,23 +67,23 @@ export default async function AgendaPage(props: PageProps<"/panel/agenda">) {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-2">
-        <h1 className="font-display text-2xl">Agenda</h1>
-        <div className="flex rounded-full border border-line bg-white p-0.5 text-sm">
+        <h1 className="font-display text-[2.1rem] font-medium leading-[1.05] tracking-[-0.01em]">Agenda</h1>
+        <div className="flex overflow-hidden rounded-[3px] border border-line text-[12px] font-semibold uppercase tracking-[0.12em]">
           {(["day", "week"] as const).map((v) => (
-            <Link key={v} href={href(date, v)} className={cx("rounded-full px-3 py-1.5", view === v ? "bg-plum text-white" : "text-muted")}>
+            <Link key={v} href={href(date, v)} className={cx("inline-flex min-h-10 items-center px-4", view === v ? "bg-espresso text-ivory" : "bg-paper text-ink hover:bg-sand")}>
               {v === "day" ? "Día" : "Semana"}
             </Link>
           ))}
         </div>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <Link href={href(addDaysStr(date, -step))} className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-line bg-white px-4 text-sm" aria-label="Anterior">
+        <Link href={href(addDaysStr(date, -step))} className="inline-flex h-11 min-w-11 items-center justify-center rounded-[3px] border border-line bg-paper px-4 text-sm transition-colors hover:border-espresso" aria-label="Anterior">
           ‹
         </Link>
         <Link href={href(today)} className="inline-flex min-h-11 items-center px-3 text-sm text-accent underline">
           Hoy
         </Link>
-        <Link href={href(addDaysStr(date, step))} className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-line bg-white px-4 text-sm" aria-label="Siguiente">
+        <Link href={href(addDaysStr(date, step))} className="inline-flex h-11 min-w-11 items-center justify-center rounded-[3px] border border-line bg-paper px-4 text-sm transition-colors hover:border-espresso" aria-label="Siguiente">
           ›
         </Link>
       </div>

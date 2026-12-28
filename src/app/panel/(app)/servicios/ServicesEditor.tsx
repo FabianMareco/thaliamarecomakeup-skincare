@@ -57,9 +57,9 @@ export function ServicesEditor({ services, depositAmount }: { services: Service[
 
   return (
     <div className="space-y-4">
-      <div className="flex rounded-full border border-line bg-white p-0.5 text-sm">
+      <div className="flex overflow-hidden rounded-[3px] border border-line text-[12px] font-semibold uppercase tracking-[0.12em]">
         {(["skincare", "makeup"] as const).map((l) => (
-          <button key={l} type="button" onClick={() => setLine(l)} className={cx("flex-1 rounded-full px-3 py-2", line === l ? "bg-ink text-white" : "text-muted")}>
+          <button key={l} type="button" onClick={() => setLine(l)} className={cx("min-h-11 flex-1 px-3", line === l ? "bg-espresso text-ivory" : "bg-paper text-ink hover:bg-sand")}>
             {l === "skincare" ? "Skincare" : "Maquillaje"}
           </button>
         ))}
@@ -102,7 +102,7 @@ export function ServicesEditor({ services, depositAmount }: { services: Service[
             <button
               type="button"
               onClick={() => setEditing(toDraft(s))}
-              className={cx("w-full rounded-2xl border-2 p-4 text-left transition-colors hover:border-plum", cardTone(i).card, !s.active && "opacity-60")}
+              className={cx("w-full rounded-[4px] border border-l-[3px] border-line p-4 text-left transition-colors hover:border-champagne", cardTone(i).card, !s.active && "opacity-60")}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">

@@ -26,7 +26,7 @@ export default async function ResenasPanelPage({ searchParams }: PageProps<"/pan
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-3xl font-medium">Reseñas</h1>
+      <h1 className="font-display text-[2.1rem] font-medium leading-[1.05] tracking-[-0.01em]">Reseñas</h1>
       <p className="text-sm leading-relaxed text-muted">
         Las clientas dejan su reseña desde la web (<strong>Reseñas</strong>, en el pie de página). Ninguna se publica hasta que la aprobás. Podés
         ocultar una publicada cuando quieras.
@@ -41,15 +41,15 @@ export default async function ResenasPanelPage({ searchParams }: PageProps<"/pan
           <GoogleImport count={GOOGLE_REVIEWS_IMPORT.length} />
         </Card>
       )}
-      <nav className="flex gap-1 overflow-x-auto text-sm" aria-label="Estado">
+      <nav className="flex gap-1 overflow-x-auto border-b border-line" aria-label="Estado">
         {TABS.map((t) => (
           <Link
             key={t.status}
             href={t.status === "pending" ? "/panel/resenas" : `/panel/resenas?ver=${t.status}`}
             aria-current={t.status === current.status ? "page" : undefined}
             className={cx(
-              "inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5",
-              t.status === current.status ? "bg-espresso text-ivory" : "text-muted hover:bg-sand",
+              "inline-flex min-h-11 items-center whitespace-nowrap border-b-2 px-3 text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors",
+              t.status === current.status ? "border-accent text-ink" : "border-transparent text-muted hover:text-accent",
             )}
           >
             {t.label} ({count(t.status)})

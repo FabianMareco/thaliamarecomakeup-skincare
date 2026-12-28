@@ -14,36 +14,66 @@ import { agenda, type AgendaItem } from "./panel";
 // agenda del día para Thalia. Se dibujan con JSX (Satori), que solo admite
 // flexbox: cada contenedor con más de un hijo lleva display: "flex".
 
+// Misma paleta y tipografías que la web (globals.css): marfil, papel, champagne,
+// rosa viejo y espresso; Cormorant Garamond para títulos y Manrope para el texto.
 const C = {
-  cream: "#faf6f3",
-  sand: "#f1e7e1",
-  blush: "#e9d6cc",
-  ink: "#3b2f2f",
-  muted: "#6b5d57",
-  accent: "#8a5a4a",
-  line: "#e6d9d1",
-  ok: "#2f7a4f",
-  warn: "#a8661b",
+  ivory: "#f6efed",
+  paper: "#fcf8f7",
+  sand: "#eee2de",
+  blush: "#e9d6d0",
+  champagne: "#d8c6b8",
+  rosewood: "#a77c79",
+  ink: "#302724",
+  muted: "#6e5f58",
+  accent: "#855c59",
+  line: "#e3d1cb",
+  ok: "#3f6b4e",
+  warn: "#8a5a1c",
 };
+const DISPLAY = "Cormorant Garamond";
+const SANS = "Manrope";
 
-let fontsPromise: Promise<{ name: string; data: Buffer; weight: 400 | 600; style: "normal" }[]> | undefined;
+type Font = { name: string; data: Buffer; weight: 400 | 500 | 600; style: "normal" | "italic" };
+let fontsPromise: Promise<Font[]> | undefined;
 function fonts() {
   fontsPromise ??= Promise.all(
     (
       [
-        ["Fraunces", "fraunces-latin-400-normal.woff", 400],
-        ["Fraunces", "fraunces-latin-600-normal.woff", 600],
-        ["Geist", "geist-sans-latin-400-normal.woff", 400],
-        ["Geist", "geist-sans-latin-600-normal.woff", 600],
+        [DISPLAY, "cormorant-garamond-latin-500-normal.woff", 500, "normal"],
+        [DISPLAY, "cormorant-garamond-latin-500-italic.woff", 500, "italic"],
+        [SANS, "manrope-latin-400-normal.woff", 400, "normal"],
+        [SANS, "manrope-latin-600-normal.woff", 600, "normal"],
       ] as const
-    ).map(async ([name, file, weight]) => ({
+    ).map(async ([name, file, weight, style]) => ({
       name,
       data: await readFile(join(process.cwd(), "assets/fonts", file)),
       weight,
-      style: "normal" as const,
+      style,
     })),
   );
   return fontsPromise;
+}
+
+/** Sobretítulo en versalitas espaciadas, con el filete champagne de la web. */
+function Eyebrow({ children, size = 22 }: { children: string; size?: number }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+      <div style={{ display: "flex", width: 56, height: 2, background: C.champagne }} />
+      <div style={{ display: "flex", fontSize: size, fontWeight: 600, letterSpacing: size * 0.28, color: C.accent }}>{children.toUpperCase()}</div>
+    </div>
+  );
+}
+
+/** Logo como en el encabezado de la web: nombre en Cormorant y bajada en versalitas. */
+function Logo({ name, size }: { name: string; size: number }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column" }}>
+      <div style={{ display: "flex", fontFamily: DISPLAY, fontSize: size, fontWeight: 500, lineHeight: 1 }}>{name}</div>
+      <div style={{ display: "flex", fontSize: size * 0.36, fontWeight: 600, letterSpacing: size * 0.13, color: C.muted, marginTop: size * 0.28 }}>
+        SKINCARE · MAKEUP
+      </div>
+    </div>
+  );
 }
 
 export type ImageFormat = "story" | "post";
@@ -93,37 +123,37 @@ export async function freeSlotsImage(tenant: Tenant, from: string, to: string, f
     return `${capitalize(dow.slice(0, 3))} ${Number(date.slice(8))}/${Number(date.slice(5, 7))}`;
   };
   const chip = (s: { time: string; virtual: boolean }, big: boolean) => (
-    <div key={s.time} style={{ display: "flex", alignItems: "center", background: C.blush, color: C.ink, borderRadius: 999, padding: big ? "10px 26px" : "6px 18px", fontSize: big ? 36 : 28, fontWeight: 600 }}>
+    <div key={s.time} style={{ display: "flex", alignItems: "center", background: C.ivory, color: C.ink, border: `2px solid ${C.champagne}`, borderRadius: 4, padding: big ? "10px 24px" : "6px 16px", fontSize: big ? 34 : 27, fontWeight: 600, letterSpacing: 1 }}>
       {s.time}
-      {s.virtual ? <span style={{ fontSize: big ? 22 : 18, fontWeight: 400, marginLeft: 8, color: C.muted }}>virtual</span> : null}
+      {s.virtual ? <span style={{ fontSize: big ? 18 : 15, fontWeight: 600, letterSpacing: 3, marginLeft: 10, color: C.accent }}>VIRTUAL</span> : null}
     </div>
   );
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.cream, color: C.ink, fontFamily: "Geist", padding: format === "story" ? "110px 80px" : "64px 72px" }}>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontFamily: "Fraunces", fontSize: format === "story" ? 46 : 40, fontWeight: 600 }}>{tenant.name}</div>
-          <div style={{ fontSize: 22, letterSpacing: 8, color: C.muted, marginTop: 6 }}>SKINCARE · MAKEUP</div>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", marginTop: format === "story" ? 80 : 36 }}>
-          <div style={{ fontFamily: "Fraunces", fontSize: format === "story" ? 92 : 68, fontWeight: 600, lineHeight: 1.05 }}>Turnos disponibles</div>
-          <div style={{ fontSize: format === "story" ? 34 : 30, color: C.accent, marginTop: 12 }}>{rangeLabel(from, to)}</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.ivory, color: C.ink, fontFamily: SANS, padding: format === "story" ? "110px 80px" : "64px 72px" }}>
+        <Logo name={tenant.name} size={format === "story" ? 58 : 48} />
+        <div style={{ display: "flex", flexDirection: "column", marginTop: format === "story" ? 90 : 40 }}>
+          <Eyebrow size={format === "story" ? 24 : 21}>{rangeLabel(from, to)}</Eyebrow>
+          <div style={{ display: "flex", flexDirection: "column", fontFamily: DISPLAY, fontSize: format === "story" ? 124 : 92, fontWeight: 500, lineHeight: 0.98, letterSpacing: -1, marginTop: format === "story" ? 26 : 18 }}>
+            <div style={{ display: "flex" }}>Turnos</div>
+            <div style={{ display: "flex", fontStyle: "italic", color: C.accent }}>disponibles</div>
+          </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: format === "story" ? 60 : 32, gap: rows ? 12 : 34, flexGrow: 1 }}>
           {shown.length === 0 ? (
-            <div style={{ fontSize: 38, color: C.muted }}>No quedan turnos libres en estas fechas. ¡Escribime y te aviso!</div>
+            <div style={{ display: "flex", fontFamily: DISPLAY, fontSize: 48, color: C.muted }}>No quedan turnos libres en estas fechas. ¡Escribime y te aviso!</div>
           ) : rows ? (
             shown.map((d) => (
-              <div key={d.date} style={{ display: "flex", alignItems: "center", background: "#ffffff", borderRadius: 22, border: `2px solid ${C.line}`, padding: "12px 20px" }}>
-                <div style={{ display: "flex", width: 190, fontSize: 30, fontWeight: 600 }}>{shortDay(d.date)}</div>
+              <div key={d.date} style={{ display: "flex", alignItems: "center", background: C.paper, borderRadius: 4, border: `2px solid ${C.line}`, borderLeft: `5px solid ${C.rosewood}`, padding: "12px 20px" }}>
+                <div style={{ display: "flex", width: 190, fontFamily: DISPLAY, fontSize: 36, fontWeight: 500 }}>{shortDay(d.date)}</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10, flex: 1 }}>{d.slots.map((s) => chip(s, false))}</div>
               </div>
             ))
           ) : (
             shown.map((d) => (
-              <div key={d.date} style={{ display: "flex", flexDirection: "column", background: "#ffffff", borderRadius: 28, border: `2px solid ${C.line}`, padding: "28px 32px" }}>
-                <div style={{ fontSize: 38, fontWeight: 600 }}>{dayTitle(d.date)}</div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 14 }}>{d.slots.map((s) => chip(s, true))}</div>
+              <div key={d.date} style={{ display: "flex", flexDirection: "column", background: C.paper, borderRadius: 4, border: `2px solid ${C.line}`, borderLeft: `6px solid ${C.rosewood}`, padding: "26px 32px" }}>
+                <div style={{ display: "flex", fontFamily: DISPLAY, fontSize: 46, fontWeight: 500 }}>{dayTitle(d.date)}</div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 16 }}>{d.slots.map((s) => chip(s, true))}</div>
               </div>
             ))
           )}
@@ -131,12 +161,12 @@ export async function freeSlotsImage(tenant: Tenant, from: string, to: string, f
             <div style={{ display: "flex", fontSize: 26, color: C.muted }}>{`Y ${hidden === 1 ? "1 día más" : `${hidden} días más`} con turnos: miralos en la web.`}</div>
           ) : null}
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 28, borderTop: `2px solid ${C.line}`, paddingTop: 24 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 28, background: C.ink, color: C.ivory, borderRadius: 4, padding: format === "story" ? "30px 36px" : "22px 30px" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: format === "story" ? 36 : 30, fontWeight: 600 }}>Reservá online</div>
-            <div style={{ fontSize: format === "story" ? 32 : 28, color: C.accent, marginTop: 4 }}>{`${site}/turnos`}</div>
+            <div style={{ display: "flex", fontSize: format === "story" ? 22 : 19, fontWeight: 600, letterSpacing: 6, color: C.champagne }}>RESERVÁ ONLINE</div>
+            <div style={{ display: "flex", fontSize: format === "story" ? 32 : 28, fontWeight: 600, marginTop: 8 }}>{`${site}/turnos`}</div>
           </div>
-          <div style={{ display: "flex", fontSize: format === "story" ? 28 : 24, color: C.muted }}>{tenant.publicZone}</div>
+          <div style={{ display: "flex", fontFamily: DISPLAY, fontStyle: "italic", fontSize: format === "story" ? 34 : 30, color: C.blush }}>{tenant.publicZone}</div>
         </div>
       </div>
     ),
@@ -159,9 +189,9 @@ function depositBadge(b: Booking): { text: string; color: string } {
   return { text: "Seña pendiente", color: C.warn };
 }
 
-function Card({ children }: { children: ReactNode }) {
+function Card({ children, accent = C.rosewood }: { children: ReactNode; accent?: string }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", background: "#ffffff", borderRadius: 24, border: `2px solid ${C.line}`, padding: "22px 28px" }}>
+    <div style={{ display: "flex", flexDirection: "column", background: C.paper, borderRadius: 4, border: `2px solid ${C.line}`, borderLeft: `6px solid ${accent}`, padding: "22px 28px" }}>
       {children}
     </div>
   );
@@ -172,13 +202,13 @@ function BookingCard({ time, b, kind }: { time: string; b: Booking; kind: "skinc
   const collect = amountToCollect(b);
   const tag = kind === "makeup_event" ? "Maquillaje" : kind === "makeup_trial" ? "Prueba de maquillaje" : null;
   return (
-    <Card>
+    <Card accent={kind === "skincare" ? C.rosewood : kind === "makeup_event" ? C.accent : C.muted}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
-          <div style={{ fontSize: 40, fontWeight: 600 }}>{time}</div>
-          <div style={{ fontSize: 34, fontWeight: 600 }}>{b.client.name}</div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 20 }}>
+          <div style={{ display: "flex", fontSize: 36, fontWeight: 600, letterSpacing: 1 }}>{time}</div>
+          <div style={{ display: "flex", fontFamily: DISPLAY, fontSize: 44, fontWeight: 500 }}>{b.client.name}</div>
         </div>
-        <div style={{ fontSize: 22, color: C.muted }}>{b.code}</div>
+        <div style={{ display: "flex", fontSize: 20, fontWeight: 600, letterSpacing: 3, color: C.muted }}>{b.code}</div>
       </div>
       <div style={{ display: "flex", fontSize: 28, color: C.ink, marginTop: 6 }}>{(tag ? `${tag}: ` : "") + serviceLabel(b)}</div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 12, fontSize: 24 }}>
@@ -220,18 +250,18 @@ export async function dayAgendaImage(tenant: Tenant, date: string, now = new Dat
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.cream, color: C.ink, fontFamily: "Geist", padding: "90px 70px" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.ivory, color: C.ink, fontFamily: SANS, padding: "90px 70px" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 26, letterSpacing: 6, color: C.muted }}>MI AGENDA · USO INTERNO</div>
-          <div style={{ fontFamily: "Fraunces", fontSize: 72, fontWeight: 600, marginTop: 10 }}>{dayTitle(date)}</div>
-          <div style={{ display: "flex", gap: 24, fontSize: 30, color: C.accent, marginTop: 10 }}>
+          <Eyebrow>Mi agenda · uso interno</Eyebrow>
+          <div style={{ display: "flex", fontFamily: DISPLAY, fontSize: 92, fontWeight: 500, lineHeight: 1, letterSpacing: -1, marginTop: 22 }}>{dayTitle(date)}</div>
+          <div style={{ display: "flex", gap: 24, fontSize: 30, fontWeight: 600, color: C.accent, marginTop: 16 }}>
             <div style={{ display: "flex" }}>{rows.length === 1 ? "1 turno" : `${rows.length} turnos`}</div>
             {toCollect > 0 ? <div style={{ display: "flex" }}>· A cobrar: {formatARS(toCollect)}</div> : null}
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22, marginTop: 50 }}>
           {rows.length === 0 ? (
-            <div style={{ fontSize: 36, color: C.muted }}>No tenés turnos reservados este día.</div>
+            <div style={{ display: "flex", fontFamily: DISPLAY, fontSize: 46, color: C.muted }}>No tenés turnos reservados este día.</div>
           ) : (
             rows.map((i, idx) =>
               i.kind === "slot" ? (
@@ -244,17 +274,17 @@ export async function dayAgendaImage(tenant: Tenant, date: string, now = new Dat
         </div>
         {free.length > 0 ? (
           <div style={{ display: "flex", flexDirection: "column", marginTop: 40 }}>
-            <div style={{ fontSize: 28, color: C.muted }}>Horarios libres</div>
+            <Eyebrow size={20}>Horarios libres</Eyebrow>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 10 }}>
               {free.map((i) => (
-                <div key={i.slot.id} style={{ display: "flex", background: C.sand, borderRadius: 999, padding: "8px 22px", fontSize: 28 }}>
+                <div key={i.slot.id} style={{ display: "flex", background: C.paper, border: `2px solid ${C.champagne}`, borderRadius: 4, padding: "8px 22px", fontSize: 28, fontWeight: 600, marginTop: 6 }}>
                   {i.slot.time}
                 </div>
               ))}
             </div>
           </div>
         ) : null}
-        <div style={{ display: "flex", marginTop: "auto", paddingTop: 40, fontSize: 22, color: C.muted }}>
+        <div style={{ display: "flex", marginTop: "auto", paddingTop: 24, borderTop: `2px solid ${C.line}`, fontSize: 22, color: C.muted }}>
           {tenant.name} · Contiene datos personales de pacientes: no compartir.
         </div>
       </div>

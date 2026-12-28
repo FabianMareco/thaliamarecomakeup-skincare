@@ -22,7 +22,7 @@ export default async function FotosPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-3xl font-medium">Fotos del sitio</h1>
+      <h1 className="font-display text-[2.1rem] font-medium leading-[1.05] tracking-[-0.01em]">Fotos del sitio</h1>
       <p className="text-sm leading-relaxed text-muted">
         Subí solo fotos tuyas: tu retrato, tu estudio y tus trabajos. Mientras una sección no tenga fotos, la web muestra un diseño tipográfico en su
         lugar. Las fotos de cada tratamiento se cargan desde <strong>Servicios</strong>.

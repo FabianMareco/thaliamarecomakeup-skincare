@@ -26,7 +26,7 @@ export function whenShort(b: Booking): string {
 /** Fila compacta que lleva al detalle de la reserva. */
 export function BookingRow({ b, extra }: { b: Booking; extra?: React.ReactNode }) {
   return (
-    <Link href={`/panel/reservas/${b.id}`} className={`block rounded-2xl border-2 p-4 transition-colors hover:border-plum ${toneFor(b.id).card}`}>
+    <Link href={`/panel/reservas/${b.id}`} className={`block rounded-[4px] border border-l-[3px] border-line p-4 transition-colors hover:border-champagne ${toneFor(b.id).card}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs text-muted">{b.code}</span>
         <StatusBadge status={b.status} />
@@ -44,7 +44,7 @@ export function ReceiptPreview({ bookingId, index, receipt }: { bookingId: strin
   const src = `/api/panel/comprobante?b=${encodeURIComponent(bookingId)}&i=${index}`;
   const isPdf = receipt.contentType === "application/pdf";
   return (
-    <a href={src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl border border-line bg-sand/40">
+    <a href={src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[3px] border border-line bg-sand/40">
       {isPdf ? (
         <span className="flex h-24 items-center justify-center text-sm font-medium text-accent">Ver comprobante (PDF) ↗</span>
       ) : (

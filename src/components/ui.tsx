@@ -21,6 +21,11 @@ const variants: Record<Variant, string> = {
 const btnBase =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.14em] transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.985] disabled:cursor-not-allowed disabled:active:scale-100";
 
+/** Clases del botón, para enlaces comunes (<a download>, wa.me) que no son <Link>. */
+export function buttonClass(variant: Variant = "primary", className?: string): string {
+  return cx(btnBase, variants[variant], className);
+}
+
 export function Button({ variant = "primary", className, ...props }: ComponentProps<"button"> & { variant?: Variant }) {
   return <button className={cx(btnBase, variants[variant], className)} {...props} />;
 }
