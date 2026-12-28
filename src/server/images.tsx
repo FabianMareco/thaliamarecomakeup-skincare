@@ -161,12 +161,15 @@ export async function freeSlotsImage(tenant: Tenant, from: string, to: string, f
             <div style={{ display: "flex", fontSize: 26, color: C.muted }}>{`Y ${hidden === 1 ? "1 día más" : `${hidden} días más`} con turnos: miralos en la web.`}</div>
           ) : null}
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 28, background: C.ink, color: C.ivory, borderRadius: 4, padding: format === "story" ? "30px 36px" : "22px 30px" }}>
-          <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 28, background: C.ink, color: C.ivory, borderRadius: 4, padding: format === "story" ? "30px 36px" : "22px 30px" }}>
+          {/* La zona va en la línea de arriba: así la dirección tiene todo el ancho y nunca se pisan. */}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 24 }}>
             <div style={{ display: "flex", fontSize: format === "story" ? 22 : 19, fontWeight: 600, letterSpacing: 6, color: C.champagne }}>RESERVÁ ONLINE</div>
-            <div style={{ display: "flex", fontSize: format === "story" ? 32 : 28, fontWeight: 600, marginTop: 8 }}>{`${site}/turnos`}</div>
+            {tenant.publicZone ? (
+              <div style={{ display: "flex", fontFamily: DISPLAY, fontStyle: "italic", fontSize: format === "story" ? 30 : 26, color: C.blush, whiteSpace: "nowrap" }}>{tenant.publicZone}</div>
+            ) : null}
           </div>
-          <div style={{ display: "flex", fontFamily: DISPLAY, fontStyle: "italic", fontSize: format === "story" ? 34 : 30, color: C.blush }}>{tenant.publicZone}</div>
+          <div style={{ display: "flex", fontSize: format === "story" ? 34 : 30, fontWeight: 600, marginTop: format === "story" ? 14 : 10 }}>{`${site}/turnos`}</div>
         </div>
       </div>
     ),

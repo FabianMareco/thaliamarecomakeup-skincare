@@ -22,13 +22,10 @@ export async function lastCronRun(): Promise<Date | null> {
 export function healthItems(lastRun: Date | null, now = new Date()): HealthItem[] {
   const items: HealthItem[] = [];
   const url = siteUrl();
-  const base = process.env.BASE_URL?.trim().replace(/\/+$/, "");
-  const fromVercel = base !== url;
-  items.push(
-    url.includes("localhost")
-      ? { key: "url", label: "Dirección de la web", level: env.usingEmulators ? "info" : "error", detail: `Los links salen con ${url}. Falta BASE_URL.` }
-      : { key: "url", label: "Dirección de la web", level: fromVercel ? "warn" : "ok", detail: fromVercel ? base ? `${url} (BASE_URL dice «${base}» y se ignora; corregila en Vercel).` : `${url} (tomada de Vercel; conviene cargar BASE_URL).` : url },
-  );
+  // La dirección solo se muestra si hay un problema real (links con localhost fuera de la compu).
+  if (url.includes("localhost") && !env.usingEmulators) {
+    items.push({ key: "url", label: "Dirección de la web", level: "error", detail: `Los links salen con ${url}. Falta BASE_URL.` });
+  }
   items.push(
     process.env.LINK_SECRET?.trim()
       ? { key: "links", label: "Links de pago y de gestión", level: "ok", detail: "Firmados con su clave secreta." }
