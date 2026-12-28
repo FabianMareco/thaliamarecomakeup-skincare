@@ -16,7 +16,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
       <header className="sticky top-0 z-20 border-b border-line bg-ivory/95 backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 pt-4 pb-3">
           <Link href="/panel" className="block leading-none">
-            <span className="block font-display text-[24px] font-medium tracking-[0.01em] text-ink">Thalia Mareco</span>
+            <span className="block font-display text-[24px] font-medium tracking-[0.01em] text-ink">Thalía Mareco</span>
             <span className="mt-1.5 block text-[9.5px] font-semibold uppercase tracking-[0.34em] text-muted">Panel · Skincare · Makeup</span>
           </Link>
           <div className="flex items-center gap-1">

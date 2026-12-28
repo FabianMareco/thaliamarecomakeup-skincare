@@ -23,7 +23,7 @@ function authError(e: unknown): string {
 /**
  * Cambio de contraseña del panel. Firebase pide haber iniciado sesión hace
  * poco, así que primero se confirma la contraseña actual; después del cambio
- * se renueva la cookie de sesión para que Thalia siga adentro.
+ * se renueva la cookie de sesión para que Thalía siga adentro.
  */
 export function ChangePassword({ email }: { email: string }) {
   const [current, setCurrent] = useState("");

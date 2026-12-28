@@ -36,8 +36,8 @@ export default async function PrivacidadPage() {
           <li>En maquillaje: fecha y horario del evento, cantidad de personas, si es en el estudio o a domicilio (con la dirección o el barrio), comentarios y la fecha preferida para la prueba.</li>
           <li>Para la seña: el comprobante de la transferencia (imagen o PDF) y el nombre del titular de la cuenta desde la que transferiste.</li>
           <li>Si pedís un reintegro: el alias o CBU/CVU donde querés recibirlo.</li>
-          <li>Si dejás una reseña: el nombre que elijas, el servicio, la puntuación y tu texto. Se publica solo si Thalia la aprueba y podés pedir que se borre cuando quieras.</li>
-          <li>Datos de la reserva: tratamiento, fecha, precio, seña, asistencia y las notas que Thalia agregue para atenderte.</li>
+          <li>Si dejás una reseña: el nombre que elijas, el servicio, la puntuación y tu texto. Se publica solo si Thalía la aprueba y podés pedir que se borre cuando quieras.</li>
+          <li>Datos de la reserva: tratamiento, fecha, precio, seña, asistencia y las notas que Thalía agregue para atenderte.</li>
           <li>Datos técnicos: una versión cifrada (no reversible) de tu dirección IP, que se usa solo para evitar abusos del formulario.</li>
         </ul>
       </LegalSection>
@@ -55,7 +55,7 @@ export default async function PrivacidadPage() {
       <LegalSection title="Con quién se comparten">
         <p>Solo con los servicios necesarios para que el sistema funcione:</p>
         <ul>
-          <li>Google Firebase: base de datos donde se guardan las reservas y los comprobantes, y el inicio de sesión del panel de Thalia.</li>
+          <li>Google Firebase: base de datos donde se guardan las reservas y los comprobantes, y el inicio de sesión del panel de Thalía.</li>
           <li>Vercel: el servidor donde funciona la página.</li>
           <li>Gmail (Google): el envío de los emails sobre tu reserva.</li>
           <li>Sentry: el aviso de errores técnicos de la página. Antes de enviarse, se quitan emails, teléfonos, la IP y los links de tu reserva.</li>
@@ -67,7 +67,7 @@ export default async function PrivacidadPage() {
       <LegalSection title="Cookies">
         <p>
           La página no usa cookies de publicidad ni de medición: las estadísticas de visitas funcionan sin cookies. La única cookie es la de inicio de
-          sesión del panel de Thalia, que es necesaria para que funcione.
+          sesión del panel de Thalía, que es necesaria para que funcione.
         </p>
       </LegalSection>
 

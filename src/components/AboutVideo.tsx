@@ -12,7 +12,7 @@ export function AboutVideo({ className }: { className?: string }) {
         preload="none"
         poster={ABOUT_VIDEO.poster}
         className="block aspect-[9/16] h-full w-full object-cover"
-        aria-label="Video de presentación de Thalia: maquillaje, peinados y tratamientos faciales"
+        aria-label="Video de presentación de Thalía: maquillaje, peinados y tratamientos faciales"
       >
         <source src={ABOUT_VIDEO.src} type="video/mp4" />
       </video>
@@ -20,7 +20,7 @@ export function AboutVideo({ className }: { className?: string }) {
   );
 }
 
-/** «Quién soy» con la foto redonda de Thalia al lado (si la habilitó desde el panel). */
+/** «Quién soy» con la foto redonda de Thalía al lado (si la habilitó desde el panel). */
 export function AboutEyebrow({ avatar, children }: { avatar?: string; children: ReactNode }) {
   return (
     <div className="flex items-center gap-4">
@@ -28,7 +28,7 @@ export function AboutEyebrow({ avatar, children }: { avatar?: string; children: 
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={avatar}
-          alt="Thalia Mareco"
+          alt="Thalía Mareco"
           width={64}
           height={64}
           className="h-16 w-16 shrink-0 rounded-full border-2 border-paper object-cover shadow-[0_0_0_1px_#e3d1cb]"

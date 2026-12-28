@@ -386,9 +386,9 @@ export const sendTestEmailAction = async () =>
     const { emailProvider } = await import("@/server/notify/providers");
     const r = await emailProvider().send({
       to: tenant.notificationEmail,
-      subject: "Prueba de emails · Panel de Thalia Mareco",
-      html: "<p>¡Hola, Thalia!</p><p>Este es un email de prueba enviado desde tu panel. Si te llegó, los avisos por email de tu web funcionan bien.</p>",
-      text: "¡Hola, Thalia! Este es un email de prueba enviado desde tu panel. Si te llegó, los avisos por email de tu web funcionan bien.",
+      subject: "Prueba de emails · Panel de Thalía Mareco",
+      html: "<p>¡Hola, Thalía!</p><p>Este es un email de prueba enviado desde tu panel. Si te llegó, los avisos por email de tu web funcionan bien.</p>",
+      text: "¡Hola, Thalía! Este es un email de prueba enviado desde tu panel. Si te llegó, los avisos por email de tu web funcionan bien.",
     });
     if (r.status === "sent") return { to: tenant.notificationEmail };
     if (r.status === "skipped") throw new UserError("No hay servicio de email configurado en el servidor.");

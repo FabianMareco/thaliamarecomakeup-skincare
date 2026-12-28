@@ -49,7 +49,7 @@ export function SlotPicker({
       <div className="border-l-2 border-champagne bg-paper px-5 py-5">
         <p className="font-display text-xl">Por ahora no hay horarios libres</p>
         <p className="mt-1 text-sm leading-relaxed text-muted">
-          No quedan turnos para este tratamiento en los próximos {horizonDays} días. Probá con otro tratamiento o escribile a Thalia por WhatsApp.
+          No quedan turnos para este tratamiento en los próximos {horizonDays} días. Probá con otro tratamiento o escribile a Thalía por WhatsApp.
         </p>
       </div>
     );

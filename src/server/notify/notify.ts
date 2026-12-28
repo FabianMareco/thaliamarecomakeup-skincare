@@ -78,7 +78,7 @@ async function dispatch(event: NotifyEvent, booking: Booking, opts: NotifyOption
       tasks.push(email.send({ to, ...content }).then((r) => ["email", to, r]));
     }
   } else {
-    // Las reservas cargadas por Thalia pueden no tener email: en ese caso solo va por WhatsApp.
+    // Las reservas cargadas por Thalía pueden no tener email: en ese caso solo va por WhatsApp.
     if (booking.client.email) {
       const content = clientEmail(event, ctx);
       const ics = CALENDAR_EVENTS.includes(event as ClientEvent) && booking.status === "confirmed" ? calendarLinks(booking, tenant)?.icsContent : undefined;

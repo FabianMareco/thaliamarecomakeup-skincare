@@ -14,7 +14,7 @@ import { cols, fromSnap, revive, toData } from "./db";
 import { db } from "./firebase";
 import { UserError } from "./errors";
 
-// Reseñas: se crean pendientes y Thalia decide cuáles se publican.
+// Reseñas: se crean pendientes y Thalía decide cuáles se publican.
 
 export async function createReview(input: ReviewInput, opts: { ipHash?: string; now?: Date } = {}): Promise<Review> {
   const p = reviewSchema.safeParse(input);
@@ -65,7 +65,7 @@ export async function deleteReview(id: string): Promise<void> {
   await cols.reviews().doc(id).delete();
 }
 
-/** Thalia copia una reseña de su perfil de Google; queda publicada. */
+/** Thalía copia una reseña de su perfil de Google; queda publicada. */
 export async function addGoogleReview(input: GoogleReviewInput, now = new Date()): Promise<Review> {
   const p = googleReviewSchema.safeParse(input);
   if (!p.success) throw new UserError(p.error.issues[0].message);
@@ -99,7 +99,7 @@ export async function setGoogleReviewsUrl(url: string): Promise<void> {
 
 /**
  * Publica de una vez las reseñas de Google transcriptas (lib/domain/googleReviewsImport).
- * Se puede hacer una sola vez: si Thalia después borra alguna, no vuelve a aparecer.
+ * Se puede hacer una sola vez: si Thalía después borra alguna, no vuelve a aparecer.
  * Cada una queda con la fecha aproximada de Google, así el muro respeta el orden original.
  */
 export async function importGoogleReviews(now = new Date()): Promise<number> {
@@ -130,7 +130,7 @@ export async function importGoogleReviews(now = new Date()): Promise<number> {
 
 /**
  * Publica las reseñas de Google la primera vez que alguien abre la web, sin esperar a
- * que Thalia toque el botón. Si ya se importaron, no hace nada (una lectura). Si dos
+ * que Thalía toque el botón. Si ya se importaron, no hace nada (una lectura). Si dos
  * visitas llegan a la vez, la transacción deja pasar a una sola.
  */
 export async function ensureGoogleReviewsImported(): Promise<void> {

@@ -27,7 +27,7 @@ function assertUploadOpen(b: Booking, now: Date): void {
   if (b.status !== "awaiting_payment") {
     throw new UserError(
       b.status === "awaiting_verification"
-        ? "Ya recibimos tu comprobante. Thalia lo está verificando."
+        ? "Ya recibimos tu comprobante. Thalía lo está verificando."
         : "Esta reserva no está esperando un comprobante.",
     );
   }

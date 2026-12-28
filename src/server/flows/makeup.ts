@@ -120,7 +120,7 @@ export async function makeupOverlaps(
 export type AcceptResult = { accepted: true; booking: Booking } | { accepted: false; warnings: OverlapWarning[] };
 
 /**
- * Thalia acepta la solicitud fijando precio final, viático, hora de inicio y
+ * Thalía acepta la solicitud fijando precio final, viático, hora de inicio y
  * prueba. Si hay superposiciones, devuelve los avisos y solo acepta con `force`.
  */
 export async function acceptMakeup(bookingId: string, raw: AcceptMakeupInput, now = new Date()): Promise<AcceptResult> {

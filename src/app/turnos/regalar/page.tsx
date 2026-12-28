@@ -8,7 +8,7 @@ import { GiftForm, type GiftOption } from "./GiftForm";
 
 export const metadata: Metadata = {
   title: "Regalá una experiencia",
-  description: "Regalale a alguien especial un tratamiento facial o un maquillaje con Thalia Mareco.",
+  description: "Regalale a alguien especial un tratamiento facial o un maquillaje con Thalía Mareco.",
   alternates: { canonical: "/turnos/regalar" },
 };
 

@@ -9,7 +9,7 @@ import { ReviewsGrid } from "./ReviewsGrid";
 
 export const metadata: Metadata = {
   title: "Reseñas",
-  description: "Lo que dicen las clientas de Thalia Mareco sobre sus tratamientos faciales y maquillajes. Dejá tu reseña.",
+  description: "Lo que dicen las clientas de Thalía Mareco sobre sus tratamientos faciales y maquillajes. Dejá tu reseña.",
   alternates: { canonical: "/turnos/resenas" },
 };
 

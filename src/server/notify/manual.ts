@@ -8,7 +8,7 @@ import { manageUrl, paymentUrl } from "../links";
 import type { ClientEvent } from "./messages";
 import { whenText } from "./messages";
 
-// Mensajes de WhatsApp que Thalia envía a mano desde su celular: el panel arma
+// Mensajes de WhatsApp que Thalía envía a mano desde su celular: el panel arma
 // el texto completo, con todos los datos del turno, y abre WhatsApp con el
 // mensaje listo para enviar. No requiere Meta ni tiene costo, y como no son
 // plantillas de Meta pueden tener varias líneas y formato (*negrita*).

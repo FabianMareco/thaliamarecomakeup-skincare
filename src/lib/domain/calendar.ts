@@ -53,7 +53,7 @@ export function icsContent(e: CalendarEvent, now = new Date()): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Thalia Mareco//Turnos//ES",
+    "PRODID:-//Thalía Mareco//Turnos//ES",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

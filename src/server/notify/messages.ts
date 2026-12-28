@@ -141,8 +141,8 @@ export function clientEmail(event: ClientEvent, ctx: MessageCtx): EmailContent {
       return email(ctx, `Reservá tu lugar: transferí la seña (${b.code})`, `¡Hola ${name}! Falta un paso`, [
         event === "payment_link_approved"
           ? b.line === "makeup"
-            ? `Thalia confirmó que puede tomar tu fecha para <strong>${svc}</strong> el ${when}.`
-            : `Thalia aprobó tu solicitud de <strong>${svc}</strong> para el ${when}.`
+            ? `Thalía confirmó que puede tomar tu fecha para <strong>${svc}</strong> el ${when}.`
+            : `Thalía aprobó tu solicitud de <strong>${svc}</strong> para el ${when}.`
           : `Reservaste <strong>${svc}</strong> para el ${when}.`,
         `Para confirmar, transferí la seña de <strong>${amount}</strong> y subí el comprobante desde el link.`,
         deadline ? `Tenés tiempo hasta el <strong>${esc(deadline)}</strong>. Si no recibimos el comprobante a tiempo, ${b.line === "makeup" ? "la fecha se libera" : "el horario se libera"}.` : "",
@@ -151,18 +151,18 @@ export function clientEmail(event: ClientEvent, ctx: MessageCtx): EmailContent {
     case "same_day_received":
       return email(ctx, `Tu solicitud está pendiente de confirmación (${b.code})`, `¡Hola ${name}!`, [
         `Recibimos tu solicitud de <strong>${svc}</strong> para hoy, ${when}.`,
-        "Tu solicitud está pendiente de confirmación. Como es para hoy, Thalia tiene que aprobarla. Cuando la apruebe te llega por acá y por WhatsApp el link para transferir la seña. No transfieras nada todavía.",
+        "Tu solicitud está pendiente de confirmación. Como es para hoy, Thalía tiene que aprobarla. Cuando la apruebe te llega por acá y por WhatsApp el link para transferir la seña. No transfieras nada todavía.",
       ], { label: "Ver estado", url: links.payment });
 
     case "receipt_received":
       return email(ctx, `Recibimos tu comprobante (${b.code})`, `¡Gracias, ${name}!`, [
         `Recibimos tu comprobante de la seña para <strong>${svc}</strong> (${when}).`,
-        "Thalia lo va a verificar y te llega la confirmación por email y WhatsApp.",
+        "Thalía lo va a verificar y te llega la confirmación por email y WhatsApp.",
       ]);
 
     case "resubmit_requested":
       return email(ctx, `Necesitamos que vuelvas a enviar el comprobante (${b.code})`, `Hola ${name}`, [
-        `Thalia revisó tu comprobante para <strong>${svc}</strong> y necesita que lo vuelvas a enviar.`,
+        `Thalía revisó tu comprobante para <strong>${svc}</strong> y necesita que lo vuelvas a enviar.`,
         reason ? `Motivo: <em>${reason}</em>` : "",
         deadline ? `Podés subirlo hasta el <strong>${esc(deadline)}</strong>.` : "",
       ].filter(Boolean), { label: "Subir comprobante", url: links.payment });
@@ -183,7 +183,7 @@ export function clientEmail(event: ClientEvent, ctx: MessageCtx): EmailContent {
     case "rejected":
       return email(ctx, `Tu ${b.line === "makeup" ? "solicitud" : "reserva"} no pudo confirmarse (${b.code})`, `Hola ${name}`, [
         b.line === "makeup"
-          ? `Lamentablemente Thalia no puede tomar tu solicitud de <strong>${svc}</strong> para el ${when}.`
+          ? `Lamentablemente Thalía no puede tomar tu solicitud de <strong>${svc}</strong> para el ${when}.`
           : `Lamentablemente tu reserva de <strong>${svc}</strong> para el ${when} no pudo confirmarse.`,
         reason ? `Motivo: <em>${reason}</em>` : "",
         "Si querés, escribime por WhatsApp y buscamos otra opción.",
@@ -243,7 +243,7 @@ export function clientEmail(event: ClientEvent, ctx: MessageCtx): EmailContent {
       return email(ctx, `Recibimos tu solicitud (${b.code})`, `¡Hola ${name}! Recibimos tu solicitud`, [
         `<strong>${svc}</strong> para el ${when}.`,
         b.makeup?.additions?.length ? `Servicios: ${esc(makeupLinesText(makeupLines(b)))}.` : "",
-        "Thalia la va a revisar y, si tiene la fecha disponible, te manda por email y WhatsApp el precio final y el link para abonar la seña.",
+        "Thalía la va a revisar y, si tiene la fecha disponible, te manda por email y WhatsApp el precio final y el link para abonar la seña.",
       ].filter(Boolean));
   }
 }

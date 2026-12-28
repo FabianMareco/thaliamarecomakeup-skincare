@@ -338,7 +338,7 @@ describe("makeup", () => {
 describe("calendario", () => {
   const ev = {
     uid: "abc@turnos",
-    title: "Limpieza profunda Clásica · Thalia Mareco",
+    title: "Limpieza profunda Clásica · Thalía Mareco",
     start: arLocalToInstant("2026-11-16", "09:00"),
     end: arLocalToInstant("2026-11-16", "11:00"),
     details: "Reserva TM-1234.\nSaldo: $30.000, puntual.",

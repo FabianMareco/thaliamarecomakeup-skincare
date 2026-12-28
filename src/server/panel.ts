@@ -11,7 +11,7 @@ export type PendingLists = {
   makeupRequests: Booking[];
   refunds: Booking[];
   expiredMakeup: Booking[];
-  /** Reservas cargadas por Thalia que siguen esperando la seña (no vencen solas). */
+  /** Reservas cargadas por Thalía que siguen esperando la seña (no vencen solas). */
   unpaidManual: Booking[];
 };
 

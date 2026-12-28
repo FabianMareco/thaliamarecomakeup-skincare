@@ -11,7 +11,7 @@ import { env } from "./env";
 import { agenda, type AgendaItem } from "./panel";
 
 // Imágenes que genera el panel: turnos libres para publicar en redes y la
-// agenda del día para Thalia. Se dibujan con JSX (Satori), que solo admite
+// agenda del día para Thalía. Se dibujan con JSX (Satori), que solo admite
 // flexbox: cada contenedor con más de un hijo lleva display: "flex".
 
 // Misma paleta y tipografías que la web (globals.css): marfil, papel, champagne,
@@ -177,9 +177,9 @@ export async function freeSlotsImage(tenant: Tenant, from: string, to: string, f
   );
 }
 
-// ---------- Agenda del día (para Thalia) ----------
+// ---------- Agenda del día (para Thalía) ----------
 
-/** Lo que Thalia cobra en el turno: el saldo, o todo si la seña todavía no llegó. */
+/** Lo que Thalía cobra en el turno: el saldo, o todo si la seña todavía no llegó. */
 function amountToCollect(b: Booking): { amount: number; includesDeposit: boolean } {
   const total = b.line === "skincare" ? bookingTotal(b) : (b.makeup?.finalPrice ?? b.service.price) + (b.makeup?.travelFee ?? 0);
   if (b.deposit.status !== "verified") return { amount: total, includesDeposit: true };

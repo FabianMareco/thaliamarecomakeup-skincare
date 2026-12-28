@@ -19,7 +19,7 @@ type ServiceItem = {
   durationMin?: number;
   modality: Modality;
   imageUrl?: string;
-  /** 0–1, elegido por Thalia en el panel. */
+  /** 0–1, elegido por Thalía en el panel. */
   imageOpacity?: number;
 };
 
@@ -287,7 +287,7 @@ export function BookingWizard({
                     ))}
                   </div>
                   {data.firstVisit === "yes" && (
-                    <p className="animate-fade text-xs text-muted">En la primera consulta Thalia arma tu ficha cosmetológica.</p>
+                    <p className="animate-fade text-xs text-muted">En la primera consulta Thalía arma tu ficha cosmetológica.</p>
                   )}
                 </fieldset>
                 {/* Honeypot: invisible para personas. */}
@@ -373,7 +373,7 @@ function ServiceCard({ s, depositAmount, onChoose }: { s: ServiceItem; depositAm
     <article className="group relative isolate flex min-h-[300px] flex-col overflow-hidden rounded-[4px] border border-line bg-paper p-6 transition-[border-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:border-accent hover:-translate-y-0.5 hover:border-rosewood">
       {s.imageUrl ? (
         <>
-          {/* Foto del tratamiento (50 % salvo que Thalia elija otra intensidad) y un velo claro para que el texto se lea siempre. */}
+          {/* Foto del tratamiento (50 % salvo que Thalía elija otra intensidad) y un velo claro para que el texto se lea siempre. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={s.imageUrl}

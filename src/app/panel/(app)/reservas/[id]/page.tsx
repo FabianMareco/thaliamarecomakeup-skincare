@@ -55,7 +55,7 @@ export default async function ReservaPage(props: PageProps<"/panel/reservas/[id]
             { kind: "confirmation", label: "Reenviar confirmación" },
           ]
         : [];
-  const actor = { client: "Paciente", admin: "Thalia", system: "Sistema" };
+  const actor = { client: "Paciente", admin: "Thalía", system: "Sistema" };
 
   return (
     <div className="space-y-6">

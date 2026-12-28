@@ -11,7 +11,7 @@ import { publicAvatarUrl } from "@/server/siteMedia";
 
 export const metadata: Metadata = {
   title: "Sobre mí",
-  description: "Thalia Mareco: maquilladora profesional con más de 6 años de experiencia y Técnica Cosmetóloga egresada de la UBA.",
+  description: "Thalía Mareco: maquilladora profesional con más de 6 años de experiencia y Técnica Cosmetóloga egresada de la UBA.",
   alternates: { canonical: "/turnos/sobre-mi" },
 };
 
@@ -24,7 +24,7 @@ export default async function SobreMiPage() {
         <AboutEyebrow avatar={avatar}>
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">Quién soy</p>
           <h1 className="mt-4 font-display text-[52px] font-medium leading-[0.95] sm:text-[68px]">
-            Hola, soy <em>Thalia</em>
+            Hola, soy <em>Thalía</em>
           </h1>
         </AboutEyebrow>
         <p className="mt-7 font-display text-[23px] leading-snug text-ink sm:text-[26px]">{ABOUT_TEXT}</p>

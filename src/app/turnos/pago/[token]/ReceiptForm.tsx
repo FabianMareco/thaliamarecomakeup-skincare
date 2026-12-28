@@ -70,7 +70,7 @@ export function ReceiptForm({ token }: { token: string }) {
       <Field
         label="Nombre del titular de la cuenta desde la que transferiste"
         htmlFor="payerName"
-        hint="Ayuda a Thalia a encontrar tu transferencia."
+        hint="Ayuda a Thalía a encontrar tu transferencia."
       >
         <Input id="payerName" required value={payerName} onChange={(e) => setPayerName(e.target.value)} autoComplete="name" />
       </Field>
