@@ -6,7 +6,7 @@ import { fmtDateStrLong, fmtDateTimeShort } from "@/lib/domain/time";
 import { DEPOSIT_LABEL, STATUS_LABEL } from "@/lib/domain/transitions";
 import { manageUrl, paymentUrl } from "@/server/links";
 import { manualMessages } from "@/server/notify/manual";
-import { bookingTotal, serviceLabel } from "@/lib/domain/money";
+import { bookingTotal, makeupGroupPrice, serviceLabel } from "@/lib/domain/money";
 import { getBooking } from "@/server/repo/bookings";
 import { getService, listServices } from "@/server/repo/services";
 import { getTenant } from "@/server/repo/tenant";
@@ -110,7 +110,7 @@ export default async function ReservaPage(props: PageProps<"/panel/reservas/[id]
           <h2 className="font-medium">Aceptar o rechazar la solicitud</h2>
           <AcceptMakeupForm
             bookingId={b.id}
-            defaultPrice={(service?.price ?? b.service.price) * b.makeup.peopleCount}
+            defaultPrice={makeupGroupPrice(service?.price ?? b.service.price, b.makeup.peopleCount)}
             includesTrial={!!service?.includesTrial}
             preferredTrialDate={b.makeup.preferredTrialDate ?? ""}
             homeService={b.makeup.location === "home"}

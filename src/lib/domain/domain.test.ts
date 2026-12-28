@@ -9,7 +9,7 @@ import {
   isSlotFree,
   refundDeadline,
 } from "./availability";
-import { balanceFor, bookingTotal, listPrice, makeupDeposit, skincareDeposit } from "./money";
+import { balanceFor, bookingTotal, listPrice, makeupDeposit, makeupGroupPrice, skincareDeposit } from "./money";
 import { displayPhone, normalizePhone } from "./phone";
 import { validateReceipt, MAX_RECEIPT_BYTES } from "./receipts";
 import { dueReminderOffsets, offsetsToMarkSent } from "./reminders";
@@ -50,6 +50,13 @@ describe("seña", () => {
     expect(makeupDeposit(240000, 50)).toEqual({ deposit: 120000, balance: 120000 });
     expect(makeupDeposit(240000, 50, 15000)).toEqual({ deposit: 120000, balance: 135000 });
     expect(makeupDeposit(150001, 50).deposit).toBe(75001);
+  });
+  it("maquillaje grupal: precio por persona × cantidad", () => {
+    expect(makeupGroupPrice(150000, 1)).toBe(150000);
+    expect(makeupGroupPrice(150000, 3)).toBe(450000);
+    expect(makeupGroupPrice(150000, 0)).toBe(150000);
+    expect(makeupGroupPrice(150000, NaN)).toBe(150000);
+    expect(makeupDeposit(makeupGroupPrice(240000, 3), 50).deposit).toBe(360000);
   });
 });
 
