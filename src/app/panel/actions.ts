@@ -27,6 +27,8 @@ import {
   type ResendKind,
 } from "@/server/flows/admin";
 import { acceptMakeup, type OverlapWarning } from "@/server/flows/makeup";
+import { isGalleryKind, MAX_MEDIA_CAPTION, MAX_MEDIA_TITLE } from "@/lib/domain/siteMedia";
+import { moveSiteMedia, setGalleryEnabled, updateSiteMediaInfo } from "@/server/siteMedia";
 import { createAdminBooking } from "@/server/flows/manualBooking";
 import { updatePatient, type PatientInput } from "@/server/flows/patients";
 import { closeDay, copyPreviousWeek, createSlot, deleteSlot, generateRange, saveWeeklyTemplate, updateSlot } from "@/server/flows/schedule";
@@ -257,6 +259,34 @@ export async function saveServiceAction(input: z.input<typeof serviceSchema>) {
       imageVersion: existing?.imageVersion,
     };
     await saveService(service);
+  });
+}
+
+// ---- Fotos del sitio ----
+
+export async function setGalleryEnabledAction(kind: string, enabled: boolean) {
+  return admin(async () => {
+    if (!isGalleryKind(kind)) throw new UserError("Sección inválida.");
+    await setGalleryEnabled(kind, enabled === true);
+  });
+}
+
+const mediaInfoSchema = z.object({
+  title: z.string().max(MAX_MEDIA_TITLE, `El título puede tener hasta ${MAX_MEDIA_TITLE} caracteres.`).optional(),
+  caption: z.string().max(MAX_MEDIA_CAPTION, `El texto puede tener hasta ${MAX_MEDIA_CAPTION} caracteres.`).optional(),
+});
+
+export async function updateSiteMediaInfoAction(mediaId: string, input: z.input<typeof mediaInfoSchema>) {
+  return admin(async () => {
+    const p = mediaInfoSchema.safeParse(input);
+    if (!p.success) throw new UserError(p.error.issues[0].message);
+    await updateSiteMediaInfo(id(mediaId), p.data);
+  });
+}
+
+export async function moveSiteMediaAction(mediaId: string, dir: number) {
+  return admin(async () => {
+    await moveSiteMedia(id(mediaId), dir < 0 ? -1 : 1);
   });
 }
 

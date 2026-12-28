@@ -24,8 +24,8 @@ export function CopyButton({ value, label = "Copiar" }: { value: string; label?:
         setTimeout(() => setCopied(false), 1800);
       }}
       className={cx(
-        "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
-        copied ? "border-emerald-300 bg-emerald-50 text-emerald-900" : "border-line bg-white text-accent hover:bg-sand",
+        "min-h-9 shrink-0 rounded-[3px] border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors",
+        copied ? "border-emerald-300 bg-emerald-50 text-emerald-900" : "border-espresso/25 bg-paper text-ink hover:border-espresso",
       )}
       aria-live="polite"
     >

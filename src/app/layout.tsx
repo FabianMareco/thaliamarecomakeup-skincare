@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const sans = Geist({ variable: "--font-sans-base", subsets: ["latin"] });
-const display = Fraunces({ variable: "--font-display-base", subsets: ["latin"] });
+// Cormorant Garamond para títulos (con su cursiva) y Manrope para textos y formularios.
+const sans = Manrope({ variable: "--font-sans-base", subsets: ["latin"], display: "swap" });
+const display = Cormorant_Garamond({
+  variable: "--font-display-base",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 const description = "Tratamientos faciales y maquillaje profesional en Zona Tribunales, CABA. Reservá tu turno online.";
 
@@ -20,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf6f3",
+  themeColor: "#f5f0e9",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -13,7 +13,7 @@ export function BookingSummary({ b, address }: { b: PublicBooking; address?: str
       <div className="flex items-start justify-between gap-3 pb-2">
         <div>
           <p className="text-xs text-muted">Reserva {b.code}</p>
-          <p className="text-[17px] font-medium leading-snug">{b.serviceName}</p>
+          <p className="font-display text-2xl font-medium leading-tight">{b.serviceName}</p>
         </div>
         <Badge tone={tone(b.status)}>{STATUS_LABEL[b.status]}</Badge>
       </div>

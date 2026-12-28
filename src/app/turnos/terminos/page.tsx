@@ -17,7 +17,7 @@ export default async function TerminosPage() {
   const sk = t.skincare;
   const mk = t.makeup;
   return (
-    <article className="space-y-8">
+    <article className="mx-auto w-full max-w-2xl space-y-8 px-5 py-12 sm:py-16">
       <PageTitle eyebrow="Legal" title="Términos y condiciones de reserva" />
       <DraftNotice />
 
