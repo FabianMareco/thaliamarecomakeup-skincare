@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { REVIEW_LINE_LABEL, type Review } from "@/lib/domain/reviews";
+import { REVIEW_LINE_LABEL, type PublicReview } from "@/lib/domain/reviews";
 import { cx } from "./ui";
 
 // Muro público de reseñas aprobadas por Thalia.
@@ -25,7 +25,55 @@ const G_ICON = (
   </svg>
 );
 
-export function ReviewsWall({ reviews, showCta = true, googleUrl }: { reviews: Review[]; showCta?: boolean; googleUrl?: string }) {
+/** Tarjeta de una reseña. `clamp` corta los textos largos (en la tira de la portada). */
+export function ReviewCard({ review: r, clamp = false, className }: { review: PublicReview; clamp?: boolean; className?: string }) {
+  return (
+    <article className={cx("flex flex-col rounded-[4px] border border-line bg-paper p-6", className)}>
+      <Stars value={r.rating} />
+      <blockquote className={cx("mt-4 flex-1 whitespace-pre-line font-display text-[21px] leading-snug text-ink", clamp && "line-clamp-7")}>
+        “{r.text}”
+      </blockquote>
+      <p className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4 text-[13px]">
+        <span>
+          <span className="font-semibold">{r.name}</span>
+          {r.line && <span className="text-muted"> · {REVIEW_LINE_LABEL[r.line]}</span>}
+        </span>
+        {r.source === "google" && (
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+            {G_ICON} Google
+          </span>
+        )}
+      </p>
+    </article>
+  );
+}
+
+export function NoReviews() {
+  return (
+    <p className="border-l-2 border-champagne bg-paper px-5 py-4 text-[15px] leading-relaxed text-muted">
+      Todavía no hay reseñas publicadas. ¿Te atendiste con Thalia? Tu opinión ayuda a otras personas a elegir.
+    </p>
+  );
+}
+
+const CTA =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] border border-espresso/25 px-6 py-3 text-[12.5px] font-semibold uppercase tracking-[0.14em] transition-colors hover:border-espresso hover:bg-paper";
+
+export function GoogleLink({ url }: { url: string }) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[3px] px-4 py-3 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-muted underline-offset-4 hover:text-ink hover:underline"
+    >
+      {G_ICON} Ver reseñas en Google
+    </a>
+  );
+}
+
+/** Tira de la portada: unas pocas reseñas y el acceso a todas. */
+export function ReviewsWall({ reviews, total, googleUrl }: { reviews: PublicReview[]; total: number; googleUrl?: string }) {
   return (
     <div>
       {reviews.length > 0 ? (
@@ -34,53 +82,25 @@ export function ReviewsWall({ reviews, showCta = true, googleUrl }: { reviews: R
           className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:thin] sm:-mx-8 sm:scroll-px-8 sm:gap-4 sm:px-8"
         >
           {reviews.map((r) => (
-            <li
-              key={r.id}
-              className="flex w-[82vw] max-w-[360px] shrink-0 snap-start flex-col rounded-[4px] border border-line bg-paper p-6 sm:w-[340px]"
-            >
-              <Stars value={r.rating} />
-              <blockquote className="mt-4 flex-1 whitespace-pre-line font-display text-[21px] leading-snug text-ink">“{r.text}”</blockquote>
-              <p className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4 text-[13px]">
-                <span>
-                  <span className="font-semibold">{r.name}</span>
-                  {r.line && <span className="text-muted"> · {REVIEW_LINE_LABEL[r.line]}</span>}
-                </span>
-                {r.source === "google" && (
-                  <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
-                    {G_ICON} Google
-                  </span>
-                )}
-              </p>
+            <li key={r.id} className="flex w-[82vw] max-w-[360px] shrink-0 snap-start sm:w-[340px]">
+              <ReviewCard review={r} clamp className="w-full" />
             </li>
           ))}
         </ul>
       ) : (
-        <p className="border-l-2 border-champagne bg-paper px-5 py-4 text-[15px] leading-relaxed text-muted">
-          Todavía no hay reseñas publicadas. ¿Te atendiste con Thalia? Tu opinión ayuda a otras personas a elegir.
-        </p>
+        <NoReviews />
       )}
-      {(showCta || googleUrl) && (
-        <div className="mt-6 flex flex-wrap gap-3">
-          {showCta && (
-            <Link
-              href="/turnos/resenas#dejar-resena"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] border border-espresso/25 px-6 py-3 text-[12.5px] font-semibold uppercase tracking-[0.14em] transition-colors hover:border-espresso hover:bg-paper"
-            >
-              Dejá tu reseña <span aria-hidden>→</span>
-            </Link>
-          )}
-          {googleUrl && (
-            <a
-              href={googleUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[3px] px-4 py-3 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-muted underline-offset-4 hover:text-ink hover:underline"
-            >
-              {G_ICON} Ver reseñas en Google
-            </a>
-          )}
-        </div>
-      )}
+      <div className="mt-6 flex flex-wrap gap-3">
+        {total > reviews.length && (
+          <Link href="/turnos/resenas" className={cx(CTA, "border-espresso bg-espresso text-ivory hover:bg-espresso-soft")}>
+            Ver todas las reseñas ({total}) <span aria-hidden>→</span>
+          </Link>
+        )}
+        <Link href="/turnos/resenas#dejar-resena" className={CTA}>
+          Dejá tu reseña <span aria-hidden>→</span>
+        </Link>
+        {googleUrl && <GoogleLink url={googleUrl} />}
+      </div>
     </div>
   );
 }

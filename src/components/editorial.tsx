@@ -88,6 +88,22 @@ export function SiteFooter({ name, zone, whatsapp }: { name: string; zone: strin
         <div className="mt-10 border-t border-line pt-6">
           <PrivacyNotice />
         </div>
+        {/* Firma del sitio */}
+        <div className="mt-6 flex flex-col gap-2 border-t border-line pt-5 text-[12px] leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Thalia Mareco. Todos los derechos reservados.</p>
+          <p>
+            Desarrollado por{" "}
+            <a
+              href="https://solucionesdigitalesamedida.vercel.app"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-ink underline-offset-4 hover:text-accent hover:underline"
+            >
+              Soluciones Digitales a Medida
+            </a>{" "}
+            · Fabián Mareco, Full Stack Web Developer
+          </p>
+        </div>
       </Container>
     </footer>
   );

@@ -4,7 +4,13 @@ import { useState } from "react";
 import { Button, Field, Input, Select, Textarea } from "@/components/ui";
 import type { ReviewStatus } from "@/lib/domain/reviews";
 import { Feedback, useAction } from "../../_components/actions";
-import { addGoogleReviewAction, deleteReviewAction, setGoogleReviewsUrlAction, setReviewStatusAction } from "../../actions";
+import {
+  addGoogleReviewAction,
+  deleteReviewAction,
+  importGoogleReviewsAction,
+  setGoogleReviewsUrlAction,
+  setReviewStatusAction,
+} from "../../actions";
 
 export function ReviewActions({ id, status }: { id: string; status: ReviewStatus }) {
   const { pending, error, run } = useAction();
@@ -106,7 +112,7 @@ export function GoogleUrlForm({ initial }: { initial: string }) {
           id="gr-url"
           type="url"
           inputMode="url"
-          placeholder="https://maps.app.goo.gl/..."
+          placeholder="https://share.google/... o https://maps.app.goo.gl/..."
           value={url}
           onChange={(e) => setUrl(e.target.value)}
         />
@@ -116,5 +122,27 @@ export function GoogleUrlForm({ initial }: { initial: string }) {
       </Button>
       <Feedback error={error} done={done} />
     </form>
+  );
+}
+
+/** Publica de una vez las reseñas de Google ya transcriptas. */
+export function GoogleImport({ count }: { count: number }) {
+  const { pending, error, done, run } = useAction();
+  return (
+    <div className="space-y-3">
+      <Button
+        type="button"
+        disabled={pending}
+        onClick={() =>
+          run(
+            () => importGoogleReviewsAction(),
+            (n) => `Listo: se publicaron ${n} reseñas de Google.`,
+          )
+        }
+      >
+        {pending ? "Importando…" : `Publicar las ${count} reseñas`}
+      </Button>
+      <Feedback error={error} done={done} />
+    </div>
   );
 }

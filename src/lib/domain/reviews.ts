@@ -23,6 +23,13 @@ export type Review = {
   ipHash?: string;
 };
 
+/** Lo que se muestra en la web: nunca el hash de IP ni datos internos. */
+export type PublicReview = Pick<Review, "id" | "name" | "line" | "rating" | "text" | "source">;
+
+export function toPublicReview(r: Review): PublicReview {
+  return { id: r.id, name: r.name, rating: r.rating, text: r.text, ...(r.line ? { line: r.line } : {}), ...(r.source ? { source: r.source } : {}) };
+}
+
 export const REVIEW_NAME_MAX = 60;
 export const REVIEW_TEXT_MIN = 10;
 export const REVIEW_TEXT_MAX = 800;
@@ -71,15 +78,23 @@ export const googleReviewSchema = z.object({
 });
 export type GoogleReviewInput = z.input<typeof googleReviewSchema>;
 
-export type ReviewSettings = { googleUrl: string };
+/** googleImportedAt: cuándo se importaron las reseñas de Google del PDF (una sola vez). */
+export type ReviewSettings = { googleUrl: string; googleImportedAt?: Date };
 
-/** Solo links de Google (Maps / perfil de empresa / g.page), para que el botón no lleve a cualquier sitio. */
+/** Solo links de Google (Maps / perfil de empresa / g.page / share.google), para que el botón no lleve a cualquier sitio. */
 export function isGoogleReviewsUrl(url: string): boolean {
   try {
     const u = new URL(url);
     if (u.protocol !== "https:") return false;
     const h = u.hostname.toLowerCase();
-    return h === "g.page" || h === "maps.app.goo.gl" || h === "goo.gl" || h === "g.co" || /^(www\.|maps\.)?google\.[a-z.]{2,6}$/.test(h);
+    return (
+      h === "g.page" ||
+      h === "share.google" ||
+      h === "maps.app.goo.gl" ||
+      h === "goo.gl" ||
+      h === "g.co" ||
+      /^(www\.|maps\.)?google\.[a-z.]{2,6}$/.test(h)
+    );
   } catch {
     return false;
   }
