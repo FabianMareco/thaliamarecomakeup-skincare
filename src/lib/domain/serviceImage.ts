@@ -16,6 +16,16 @@ export function validateServiceImage(bytes: Uint8Array): ServiceImageValidation 
 }
 
 /** URL pública de la foto de un servicio (la versión evita que se vea una foto vieja en caché). */
+export const IMAGE_OPACITY_DEFAULT = 50;
+export const IMAGE_OPACITY_MIN = 10;
+export const IMAGE_OPACITY_MAX = 90;
+
+/** Intensidad válida de la foto (0–1) para usar como opacity. */
+export function serviceImageOpacity(s: { imageOpacity?: number }): number {
+  const v = s.imageOpacity ?? IMAGE_OPACITY_DEFAULT;
+  return Math.min(IMAGE_OPACITY_MAX, Math.max(IMAGE_OPACITY_MIN, v)) / 100;
+}
+
 export function serviceImageUrl(s: { id: string; imageVersion?: number }): string | undefined {
   return s.imageVersion ? `/api/servicios/imagen/${encodeURIComponent(s.id)}?v=${s.imageVersion}` : undefined;
 }

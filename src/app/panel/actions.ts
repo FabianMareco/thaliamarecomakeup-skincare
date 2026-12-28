@@ -29,6 +29,8 @@ import {
 import { acceptMakeup, type OverlapWarning } from "@/server/flows/makeup";
 import { isGalleryKind, MAX_MEDIA_CAPTION, MAX_MEDIA_TITLE } from "@/lib/domain/siteMedia";
 import { moveSiteMedia, setGalleryEnabled, updateSiteMediaInfo } from "@/server/siteMedia";
+import { addGoogleReview, deleteReview, setGoogleReviewsUrl, setReviewStatus } from "@/server/reviews";
+import type { GoogleReviewInput } from "@/lib/domain/reviews";
 import { createAdminBooking } from "@/server/flows/manualBooking";
 import { updatePatient, type PatientInput } from "@/server/flows/patients";
 import { closeDay, copyPreviousWeek, createSlot, deleteSlot, generateRange, saveWeeklyTemplate, updateSlot } from "@/server/flows/schedule";
@@ -226,11 +228,11 @@ const serviceSchema = z.object({
   line: z.enum(["skincare", "makeup"]),
   category: z.string().trim().min(1, "Indicá la categoría").max(60),
   name: z.string().trim().min(2, "Indicá el nombre").max(120),
-  description: z.string().trim().max(1500, "La descripción puede tener hasta 1500 caracteres.").optional(),
+  description: z.string().trim().max(2000, "La descripción puede tener hasta 2000 caracteres.").optional(),
   badge: z
     .string()
     .trim()
-    .max(40, "La etiqueta es un texto corto de hasta 40 caracteres (ej.: \"Ideal 1ª sesión\"). El texto largo va en la descripción.")
+    .max(100, "La etiqueta es un texto corto de hasta 100 caracteres (ej.: \"Ideal 1ª sesión\"). El texto largo va en la descripción.")
     .optional(),
   price: z.coerce.number().int().min(0),
   durationMin: z.coerce.number().int().min(10).max(600).optional(),
@@ -238,6 +240,7 @@ const serviceSchema = z.object({
   includesTrial: z.boolean().optional(),
   active: z.boolean(),
   order: z.coerce.number().int(),
+  imageOpacity: z.coerce.number().int().min(10, "La intensidad de la foto va de 10 % a 90 %.").max(90, "La intensidad de la foto va de 10 % a 90 %.").optional(),
 });
 
 export async function saveServiceAction(input: z.input<typeof serviceSchema>) {
@@ -257,8 +260,36 @@ export async function saveServiceAction(input: z.input<typeof serviceSchema>) {
       includesTrial: s.line === "makeup" ? !!s.includesTrial : undefined,
       // La foto se sube aparte (ruta /api/panel/servicios/imagen): se conserva al guardar.
       imageVersion: existing?.imageVersion,
+      imageOpacity: s.line === "skincare" && s.imageOpacity !== undefined && s.imageOpacity !== 50 ? s.imageOpacity : undefined,
     };
     await saveService(service);
+  });
+}
+
+// ---- Reseñas ----
+
+export async function setReviewStatusAction(reviewId: string, status: string) {
+  return admin(async () => {
+    if (status !== "approved" && status !== "hidden" && status !== "pending") throw new UserError("Estado inválido.");
+    await setReviewStatus(id(reviewId), status);
+  });
+}
+
+export async function addGoogleReviewAction(input: GoogleReviewInput) {
+  return admin(async () => {
+    await addGoogleReview(input);
+  });
+}
+
+export async function setGoogleReviewsUrlAction(url: string) {
+  return admin(async () => {
+    await setGoogleReviewsUrl(String(url ?? ""));
+  });
+}
+
+export async function deleteReviewAction(reviewId: string) {
+  return admin(async () => {
+    await deleteReview(id(reviewId));
   });
 }
 

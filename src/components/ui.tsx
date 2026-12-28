@@ -37,7 +37,15 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
   return <div className={cx("rounded-[4px] border border-line bg-paper p-5", className)} {...props} />;
 }
 
-export function Badge({ tone = "neutral", children }: { tone?: "neutral" | "accent" | "warn" | "ok" | "danger" | "info"; children: ReactNode }) {
+export function Badge({
+  tone = "neutral",
+  children,
+  className,
+}: {
+  tone?: "neutral" | "accent" | "warn" | "ok" | "danger" | "info";
+  children: ReactNode;
+  className?: string;
+}) {
   const tones = {
     neutral: "bg-sand text-ink",
     accent: "bg-blush text-accent-dark",
@@ -47,7 +55,7 @@ export function Badge({ tone = "neutral", children }: { tone?: "neutral" | "acce
     info: "bg-sky-100 text-sky-900",
   };
   return (
-    <span className={cx("inline-flex shrink-0 items-center whitespace-nowrap rounded-[2px] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em]", tones[tone])}>
+    <span className={cx("inline-flex items-center rounded-[2px] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em]", tones[tone], className)}>
       {children}
     </span>
   );

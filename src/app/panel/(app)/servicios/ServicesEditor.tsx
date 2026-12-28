@@ -3,12 +3,16 @@
 import { useState } from "react";
 import { cardTone } from "@/components/palette";
 import { Badge, Button, Card, cx, Field, Input, Select, Textarea } from "@/components/ui";
-import { serviceImageUrl } from "@/lib/domain/serviceImage";
+import { IMAGE_OPACITY_DEFAULT, IMAGE_OPACITY_MAX, IMAGE_OPACITY_MIN, serviceImageOpacity, serviceImageUrl } from "@/lib/domain/serviceImage";
 import { formatARS } from "@/lib/domain/money";
 import type { Line, Service } from "@/lib/domain/types";
 import { Feedback, useAction } from "../../_components/actions";
 import { PhotoDelete, PhotoUpload } from "../../_components/PhotoUpload";
 import { saveServiceAction } from "../../actions";
+
+// Mismos límites que valida el servidor (panel/actions.ts).
+const DESC_MAX = 2000;
+const BADGE_MAX = 100;
 
 type Draft = {
   id?: string;
@@ -24,6 +28,7 @@ type Draft = {
   active: boolean;
   order: string;
   imageVersion?: number;
+  imageOpacity: number;
 };
 
 const toDraft = (s: Service): Draft => ({
@@ -40,6 +45,7 @@ const toDraft = (s: Service): Draft => ({
   active: s.active,
   order: String(s.order),
   imageVersion: s.imageVersion,
+  imageOpacity: s.imageOpacity ?? IMAGE_OPACITY_DEFAULT,
 });
 
 export function ServicesEditor({ services }: { services: Service[] }) {
@@ -80,6 +86,7 @@ export function ServicesEditor({ services }: { services: Service[] }) {
               includesTrial: false,
               active: true,
               order: String(nextOrder),
+              imageOpacity: IMAGE_OPACITY_DEFAULT,
             })
           }
         >
@@ -106,7 +113,7 @@ export function ServicesEditor({ services }: { services: Service[] }) {
                     {s.includesTrial ? " · incluye prueba" : ""}
                   </p>
                 </div>
-                <div className="flex shrink-0 flex-col items-end gap-1">
+                <div className="flex max-w-[45%] shrink-0 flex-col items-end gap-1 text-right">
                   {!s.active && <Badge tone="danger">Inactivo</Badge>}
                   {s.badge && <Badge tone="accent">{s.badge}</Badge>}
                 </div>
@@ -160,18 +167,28 @@ function ServiceForm({ draft, onClose }: { draft: Draft; onClose: () => void }) 
         </div>
       )}
       {d.line === "skincare" && (
-        <Field label="Etiqueta (opcional)" htmlFor="s-badge" hint={`Sello corto que aparece arriba de la tarjeta, ej.: "Ideal 1ª sesión". ${d.badge.length}/40`}>
-          <Input id="s-badge" maxLength={40} value={d.badge} onChange={set("badge")} />
+        <Field
+          label="Etiqueta (opcional)"
+          htmlFor="s-badge"
+          hint='Sello corto que aparece arriba de la tarjeta, ej.: "Ideal 1ª sesión" o "Renovación y luminosidad".'
+          error={d.badge.length > BADGE_MAX ? `Tiene ${d.badge.length} caracteres: el máximo es ${BADGE_MAX}. El texto largo va en la descripción.` : undefined}
+        >
+          <Input id="s-badge" value={d.badge} onChange={set("badge")} aria-describedby="s-badge-count" />
+          <Counter id="s-badge-count" value={d.badge.length} max={BADGE_MAX} />
         </Field>
       )}
       <Field
         label="Descripción (opcional)"
         htmlFor="s-desc"
-        hint={`${d.description.length}/1500 caracteres. En la web se ven las primeras líneas y el resto con "Ver más". Podés usar saltos de línea.`}
+        hint='En la web se ven las primeras líneas y el resto con "Ver más". Podés usar saltos de línea (punto y aparte).'
+        error={d.description.length > DESC_MAX ? `Tiene ${d.description.length} caracteres: el máximo es ${DESC_MAX}.` : undefined}
       >
-        <Textarea id="s-desc" rows={6} maxLength={1500} value={d.description} onChange={set("description")} />
+        <Textarea id="s-desc" rows={10} value={d.description} onChange={set("description")} aria-describedby="s-desc-count" />
+        <Counter id="s-desc-count" value={d.description.length} max={DESC_MAX} />
       </Field>
-      {d.line === "skincare" && <ServicePhoto id={d.id} version={draft.imageVersion} name={d.name} />}
+      {d.line === "skincare" && (
+        <ServicePhoto id={d.id} version={draft.imageVersion} name={d.name} opacity={d.imageOpacity} onOpacity={(v) => setD({ ...d, imageOpacity: v })} />
+      )}
       {d.line === "makeup" && (
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" className="h-5 w-5" checked={d.includesTrial} onChange={(e) => setD({ ...d, includesTrial: e.target.checked })} />
@@ -211,8 +228,20 @@ function ServiceForm({ draft, onClose }: { draft: Draft; onClose: () => void }) 
   );
 }
 
-/** Foto de fondo de la tarjeta del servicio (al 50 % en la web). */
-function ServicePhoto({ id, version, name }: { id?: string; version?: number; name: string }) {
+/** Foto de fondo de la tarjeta del servicio, con su intensidad (50 % por defecto). */
+function ServicePhoto({
+  id,
+  version,
+  name,
+  opacity,
+  onOpacity,
+}: {
+  id?: string;
+  version?: number;
+  name: string;
+  opacity: number;
+  onOpacity: (v: number) => void;
+}) {
   if (!id) {
     return <p className="rounded-[3px] bg-sand/70 p-3 text-xs text-muted">Guardá el servicio primero; después podés agregarle una foto.</p>;
   }
@@ -222,20 +251,66 @@ function ServicePhoto({ id, version, name }: { id?: string; version?: number; na
       <div>
         <p className="text-[13px] font-semibold">Foto de la tarjeta (opcional)</p>
         <p className="text-xs leading-relaxed text-muted">
-          Va de fondo al 50 %, con el nombre y la descripción encima. Usá fotos tuyas, con buena luz. Se achica sola antes de subirse.
+          Va de fondo, con el nombre y la descripción encima. Usá fotos tuyas, con buena luz. Se achica sola antes de subirse.
         </p>
       </div>
       {url && (
-        <div className="relative aspect-[4/3] w-full max-w-xs overflow-hidden rounded-[3px] border border-line bg-paper">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={url} alt={`Foto de ${name}`} className="absolute inset-0 h-full w-full object-cover opacity-50" />
-          <p className="absolute inset-x-3 bottom-3 font-display text-xl font-semibold leading-tight">{name}</p>
-        </div>
+        <>
+          {/* Vista previa igual a la tarjeta de la web: foto + velo claro + texto. */}
+          <div className="relative isolate aspect-[4/3] w-full max-w-xs overflow-hidden rounded-[3px] border border-line bg-paper">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={url}
+              alt={`Foto de ${name}`}
+              className="absolute inset-0 -z-10 h-full w-full object-cover"
+              style={{ opacity: serviceImageOpacity({ imageOpacity: opacity }) }}
+            />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-paper/25 via-paper/60 to-paper/90" />
+            <p className="absolute inset-x-3 bottom-3 font-display text-xl font-semibold leading-tight">{name}</p>
+          </div>
+          <div className="max-w-xs space-y-1.5">
+            <div className="flex items-center justify-between text-[13px]">
+              <label htmlFor="s-opacity" className="font-semibold">
+                Intensidad de la foto
+              </label>
+              <span className="tabular-nums text-muted">{opacity} %</span>
+            </div>
+            <input
+              id="s-opacity"
+              type="range"
+              min={IMAGE_OPACITY_MIN}
+              max={IMAGE_OPACITY_MAX}
+              step={5}
+              value={opacity}
+              onChange={(e) => onOpacity(Number(e.target.value))}
+              className="w-full accent-[#855c59]"
+            />
+            <div className="flex justify-between text-[11px] text-muted">
+              <span>Más suave</span>
+              {opacity !== IMAGE_OPACITY_DEFAULT && (
+                <button type="button" className="underline" onClick={() => onOpacity(IMAGE_OPACITY_DEFAULT)}>
+                  Volver a 50 %
+                </button>
+              )}
+              <span>Más fuerte</span>
+            </div>
+            <p className="text-[11px] leading-relaxed text-muted">Se aplica al tocar «Guardar».</p>
+          </div>
+        </>
       )}
       <div className="flex flex-wrap gap-2">
         <PhotoUpload endpoint="/api/panel/servicios/imagen" fields={{ serviceId: id }} label={url ? "Cambiar foto" : "Subir foto"} />
         {url && <PhotoDelete url={`/api/panel/servicios/imagen?serviceId=${encodeURIComponent(id)}`} />}
       </div>
     </div>
+  );
+}
+
+/** Contador de caracteres; se pone en rojo si se pasa del máximo (no corta el texto pegado). */
+function Counter({ id, value, max }: { id: string; value: number; max: number }) {
+  return (
+    <p id={id} aria-live="polite" className={cx("text-right text-xs tabular-nums", value > max ? "font-semibold text-red-800" : "text-muted")}>
+      {value}/{max}
+    </p>
   );
 }

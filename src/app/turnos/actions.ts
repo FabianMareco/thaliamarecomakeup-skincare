@@ -10,6 +10,8 @@ import { clientIp, rateLimit } from "@/server/rateLimit";
 import { findBookingByToken } from "@/server/repo/bookings";
 import { loadTenant } from "@/server/repo/tenant";
 import { hashIp } from "@/server/tokens";
+import { reviewSchema, type ReviewInput } from "@/lib/domain/reviews";
+import { createReview } from "@/server/reviews";
 
 // Acciones públicas de /turnos. Todas validan en el servidor y tienen rate limit.
 
@@ -89,5 +91,17 @@ export async function cancelBooking(token: string, refund: boolean, destination?
     await limit("manage-write", 20, 3600);
     await cancelByClient(String(token), refund ? { refund: true, destination: String(destination ?? "") } : { refund: false });
     return undefined;
+  });
+}
+
+export async function submitReview(input: ReviewInput): Promise<ActionResult<null>> {
+  return toResult(async () => {
+    if (input?.website) throw new UserError("No se pudo enviar la reseña.");
+    // Primero se valida (un error de tipeo no gasta intentos), después el tope por IP.
+    const p = reviewSchema.safeParse(input);
+    if (!p.success) throw new UserError(p.error.issues[0].message);
+    const ipHash = await limit("review", 3, 86400);
+    await createReview(input, { ipHash });
+    return null;
   });
 }

@@ -20,6 +20,7 @@ export const cols = {
   siteMedia: () => tenantRef().collection("siteMedia"),
   siteMediaFiles: () => tenantRef().collection("siteMediaFiles"),
   siteSettings: () => tenantRef().collection("siteSettings"),
+  reviews: () => tenantRef().collection("reviews"),
 };
 
 /** Convierte recursivamente los Timestamp de Firestore en Date. */

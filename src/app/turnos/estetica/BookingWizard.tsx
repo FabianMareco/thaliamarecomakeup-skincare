@@ -19,6 +19,8 @@ type ServiceItem = {
   durationMin?: number;
   modality: Modality;
   imageUrl?: string;
+  /** 0–1, elegido por Thalia en el panel. */
+  imageOpacity?: number;
 };
 
 type Step = "service" | "slot" | "data" | "confirm";
@@ -371,9 +373,16 @@ function ServiceCard({ s, depositAmount, onChoose }: { s: ServiceItem; depositAm
     <article className="group relative isolate flex min-h-[300px] flex-col overflow-hidden rounded-[4px] border border-line bg-paper p-6 transition-[border-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:border-accent hover:-translate-y-0.5 hover:border-rosewood">
       {s.imageUrl ? (
         <>
-          {/* Foto del tratamiento al 50 % y un velo claro para que el texto en negrita se lea siempre. */}
+          {/* Foto del tratamiento (50 % salvo que Thalia elija otra intensidad) y un velo claro para que el texto se lea siempre. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={s.imageUrl} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-50" />
+          <img
+            src={s.imageUrl}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 -z-10 h-full w-full object-cover"
+            style={{ opacity: s.imageOpacity ?? 0.5 }}
+          />
           <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-paper/25 via-paper/60 to-paper/90" />
         </>
       ) : (

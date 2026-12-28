@@ -60,6 +60,8 @@ export type Service = {
   order: number;
   /** Si tiene foto: versión (fecha en ms) para armar la URL y que el navegador no use una vieja. */
   imageVersion?: number;
+  /** Intensidad de la foto de fondo en la tarjeta, en % (por defecto 50). */
+  imageOpacity?: number;
 };
 
 export type SlotStatus = "open" | "held" | "booked";
