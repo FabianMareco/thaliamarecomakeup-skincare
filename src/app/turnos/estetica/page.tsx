@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WhatsAppButton } from "@/components/site";
+import { WA_MESSAGES } from "@/lib/domain/whatsappMessages";
 import { Container } from "@/components/editorial";
 import { PageTitle } from "@/components/ui";
 import { formatARS } from "@/lib/domain/money";
@@ -70,7 +71,7 @@ export default async function EsteticaPage() {
 
       <div className="flex flex-col items-start gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-display text-2xl">¿No sabés qué tratamiento elegir?</p>
-        <WhatsAppButton number={tenant.whatsappNumber} text="Hola Thalia! Quería consultarte qué tratamiento me conviene." />
+        <WhatsAppButton number={tenant.whatsappNumber} text={WA_MESSAGES.skincare} />
       </div>
     </Container>
   );

@@ -40,9 +40,9 @@ export function WhatsAppButton({
 }
 
 /** Link discreto de WhatsApp (pie de página). */
-export function WhatsAppLink({ number, label = "Escribime por WhatsApp" }: { number: string; label?: string }) {
+export function WhatsAppLink({ number, text, label = "Escribime por WhatsApp" }: { number: string; text?: string; label?: string }) {
   return (
-    <a href={waLink(number)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 py-1.5 text-[15px] hover:text-accent">
+    <a href={waLink(number, text)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 py-1.5 text-[15px] hover:text-accent">
       {WA_ICON}
       {label}
     </a>

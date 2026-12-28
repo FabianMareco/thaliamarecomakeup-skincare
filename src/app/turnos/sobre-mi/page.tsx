@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { AboutEyebrow, AboutVideo } from "@/components/AboutVideo";
 import { Container } from "@/components/editorial";
+import { WhatsAppButton } from "@/components/site";
 import { ButtonLink } from "@/components/ui";
 import { ABOUT_HIGHLIGHTS, ABOUT_TEXT } from "@/lib/domain/about";
+import { WA_MESSAGES } from "@/lib/domain/whatsappMessages";
+import { getTenant } from "@/server/repo/tenant";
 import { publicAvatarUrl } from "@/server/siteMedia";
 
 export const metadata: Metadata = {
@@ -12,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function SobreMiPage() {
-  const avatar = await publicAvatarUrl();
+  const [avatar, tenant] = await Promise.all([publicAvatarUrl(), getTenant()]);
   return (
     <Container className="grid items-start gap-10 py-12 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
       <AboutVideo className="mx-auto w-full max-w-[380px] lg:sticky lg:top-8" />
@@ -37,6 +40,9 @@ export default async function SobreMiPage() {
           <ButtonLink href="/turnos/maquillaje" variant="secondary">
             Solicitar fecha de makeup
           </ButtonLink>
+        </div>
+        <div className="mt-4">
+          <WhatsAppButton number={tenant.whatsappNumber} text={WA_MESSAGES.about} />
         </div>
       </div>
     </Container>
