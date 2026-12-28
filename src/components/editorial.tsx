@@ -214,8 +214,24 @@ export function SectionHead({
 
 
 /** Cintas de texto en direcciones alternadas, con el monograma al centro. Decorativo. */
-function MarqueeFill({ phrases, monogram, label }: { phrases: string[]; monogram?: string; label?: string }) {
-  const rows = [
+/**
+ * Cintas de frases que se desplazan (fondo animado del retrato sin foto). `repeat` duplica
+ * las cintas para cubrir superficies altas (el fondo del ingreso al panel).
+ */
+export function MarqueeFill({
+  phrases,
+  monogram,
+  label,
+  repeat = 1,
+  className = "absolute inset-3.5 overflow-hidden border border-champagne",
+}: {
+  phrases: string[];
+  monogram?: string;
+  label?: string;
+  repeat?: number;
+  className?: string;
+}) {
+  const base = [
     { style: "font-display text-[44px] italic text-rosewood-dark/80", speed: "46s" },
     { style: "text-[11px] font-semibold uppercase tracking-[0.32em] text-taupe", speed: "30s" },
     { style: "font-display text-[56px] font-medium text-transparent [-webkit-text-stroke:1px_#a77c79]", speed: "58s" },
@@ -226,8 +242,9 @@ function MarqueeFill({ phrases, monogram, label }: { phrases: string[]; monogram
     { style: "text-[11px] font-semibold uppercase tracking-[0.32em] text-taupe", speed: "36s" },
     { style: "font-display text-[44px] text-rosewood-dark/80", speed: "48s" },
   ];
+  const rows = Array.from({ length: repeat }, () => base).flat();
   return (
-    <div aria-hidden className="absolute inset-3.5 overflow-hidden border border-champagne">
+    <div aria-hidden className={className}>
       <div className="absolute inset-0 flex flex-col justify-center gap-3 py-4">
         {rows.map((r, i) => {
           // Cada cinta arranca en otra frase para que no se lean todas iguales.

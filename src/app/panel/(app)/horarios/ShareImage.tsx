@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cx } from "@/components/ui";
+import { buttonClass, cx } from "@/components/ui";
 
 type Range = { label: string; from: string; to: string };
 
@@ -13,7 +13,7 @@ export function ShareImage({ ranges }: { ranges: Range[] }) {
   const r = ranges[range];
   const src = `/api/panel/imagen/libres?from=${r.from}&to=${r.to}&formato=${format}&v=${version}`;
   const fileName = `turnos-libres-${r.from}${r.to !== r.from ? `-al-${r.to}` : ""}.png`;
-  const chip = (active: boolean) => cx("rounded-full px-3 py-1.5 text-sm", active ? "bg-plum text-white" : "bg-peach/50 text-ink");
+  const chip = (active: boolean) => cx("rounded-[3px] px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em]", active ? "bg-espresso text-ivory" : "border border-line bg-paper text-ink hover:border-champagne");
 
   return (
     <div className="space-y-3">
@@ -33,12 +33,12 @@ export function ShareImage({ ranges }: { ranges: Range[] }) {
         </button>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="Vista previa de la imagen de turnos libres" className="mx-auto max-h-[28rem] rounded-xl border border-line" />
+      <img src={src} alt="Vista previa de la imagen de turnos libres" className="mx-auto max-h-[28rem] rounded-[3px] border border-line" />
       <div className="flex gap-2">
-        <a href={src} download={fileName} className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-accent px-5 text-[15px] font-medium text-white hover:bg-accent-dark">
+        <a href={src} download={fileName} className={buttonClass("primary", "flex-1")}>
           Descargar imagen
         </a>
-        <button type="button" className="rounded-full border border-line px-4 text-sm" onClick={() => setVersion((v) => v + 1)}>
+        <button type="button" className={buttonClass("secondary", "px-4")} onClick={() => setVersion((v) => v + 1)}>
           Actualizar
         </button>
       </div>

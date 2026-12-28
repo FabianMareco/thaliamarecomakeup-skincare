@@ -18,7 +18,7 @@ export default async function PacientePage(props: PageProps<"/panel/pacientes/[i
   if (!client) notFound();
   return (
     <div className="space-y-5">
-      <h1 className="font-display text-2xl">{client.name}</h1>
+      <h1 className="font-display text-[2.1rem] font-medium leading-[1.05] tracking-[-0.01em]">{client.name}</h1>
       <Card className="space-y-1">
         <Row label="WhatsApp">{displayPhone(client.phone)}</Row>
         <Row label="Email">{client.email || "—"}</Row>

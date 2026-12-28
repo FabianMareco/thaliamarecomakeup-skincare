@@ -26,7 +26,7 @@ export default async function HorariosPage(props: PageProps<"/panel/horarios">) 
 
   return (
     <div className="space-y-8">
-      <h1 className="font-display text-2xl">Horarios</h1>
+      <h1 className="font-display text-[2.1rem] font-medium leading-[1.05] tracking-[-0.01em]">Horarios</h1>
 
       <Card className="space-y-4">
         <h2 className="font-medium">Publicar horarios desde la plantilla</h2>
@@ -41,11 +41,11 @@ export default async function HorariosPage(props: PageProps<"/panel/horarios">) 
 
       <Card className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <Link href={`/panel/horarios?date=${addDaysStr(date, -1)}`} className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-line px-4 text-sm" aria-label="Día anterior">
+          <Link href={`/panel/horarios?date=${addDaysStr(date, -1)}`} className="inline-flex h-11 min-w-11 items-center justify-center rounded-[3px] border border-line bg-paper px-4 text-sm transition-colors hover:border-espresso" aria-label="Día anterior">
             ‹
           </Link>
           <h2 className="text-center font-medium first-letter:uppercase">{fmtDateStrLong(date)}</h2>
-          <Link href={`/panel/horarios?date=${addDaysStr(date, 1)}`} className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-line px-4 text-sm" aria-label="Día siguiente">
+          <Link href={`/panel/horarios?date=${addDaysStr(date, 1)}`} className="inline-flex h-11 min-w-11 items-center justify-center rounded-[3px] border border-line bg-paper px-4 text-sm transition-colors hover:border-espresso" aria-label="Día siguiente">
             ›
           </Link>
         </div>

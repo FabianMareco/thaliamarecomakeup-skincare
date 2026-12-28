@@ -157,7 +157,7 @@ export function ManualConfirmForm({ bookingId }: { bookingId: string }) {
     );
   return (
     <form
-      className="space-y-3 rounded-xl border border-line p-3"
+      className="space-y-3 rounded-[3px] border border-line p-3"
       onSubmit={(e) => {
         e.preventDefault();
         const fd = new FormData(e.currentTarget);
@@ -268,7 +268,7 @@ export function ExceptionalRefundForm({ bookingId }: { bookingId: string }) {
       </Button>
     );
   return (
-    <div className="space-y-2 rounded-xl border border-line p-3">
+    <div className="space-y-2 rounded-[3px] border border-line p-3">
       <Field label="Alias o CBU de la paciente" htmlFor="x-dest">
         <Input id="x-dest" value={destination} onChange={(e) => setDestination(e.target.value)} />
       </Field>

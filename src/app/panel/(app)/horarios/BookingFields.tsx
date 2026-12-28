@@ -101,7 +101,7 @@ export function BookingFields({
       )}
 
       {picked ? (
-        <div className="flex items-start justify-between gap-3 rounded-xl border border-accent/40 bg-blush/30 p-3">
+        <div className="flex items-start justify-between gap-3 rounded-[3px] border border-accent/40 bg-blush/30 p-3">
           <div className="min-w-0 text-sm">
             <p className="font-medium">{picked.name}</p>
             <p className="text-muted">
@@ -139,7 +139,7 @@ export function BookingFields({
             />
           </Field>
           {suggestions.length > 0 && (
-            <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-white" aria-label="Pacientes encontradas">
+            <ul className="divide-y divide-line overflow-hidden rounded-[3px] border border-line bg-paper" aria-label="Pacientes encontradas">
               {suggestions.map((p) => (
                 <li key={p.phone}>
                   <button type="button" onClick={() => pick(p)} className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-sand">

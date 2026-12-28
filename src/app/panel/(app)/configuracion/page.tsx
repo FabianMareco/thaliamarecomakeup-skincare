@@ -13,7 +13,7 @@ export default async function ConfiguracionPage() {
   const t = await getTenant();
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl">Configuración</h1>
+      <h1 className="font-display text-[2.1rem] font-medium leading-[1.05] tracking-[-0.01em]">Configuración</h1>
       {admin.email && (
         <Card className="space-y-3">
           <h2 className="font-medium">Tu cuenta</h2>

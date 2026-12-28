@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/client-bits";
 import { WhatsAppButton } from "@/components/site";
-import { Alert, Badge, Card, Row } from "@/components/ui";
+import { Alert, Badge, buttonClass, Card, Row } from "@/components/ui";
 import { fmtDateStrLong, fmtDateTimeShort } from "@/lib/domain/time";
 import { DEPOSIT_LABEL, STATUS_LABEL } from "@/lib/domain/transitions";
 import { manageUrl, paymentUrl } from "@/server/links";
@@ -65,7 +65,7 @@ export default async function ReservaPage(props: PageProps<"/panel/reservas/[id]
           <StatusBadge status={b.status} />
           <Badge tone="neutral">{b.line === "skincare" ? "Skincare" : "Maquillaje"}</Badge>
         </div>
-        <h1 className="font-display text-2xl leading-tight">{serviceLabel(b)}</h1>
+        <h1 className="font-display text-[2.1rem] font-medium leading-[1.05] tracking-[-0.01em]">{serviceLabel(b)}</h1>
         <p className="text-[15px]">{whenShort(b)}</p>
       </header>
 
@@ -76,7 +76,7 @@ export default async function ReservaPage(props: PageProps<"/panel/reservas/[id]
         {b.line === "skincare" && <Row label="Primera vez">{b.client.firstVisit ? "Sí" : "No"}</Row>}
         <div className="flex flex-wrap gap-2 pt-3">
           <WhatsAppButton number={b.client.phone} text={`Hola ${b.client.name.split(" ")[0]}! Te escribo por tu reserva ${b.code}.`} label="WhatsApp" />
-          <a href={`/panel/pacientes/${encodeURIComponent(b.clientId)}`} className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm">
+          <a href={`/panel/pacientes/${encodeURIComponent(b.clientId)}`} className={buttonClass("secondary", "min-h-11 px-4")}>
             Ver historial
           </a>
         </div>
@@ -140,7 +140,7 @@ export default async function ReservaPage(props: PageProps<"/panel/reservas/[id]
           {b.balance.paidAt && <Row label="Saldo cobrado">{`${fmtDateTimeShort(b.balance.paidAt)} (${b.balance.method})`}</Row>}
         </div>
         {b.deposit.receipts.map((r, i) => (
-          <div key={i} className="space-y-2 rounded-xl bg-sand/40 p-3">
+          <div key={i} className="space-y-2 rounded-[3px] bg-sand/40 p-3">
             <p className="text-sm">
               Comprobante {i + 1} · {fmtDateTimeShort(r.uploadedAt)} · {r.payerName}
               {r.result && <> · {r.result === "approved" ? "Aprobado" : `Rechazado${r.rejectionReason ? `: ${r.rejectionReason}` : ""}`}</>}
@@ -175,7 +175,7 @@ export default async function ReservaPage(props: PageProps<"/panel/reservas/[id]
                 href={m.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-full bg-[#177a40] px-4 text-sm font-medium text-white hover:bg-[#126434]"
+                className={buttonClass("secondary", "min-h-11 px-4")}
               >
                 {m.label}
               </a>

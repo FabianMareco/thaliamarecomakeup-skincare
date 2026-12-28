@@ -1,10 +1,10 @@
-import { Card, Field, Input } from "@/components/ui";
+import { buttonClass, Card, Field, Input } from "@/components/ui";
 
 // Planillas para guardar como respaldo o pasarle al contador. Son formularios comunes
 // (GET): el navegador descarga el archivo, sin JavaScript.
 export function ExportCard({ today }: { today: string }) {
   const year = today.slice(0, 4);
-  const btn = "inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 py-3 text-[15px] font-medium text-white hover:bg-accent-dark";
+  const btn = buttonClass("primary");
   return (
     <Card className="space-y-4">
       <div className="space-y-1">

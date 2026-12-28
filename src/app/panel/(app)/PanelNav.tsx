@@ -21,7 +21,7 @@ export function PanelNav({ pending, reviews = 0, variant }: { pending: number; r
   const badge = (href: string) => {
     const n = href === "/panel" ? pending : href === "/panel/resenas" ? reviews : 0;
     return n > 0 ? (
-      <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-red-600 px-1.5 text-[11px] font-semibold text-white">
+      <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-[10px] font-semibold tracking-normal text-ivory">
         {n}
       </span>
     ) : null;
@@ -30,14 +30,15 @@ export function PanelNav({ pending, reviews = 0, variant }: { pending: number; r
   if (variant === "top") {
     return (
       <nav className="mx-auto max-w-3xl overflow-x-auto px-2">
-        <ul className="flex gap-1 pb-2 text-sm">
+        <ul className="flex gap-0.5 text-[11px] font-semibold uppercase tracking-[0.11em]">
           {ITEMS.map((i) => (
             <li key={i.href} className={cx(i.main && "hidden md:block")}>
               <Link
                 href={i.href}
+                aria-current={active(i.href) ? "page" : undefined}
                 className={cx(
-                  "inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5",
-                  active(i.href) ? "bg-plum text-white" : "text-muted hover:bg-peach/40",
+                  "inline-flex min-h-11 items-center whitespace-nowrap border-b-2 px-2 transition-colors",
+                  active(i.href) ? "border-accent text-ink" : "border-transparent text-muted hover:text-accent",
                 )}
               >
                 {i.label}
@@ -50,13 +51,17 @@ export function PanelNav({ pending, reviews = 0, variant }: { pending: number; r
     );
   }
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-ivory/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
       <ul className="grid grid-cols-4">
         {ITEMS.filter((i) => i.main).map((i) => (
           <li key={i.href}>
             <Link
               href={i.href}
-              className={cx("flex min-h-14 flex-col items-center justify-center text-xs", active(i.href) ? "font-semibold text-plum" : "text-muted")}
+              aria-current={active(i.href) ? "page" : undefined}
+              className={cx(
+                "flex min-h-14 flex-col items-center justify-center border-t-2 text-[10px] font-semibold uppercase tracking-[0.06em]",
+                active(i.href) ? "border-accent text-ink" : "border-transparent text-muted",
+              )}
             >
               <span className="flex items-center">
                 {i.label}

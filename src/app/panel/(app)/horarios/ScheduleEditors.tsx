@@ -122,7 +122,7 @@ export function DayEditor({ date, slots, services }: { date: string; slots: DayS
       {!open && <Feedback error={list.error} done={list.done} />}
       <ul className="space-y-2">
         {slots.map((s) => (
-          <li key={s.id} className={cx("rounded-xl border border-line border-l-4 p-3", AGENDA_TONES[s.status].item)}>
+          <li key={s.id} className={cx("rounded-[3px] border border-line border-l-[3px] p-3", AGENDA_TONES[s.status].item)}>
             {open?.id === s.id && open.mode === "edit" ? (
               <div className="space-y-2">
                 <div className="grid grid-cols-[6.25rem_3.5rem_minmax(0,1fr)] gap-1.5">
@@ -192,10 +192,10 @@ export function DayEditor({ date, slots, services }: { date: string; slots: DayS
                   )}
                   <div className="mt-1">
                     {s.status === "open" ? (
-                      <span className="inline-flex rounded-full bg-white/80 px-2.5 py-0.5 text-xs font-medium text-plum">Libre</span>
+                      <span className="inline-flex rounded-[2px] border border-champagne bg-paper px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-accent">Libre</span>
                     ) : (
                       <Link href={`/panel/reservas/${s.bookingId}`}>
-                        <span className={cx("inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium text-ink", s.status === "booked" ? "bg-rose" : "bg-salmon")}>
+                        <span className={cx("inline-flex rounded-[2px] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em]", s.status === "booked" ? "bg-espresso text-ivory" : "bg-blush text-accent-dark")}>
                           {s.status === "booked" ? "Reservado" : "Retenido"} · ver reserva
                         </span>
                       </Link>
@@ -203,10 +203,10 @@ export function DayEditor({ date, slots, services }: { date: string; slots: DayS
                   </div>
                 </div>
                 {s.status === "open" && (
-                  <div className="flex gap-1">
+                  <div className="flex flex-wrap gap-1">
                     <Button
                       variant="secondary"
-                      className="px-3"
+                      className="min-h-11 px-3 text-[12px] tracking-[0.1em]"
                       onClick={() => {
                         list.setError(null);
                         setBook(emptyBookingFields);
@@ -217,7 +217,7 @@ export function DayEditor({ date, slots, services }: { date: string; slots: DayS
                     </Button>
                     <Button
                       variant="ghost"
-                      className="px-3"
+                      className="min-h-11 px-3 text-[12px] tracking-[0.1em]"
                       onClick={() => {
                         list.setError(null);
                         setEdit({ time: s.time, durationMin: String(s.durationMin), modality: s.modality });
@@ -226,7 +226,7 @@ export function DayEditor({ date, slots, services }: { date: string; slots: DayS
                     >
                       Editar
                     </Button>
-                    <Button variant="ghost" className="px-3 text-red-700" disabled={pending} onClick={() => list.run(() => deleteSlotAction(s.id))}>
+                    <Button variant="ghost" className="min-h-11 px-3 text-[12px] tracking-[0.1em] text-accent-dark" disabled={pending} onClick={() => list.run(() => deleteSlotAction(s.id))}>
                       Borrar
                     </Button>
                   </div>
@@ -238,7 +238,7 @@ export function DayEditor({ date, slots, services }: { date: string; slots: DayS
       </ul>
 
       <form
-        className="space-y-3 rounded-xl bg-sand/50 p-3"
+        className="space-y-3 rounded-[3px] bg-sand/50 p-3"
         onSubmit={(e) => {
           e.preventDefault();
           const slot = { date, time: form.time, durationMin: Number(form.durationMin), modality: form.modality };
@@ -312,7 +312,7 @@ export function TemplateEditor({ initial }: { initial: Record<Weekday, TemplateS
             key={d}
             type="button"
             onClick={() => setDay(d)}
-            className={cx("rounded-full px-3 py-1.5 text-sm whitespace-nowrap", d === day ? "bg-plum text-white" : "bg-peach/50 text-ink")}
+            className={cx("rounded-[3px] px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap", d === day ? "bg-espresso text-ivory" : "border border-line bg-paper text-ink hover:border-champagne")}
           >
             {DAY_LABEL[d].slice(0, 3)} <span className="text-xs opacity-70">{tpl[d].length}</span>
           </button>
@@ -333,7 +333,7 @@ export function TemplateEditor({ initial }: { initial: Record<Weekday, TemplateS
               <option value="in_person">Presencial</option>
               <option value="virtual">Virtual</option>
             </Select>
-            <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-red-700" aria-label="Quitar" onClick={() => update(day, tpl[day].filter((_, j) => j !== i))}>
+            <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-accent-dark" aria-label="Quitar" onClick={() => update(day, tpl[day].filter((_, j) => j !== i))}>
               ✕
             </button>
           </li>
