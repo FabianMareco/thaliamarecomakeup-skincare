@@ -22,11 +22,12 @@ export async function lastCronRun(): Promise<Date | null> {
 export function healthItems(lastRun: Date | null, now = new Date()): HealthItem[] {
   const items: HealthItem[] = [];
   const url = siteUrl();
-  const fromVercel = !process.env.BASE_URL?.trim() && !!process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const base = process.env.BASE_URL?.trim().replace(/\/+$/, "");
+  const fromVercel = base !== url;
   items.push(
     url.includes("localhost")
       ? { key: "url", label: "Dirección de la web", level: env.usingEmulators ? "info" : "error", detail: `Los links salen con ${url}. Falta BASE_URL.` }
-      : { key: "url", label: "Dirección de la web", level: fromVercel ? "warn" : "ok", detail: fromVercel ? `${url} (tomada de Vercel; conviene cargar BASE_URL).` : url },
+      : { key: "url", label: "Dirección de la web", level: fromVercel ? "warn" : "ok", detail: fromVercel ? base ? `${url} (BASE_URL dice «${base}» y se ignora; corregila en Vercel).` : `${url} (tomada de Vercel; conviene cargar BASE_URL).` : url },
   );
   items.push(
     process.env.LINK_SECRET?.trim()
