@@ -10,6 +10,8 @@ import { listServices } from "@/server/repo/services";
 import { getTenant } from "@/server/repo/tenant";
 import { getGallerySettings, listSiteMedia } from "@/server/siteMedia";
 import { GalleryStrip } from "@/components/GalleryStrip";
+import { ReviewsWall } from "@/components/Reviews";
+import { getReviewSettings, publicReviews } from "@/server/reviews";
 
 export const metadata: Metadata = {
   title: "Reservá tu turno",
@@ -18,12 +20,14 @@ export const metadata: Metadata = {
 };
 
 export default async function TurnosPage() {
-  const [tenant, skincare, makeup, media, gallerySettings] = await Promise.all([
+  const [tenant, skincare, makeup, media, gallerySettings, reviews, reviewSettings] = await Promise.all([
     getTenant(),
     listServices({ line: "skincare", activeOnly: true }),
     listServices({ line: "makeup", activeOnly: true }),
     listSiteMedia(),
     getGallerySettings(),
+    publicReviews(12),
+    getReviewSettings(),
   ]);
   // Galerías que Thalia habilitó desde el panel y que tienen fotos.
   const galleries = GALLERY_KINDS.map((kind) => ({ kind, items: gallerySettings[kind] ? media.filter((m) => m.kind === kind) : [] })).filter(
@@ -95,6 +99,7 @@ export default async function TurnosPage() {
             .join("")
             .slice(0, 2)}
           label={tenant.name}
+          marquee={["Skincare & Makeup", "Thalia Mareco", "Cosmetología", "Maquillaje profesional", "Tratamientos faciales", "Novias & eventos"]}
           eager
           className="aspect-[4/5] w-full animate-fade lg:max-w-none"
         />
@@ -176,6 +181,42 @@ export default async function TurnosPage() {
           </div>
         </Container>
       )}
+
+      {/* Regalo */}
+      <Container className="pt-16 sm:pt-20">
+        <div className="grid items-center gap-8 rounded-[4px] bg-espresso p-8 text-ivory sm:p-12 md:grid-cols-[1.3fr_1fr]">
+          <div className="space-y-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-champagne">Gift card</p>
+            <h2 className="font-display text-[40px] font-medium leading-none sm:text-5xl">
+              Regalá una <em className="text-champagne!">experiencia</em>
+            </h2>
+            <p className="max-w-md text-[15px] leading-relaxed text-champagne/90">
+              Un tratamiento facial o un maquillaje para una amiga, tu mamá o alguien especial. Lo armás en un minuto y Thalia te manda la tarjeta.
+            </p>
+          </div>
+          <Link
+            href="/turnos/regalar"
+            className="inline-flex min-h-12 items-center justify-center gap-2 justify-self-start rounded-[3px] bg-ivory px-7 py-3 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-espresso transition-colors hover:bg-champagne md:justify-self-end"
+          >
+            Regalar <span aria-hidden>→</span>
+          </Link>
+        </div>
+      </Container>
+
+      {/* Reseñas: las aprobadas por Thalia, y la invitación a dejar una. */}
+      <Container className="pt-16 sm:pt-20">
+        <div className="mb-6 flex items-end justify-between gap-4 border-b border-espresso pb-4">
+          <h2 className="font-display text-4xl font-medium">
+            Lo que <em>dicen</em>
+          </h2>
+          {reviews.length > 0 && (
+            <Link href="/turnos/resenas" className="text-[13px] text-muted underline-offset-4 hover:text-accent hover:underline">
+              Ver todas
+            </Link>
+          )}
+        </div>
+        <ReviewsWall reviews={reviews} googleUrl={reviewSettings.googleUrl || undefined} />
+      </Container>
 
       {/* Políticas */}
       <Container className="py-16 sm:py-20">

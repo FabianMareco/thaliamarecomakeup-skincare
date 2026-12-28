@@ -51,6 +51,25 @@
   }
 }
 
+/* Cintas de texto del retrato vacío: el contenido va duplicado, así -50% empalma sin salto. */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 @keyframes fade {
   from {
     opacity: 0;
@@ -98,6 +117,23 @@ body {
     background-repeat: no-repeat;
     background-size: 14px 14px;
     background-position: right 1rem center;
+  }
+}
+
+@layer components {
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-left var(--marquee-speed, 40s) linear infinite;
+  }
+  .marquee-track[data-dir="right"] {
+    animation-name: marquee-right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
   }
 }
 

@@ -11,18 +11,21 @@ const ITEMS = [
   { href: "/panel/pacientes", label: "Pacientes", main: true },
   { href: "/panel/servicios", label: "Servicios", main: false },
   { href: "/panel/fotos", label: "Fotos", main: false },
+  { href: "/panel/resenas", label: "Reseñas", main: false },
   { href: "/panel/configuracion", label: "Configuración", main: false },
 ];
 
-export function PanelNav({ pending, variant }: { pending: number; variant: "top" | "bottom" }) {
+export function PanelNav({ pending, reviews = 0, variant }: { pending: number; reviews?: number; variant: "top" | "bottom" }) {
   const path = usePathname();
   const active = (href: string) => (href === "/panel" ? path === "/panel" : path.startsWith(href));
-  const badge = (href: string) =>
-    href === "/panel" && pending > 0 ? (
+  const badge = (href: string) => {
+    const n = href === "/panel" ? pending : href === "/panel/resenas" ? reviews : 0;
+    return n > 0 ? (
       <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-red-600 px-1.5 text-[11px] font-semibold text-white">
-        {pending}
+        {n}
       </span>
     ) : null;
+  };
 
   if (variant === "top") {
     return (
@@ -32,7 +35,10 @@ export function PanelNav({ pending, variant }: { pending: number; variant: "top"
             <li key={i.href} className={cx(i.main && "hidden md:block")}>
               <Link
                 href={i.href}
-                className={cx("inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5", active(i.href) ? "bg-plum text-white" : "text-muted hover:bg-peach/40")}
+                className={cx(
+                  "inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5",
+                  active(i.href) ? "bg-plum text-white" : "text-muted hover:bg-peach/40",
+                )}
               >
                 {i.label}
                 {badge(i.href)}

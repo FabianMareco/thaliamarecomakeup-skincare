@@ -15,7 +15,7 @@ export function BookingSummary({ b, address }: { b: PublicBooking; address?: str
           <p className="text-xs text-muted">Reserva {b.code}</p>
           <p className="font-display text-2xl font-medium leading-tight">{b.serviceName}</p>
         </div>
-        <Badge tone={tone(b.status)}>{STATUS_LABEL[b.status]}</Badge>
+        <Badge tone={tone(b.status)} className="shrink-0 whitespace-nowrap">{STATUS_LABEL[b.status]}</Badge>
       </div>
       {b.line === "skincare" && b.startAt && (
         <Row label="Turno">

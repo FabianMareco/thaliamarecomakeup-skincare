@@ -3,7 +3,7 @@ import { WhatsAppButton } from "@/components/site";
 import { Container } from "@/components/editorial";
 import { PageTitle } from "@/components/ui";
 import { formatARS } from "@/lib/domain/money";
-import { serviceImageUrl } from "@/lib/domain/serviceImage";
+import { serviceImageOpacity, serviceImageUrl } from "@/lib/domain/serviceImage";
 import { arDateStr } from "@/lib/domain/time";
 import { listServices } from "@/server/repo/services";
 import { publicGallery } from "@/server/siteMedia";
@@ -48,6 +48,7 @@ export default async function EsteticaPage() {
           durationMin: s.durationMin,
           modality: s.modality,
           imageUrl: serviceImageUrl(s),
+          imageOpacity: serviceImageOpacity(s),
         }))}
         depositAmount={tenant.skincare.depositAmount}
         horizonDays={tenant.skincare.bookingHorizonDays}

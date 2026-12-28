@@ -36,6 +36,7 @@ export default async function PrivacidadPage() {
           <li>En maquillaje: fecha y horario del evento, cantidad de personas, si es en el estudio o a domicilio (con la dirección o el barrio), comentarios y la fecha preferida para la prueba.</li>
           <li>Para la seña: el comprobante de la transferencia (imagen o PDF) y el nombre del titular de la cuenta desde la que transferiste.</li>
           <li>Si pedís un reintegro: el alias o CBU/CVU donde querés recibirlo.</li>
+          <li>Si dejás una reseña: el nombre que elijas, el servicio, la puntuación y tu texto. Se publica solo si Thalia la aprueba y podés pedir que se borre cuando quieras.</li>
           <li>Datos de la reserva: tratamiento, fecha, precio, seña, asistencia y las notas que Thalia agregue para atenderte.</li>
           <li>Datos técnicos: una versión cifrada (no reversible) de tu dirección IP, que se usa solo para evitar abusos del formulario.</li>
         </ul>

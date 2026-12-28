@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { PrivacyNotice } from "./site";
 import { cx } from "./ui";
 
@@ -68,6 +68,16 @@ export function SiteFooter({ name, zone, whatsapp }: { name: string; zone: strin
                   Maquillaje y peinado
                 </Link>
               </li>
+              <li>
+                <Link href="/turnos/resenas" className="inline-block py-1.5 hover:text-accent">
+                  Reseñas
+                </Link>
+              </li>
+              <li>
+                <Link href="/turnos/regalar" className="inline-block py-1.5 hover:text-accent">
+                  Regalá una experiencia
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
@@ -96,7 +106,10 @@ export function PhotoFrame({
   dark = false,
   sizes = "(max-width: 768px) 100vw, 40vw",
   eager = false,
+  marquee,
 }: {
+  /** Frases que pasan en cintas animadas cuando todavía no hay foto. */
+  marquee?: string[];
   src?: string;
   alt: string;
   className?: string;
@@ -120,6 +133,8 @@ export function PhotoFrame({
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
         />
+      ) : marquee?.length ? (
+        <MarqueeFill phrases={marquee} monogram={monogram} label={label} />
       ) : (
         <div className={cx("absolute inset-3.5 flex flex-col items-center justify-center border text-center", dark ? "border-champagne/20" : "border-champagne")}>
           {monogram && <span className={cx("font-display text-7xl font-medium sm:text-8xl", dark ? "text-champagne" : "text-[#94776d]")}>{monogram}</span>}
@@ -167,3 +182,52 @@ export function SectionHead({
   );
 }
 
+
+/** Cintas de texto en direcciones alternadas, con el monograma al centro. Decorativo. */
+function MarqueeFill({ phrases, monogram, label }: { phrases: string[]; monogram?: string; label?: string }) {
+  const rows = [
+    { style: "font-display text-[44px] italic text-rosewood-dark/80", speed: "46s" },
+    { style: "text-[11px] font-semibold uppercase tracking-[0.32em] text-taupe", speed: "30s" },
+    { style: "font-display text-[56px] font-medium text-transparent [-webkit-text-stroke:1px_#a77c79]", speed: "58s" },
+    { style: "text-[11px] font-semibold uppercase tracking-[0.32em] text-taupe", speed: "34s" },
+    { style: "font-display text-[44px] text-espresso/70", speed: "50s" },
+    { style: "text-[11px] font-semibold uppercase tracking-[0.32em] text-taupe", speed: "28s" },
+    { style: "font-display text-[56px] italic font-medium text-transparent [-webkit-text-stroke:1px_#a77c79]", speed: "62s" },
+    { style: "text-[11px] font-semibold uppercase tracking-[0.32em] text-taupe", speed: "36s" },
+    { style: "font-display text-[44px] text-rosewood-dark/80", speed: "48s" },
+  ];
+  return (
+    <div aria-hidden className="absolute inset-3.5 overflow-hidden border border-champagne">
+      <div className="absolute inset-0 flex flex-col justify-center gap-3 py-4">
+        {rows.map((r, i) => {
+          // Cada cinta arranca en otra frase para que no se lean todas iguales.
+          const list = [...phrases.slice(i % phrases.length), ...phrases.slice(0, i % phrases.length)];
+          const run = (k: string) => (
+            <span key={k} className={cx("flex shrink-0 items-center whitespace-nowrap leading-none", r.style)}>
+              {list.map((p, j) => (
+                <span key={j} className="flex items-center">
+                  <span className="px-4">{p}</span>
+                  <span className="text-[0.5em] text-champagne">●</span>
+                </span>
+              ))}
+            </span>
+          );
+          return (
+            <div key={i} className="marquee-track" data-dir={i % 2 ? "right" : "left"} style={{ "--marquee-speed": r.speed } as CSSProperties}>
+              {run("a")}
+              {run("b")}
+            </div>
+          );
+        })}
+      </div>
+      {monogram && (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="flex flex-col items-center border border-champagne bg-ivory/90 px-9 py-6 text-center shadow-[0_10px_40px_-20px_rgba(48,39,36,0.45)] backdrop-blur-[2px]">
+            <span className="font-display text-7xl font-medium leading-none text-[#94776d] sm:text-8xl">{monogram}</span>
+            {label && <span className="mt-3 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-muted">{label}</span>}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
