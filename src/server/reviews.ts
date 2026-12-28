@@ -91,6 +91,6 @@ export async function getReviewSettings(): Promise<ReviewSettings> {
 export async function setGoogleReviewsUrl(url: string): Promise<void> {
   const clean = url.trim();
   if (clean && !isGoogleReviewsUrl(clean))
-    throw new UserError("Pegá el link de tu perfil de Google Maps (empieza con https://maps.app.goo.gl/ o https://g.page/).");
+    throw new UserError("Pegá el link de tu perfil de Google Maps (por ejemplo https://maps.app.goo.gl/… o https://share.google/…).");
   await cols.siteSettings().doc("reviews").set({ googleUrl: clean }, { merge: true });
 }

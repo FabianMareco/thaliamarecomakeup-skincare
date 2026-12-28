@@ -106,7 +106,7 @@ export function GoogleUrlForm({ initial }: { initial: string }) {
           id="gr-url"
           type="url"
           inputMode="url"
-          placeholder="https://maps.app.goo.gl/..."
+          placeholder="https://share.google/... o https://maps.app.goo.gl/..."
           value={url}
           onChange={(e) => setUrl(e.target.value)}
         />

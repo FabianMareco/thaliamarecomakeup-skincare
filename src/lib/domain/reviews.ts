@@ -73,13 +73,20 @@ export type GoogleReviewInput = z.input<typeof googleReviewSchema>;
 
 export type ReviewSettings = { googleUrl: string };
 
-/** Solo links de Google (Maps / perfil de empresa / g.page), para que el botón no lleve a cualquier sitio. */
+/** Solo links de Google (Maps / perfil de empresa / g.page / share.google), para que el botón no lleve a cualquier sitio. */
 export function isGoogleReviewsUrl(url: string): boolean {
   try {
     const u = new URL(url);
     if (u.protocol !== "https:") return false;
     const h = u.hostname.toLowerCase();
-    return h === "g.page" || h === "maps.app.goo.gl" || h === "goo.gl" || h === "g.co" || /^(www\.|maps\.)?google\.[a-z.]{2,6}$/.test(h);
+    return (
+      h === "g.page" ||
+      h === "share.google" ||
+      h === "maps.app.goo.gl" ||
+      h === "goo.gl" ||
+      h === "g.co" ||
+      /^(www\.|maps\.)?google\.[a-z.]{2,6}$/.test(h)
+    );
   } catch {
     return false;
   }

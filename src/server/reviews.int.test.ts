@@ -72,6 +72,9 @@ describe("reseñas", () => {
     expect(await getReviewSettings()).toEqual({ googleUrl: "" });
     await setGoogleReviewsUrl("https://maps.app.goo.gl/abc123");
     expect((await getReviewSettings()).googleUrl).toBe("https://maps.app.goo.gl/abc123");
+    await setGoogleReviewsUrl("https://share.google/S701mPTbAJAKJCieR");
+    expect((await getReviewSettings()).googleUrl).toBe("https://share.google/S701mPTbAJAKJCieR");
+    await expect(setGoogleReviewsUrl("https://share.google.evil.io/x")).rejects.toThrow();
     await expect(setGoogleReviewsUrl("https://evil.example/maps")).rejects.toThrow(/Google Maps/);
     await expect(setGoogleReviewsUrl("http://g.page/x")).rejects.toThrow();
     await expect(setGoogleReviewsUrl("https://google.com.evil.io/x")).rejects.toThrow();
