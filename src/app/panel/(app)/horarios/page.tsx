@@ -6,6 +6,9 @@ import { listServices } from "@/server/repo/services";
 import { getTenant } from "@/server/repo/tenant";
 import { DateJump, DayEditor, GeneratePanel, TemplateEditor } from "./ScheduleEditors";
 import { ShareImage } from "./ShareImage";
+import { ChangeLog } from "./ChangeLog";
+import { listScheduleChanges } from "@/server/scheduleChanges";
+import { fmtDateTimeShort } from "@/lib/domain/time";
 import { requireAdmin } from "@/server/auth";
 
 export const metadata = { title: "Horarios" };
@@ -15,11 +18,12 @@ export default async function HorariosPage(props: PageProps<"/panel/horarios">) 
   const sp = await props.searchParams;
   const today = arDateStr(new Date());
   const date = typeof sp.date === "string" && isValidDateStr(sp.date) ? sp.date : today;
-  const [tenant, slots, services, bookings] = await Promise.all([
+  const [tenant, slots, services, bookings, changes] = await Promise.all([
     getTenant(),
     listSlotsBetween(date, date),
     listServices({ line: "skincare" }),
     listBookingsBetween(arLocalToInstant(date, "00:00"), arLocalToInstant(addDaysStr(date, 1), "00:00")),
+    listScheduleChanges(),
   ]);
   const bookingById = new Map(bookings.map((b) => [b.id, b]));
   const thisMonday = mondayOf(today);
@@ -79,6 +83,14 @@ export default async function HorariosPage(props: PageProps<"/panel/horarios">) 
             { label: `Solo el ${Number(date.slice(8))}/${Number(date.slice(5, 7))}`, from: date, to: date },
           ]}
         />
+      </Card>
+
+      <Card className="space-y-3" id="ultimos-cambios">
+        <div>
+          <h2 className="font-medium">Últimos cambios</h2>
+          <p className="text-sm text-muted">Lo que se publicó, copió, cerró o editó en la agenda en los últimos 14 días. Si algo salió sin querer, tocá «Deshacer»: los horarios que ya tienen reserva nunca se tocan.</p>
+        </div>
+        <ChangeLog changes={changes.map((c) => ({ id: c.id, at: fmtDateTimeShort(c.at), summary: c.summary, undone: !!c.undoneAt }))} />
       </Card>
 
       <Card className="space-y-4">

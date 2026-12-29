@@ -72,13 +72,24 @@ export async function deleteSlot(id: string): Promise<void> {
 }
 
 /** Cerrar día: borra todos los horarios libres de esa fecha. */
-export async function closeDay(date: string): Promise<{ deleted: number; kept: number }> {
+export async function closeDay(date: string): Promise<{ deleted: number; kept: number; deletedSlots: Slot[] }> {
   if (!isValidDateStr(date)) throw new UserError("Fecha inválida");
+  return closeRange(date, date);
+}
+
+/** Borra los horarios libres de la semana (lunes a domingo) que contiene `date`. */
+export async function closeWeek(date: string): Promise<{ deleted: number; kept: number; deletedSlots: Slot[] }> {
+  if (!isValidDateStr(date)) throw new UserError("Fecha inválida");
+  const monday = mondayOf(date);
+  return closeRange(monday, addDaysStr(monday, 6));
+}
+
+async function closeRange(from: string, to: string) {
   return db().runTransaction(async (tx) => {
-    const day = (await tx.get(daySlotsQuery(date))).docs.map((d) => fromSnap<Slot>(d)!);
-    const open = day.filter((s) => s.status === "open");
+    const all = (await tx.get(cols.slots().where("date", ">=", from).where("date", "<=", to))).docs.map((d) => fromSnap<Slot>(d)!);
+    const open = all.filter((s) => s.status === "open");
     for (const s of open) tx.delete(slotRef(s.id));
-    return { deleted: open.length, kept: day.length - open.length };
+    return { deleted: open.length, kept: all.length - open.length, deletedSlots: open };
   });
 }
 

@@ -33,11 +33,12 @@ import { addGoogleReview, deleteReview, importGoogleReviews, setGoogleReviewsUrl
 import type { GoogleReviewInput } from "@/lib/domain/reviews";
 import { createAdminBooking } from "@/server/flows/manualBooking";
 import { updatePatient, type PatientInput } from "@/server/flows/patients";
-import { closeDay, copyPreviousWeek, createSlot, deleteSlot, generateRange, saveWeeklyTemplate, updateSlot } from "@/server/flows/schedule";
+import { closeDay, closeWeek, copyPreviousWeek, createSlot, deleteSlot, generateRange, saveWeeklyTemplate, updateSlot } from "@/server/flows/schedule";
+import { recordScheduleChange, undoScheduleChange } from "@/server/scheduleChanges";
 import { availabilityFor, type AvailabilityDay } from "@/server/flows/skincare";
-import { arDateStr } from "@/lib/domain/time";
+import { addDaysStr, arDateStr, mondayOf } from "@/lib/domain/time";
 import { searchPatients } from "@/server/panel";
-import { getBooking } from "@/server/repo/bookings";
+import { getBooking, getSlot } from "@/server/repo/bookings";
 import { getService, newServiceId, saveService } from "@/server/repo/services";
 import { loadTenant, updateTenant } from "@/server/repo/tenant";
 import { createGiftCard, deleteGiftCard, resetGiftTemplate, saveGiftTemplate, setGiftCardStatus } from "@/server/giftCards";
@@ -175,25 +176,59 @@ const slotInput = z.object({
   modality: z.enum(["in_person", "virtual"]),
 });
 
+const fmtDay = (date: string) => `${Number(date.slice(8))}/${Number(date.slice(5, 7))}`;
+const range = (from: string, to: string) => (from === to ? `el ${fmtDay(from)}` : `del ${fmtDay(from)} al ${fmtDay(to)}`);
+
 export const createSlotAction = async (input: z.input<typeof slotInput>) =>
-  admin(async () => void (await createSlot(slotInput.parse(input))));
+  admin(async () => {
+    const slot = await createSlot(slotInput.parse(input));
+    await recordScheduleChange("createSlot", `Agregaste el horario del ${fmtDay(slot.date)} a las ${slot.time}`, { created: [slot.id] });
+  });
 export const updateSlotAction = async (slotId: string, input: Omit<z.input<typeof slotInput>, "date">) =>
-  admin(async () => void (await updateSlot(id(slotId), slotInput.omit({ date: true }).parse(input))));
-export const deleteSlotAction = async (slotId: string) => admin(async () => void (await deleteSlot(id(slotId))));
-export const closeDayAction = async (date: string) => admin(async () => closeDay(String(date)));
+  admin(async () => {
+    const before = await getSlot(id(slotId));
+    const next = await updateSlot(id(slotId), slotInput.omit({ date: true }).parse(input));
+    if (before) await recordScheduleChange("updateSlot", `Editaste el horario del ${fmtDay(before.date)} de las ${before.time}`, { created: [next.id], removed: [before] });
+  });
+export const deleteSlotAction = async (slotId: string) =>
+  admin(async () => {
+    const before = await getSlot(id(slotId));
+    await deleteSlot(id(slotId));
+    if (before) await recordScheduleChange("deleteSlot", `Borraste el horario del ${fmtDay(before.date)} a las ${before.time}`, { removed: [before] });
+  });
+export const closeDayAction = async (date: string) =>
+  admin(async () => {
+    const r = await closeDay(String(date));
+    const changeId = await recordScheduleChange("closeDay", `Cerraste el día ${fmtDay(String(date))} (${r.deleted} horarios libres)`, { removed: r.deletedSlots });
+    return { deleted: r.deleted, kept: r.kept, changeId };
+  });
+export const closeWeekAction = async (date: string) =>
+  admin(async () => {
+    const r = await closeWeek(String(date));
+    const monday = mondayOf(String(date));
+    const changeId = await recordScheduleChange("closeWeek", `Quitaste los horarios libres ${range(monday, addDaysStr(monday, 6))} (${r.deleted})`, { removed: r.deletedSlots });
+    return { deleted: r.deleted, kept: r.kept, changeId };
+  });
 
 export async function generateRangeAction(from: string, to: string) {
   return admin(async () => {
     const r = await generateRange(String(from), String(to));
-    return { created: r.toCreate.length, skipped: r.skipped.length };
+    const changeId = await recordScheduleChange("generate", `Publicaste ${r.toCreate.length} horarios ${range(String(from), String(to))}`, { created: r.toCreate.map((s) => s.id) });
+    return { created: r.toCreate.length, skipped: r.skipped.length, changeId };
   });
 }
 
 export async function copyWeekAction(date: string) {
   return admin(async () => {
     const r = await copyPreviousWeek(String(date));
-    return { created: r.toCreate.length, skipped: r.skipped.length };
+    const monday = mondayOf(String(date));
+    const changeId = await recordScheduleChange("copyWeek", `Copiaste la semana anterior ${range(monday, addDaysStr(monday, 6))} (${r.toCreate.length} horarios)`, { created: r.toCreate.map((s) => s.id) });
+    return { created: r.toCreate.length, skipped: r.skipped.length, changeId };
   });
+}
+
+export async function undoScheduleChangeAction(changeId: string) {
+  return admin(() => undoScheduleChange(id(changeId)));
 }
 
 const templateDay = z.array(
