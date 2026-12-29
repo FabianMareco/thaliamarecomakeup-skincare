@@ -33,6 +33,13 @@ export default async function ConfiguracionPage() {
           </ButtonLink>
         </div>
       </Card>
+      <Card className="space-y-3">
+        <h2 className="font-medium">Categorías</h2>
+        <p className="text-sm text-muted">Fotos y colores de las tarjetas «Tratamientos faciales» y «Maquillaje &amp; peinado» de la página de turnos.</p>
+        <ButtonLink href="/panel/configuracion/categorias" className="w-fit">
+          Editar imágenes
+        </ButtonLink>
+      </Card>
       <ExportCard today={arDateStr(new Date())} />
       <ConfigForm
         initial={{

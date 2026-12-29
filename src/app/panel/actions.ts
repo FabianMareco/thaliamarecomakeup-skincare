@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { validateTemplate } from "@/lib/domain/slots";
@@ -42,6 +42,8 @@ import { getService, newServiceId, saveService } from "@/server/repo/services";
 import { loadTenant, updateTenant } from "@/server/repo/tenant";
 import { createGiftCard, deleteGiftCard, resetGiftTemplate, saveGiftTemplate, setGiftCardStatus } from "@/server/giftCards";
 import type { GiftCardInput, GiftCardStatus } from "@/lib/domain/giftCards";
+import { resetCategoryLook, saveCategoryLook } from "@/server/categories";
+import type { CategoryKey } from "@/lib/domain/categories";
 
 // Acciones del panel. Todas verifican la sesión de administradora.
 
@@ -426,4 +428,22 @@ export async function setGiftCardStatusAction(cardId: string, status: GiftCardSt
 
 export async function deleteGiftCardAction(cardId: string) {
   return admin(() => deleteGiftCard(id(cardId)));
+}
+
+// ---- Imágenes de las categorías de /turnos ----
+
+export async function saveCategoryLookAction(key: CategoryKey, look: unknown) {
+  return admin(async () => {
+    const saved = await saveCategoryLook(key, look);
+    revalidatePath("/turnos");
+    return saved;
+  });
+}
+
+export async function resetCategoryLookAction(key: CategoryKey) {
+  return admin(async () => {
+    const saved = await resetCategoryLook(key);
+    revalidatePath("/turnos");
+    return saved;
+  });
 }

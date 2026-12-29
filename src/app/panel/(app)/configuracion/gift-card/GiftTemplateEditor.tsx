@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Card, cx, Field, Input } from "@/components/ui";
 import { DEFAULT_GIFT_TEMPLATE, GIFT_LIMITS, GIFT_OVERLAY_PRESETS, type GiftTemplate } from "@/lib/domain/giftCards";
 import { Feedback, useAction } from "../../../_components/actions";
+import { ColorChoice, Range } from "../../../_components/controls";
 import { FocalImageField, panelAssetUrl, UploadButton } from "../../../_components/FocalImageField";
 import { resetGiftTemplateAction, saveGiftTemplateAction } from "../../../actions";
 
@@ -140,28 +141,7 @@ export function GiftTemplateEditor({ initial }: { initial: GiftTemplate }) {
 
         <Card className="space-y-4">
           <h2 className="font-medium">Capa de color</h2>
-          <div className="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Color de la capa">
-            {GIFT_OVERLAY_PRESETS.map((p) => (
-              <button
-                key={p.value}
-                type="button"
-                role="radio"
-                aria-checked={t.overlayColor.toLowerCase() === p.value}
-                onClick={() => set("overlayColor", p.value)}
-                className={cx(
-                  "flex min-h-11 items-center gap-2 rounded-full border px-3 text-sm",
-                  t.overlayColor.toLowerCase() === p.value ? "border-espresso bg-sand" : "border-line bg-paper",
-                )}
-              >
-                <span aria-hidden className="h-5 w-5 rounded-full border border-line" style={{ background: p.value }} />
-                {p.label}
-              </button>
-            ))}
-            <label className="flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper px-3 text-sm">
-              <input type="color" value={t.overlayColor} onChange={(e) => set("overlayColor", e.target.value)} className="h-6 w-6 cursor-pointer rounded-full border-0 bg-transparent p-0" />
-              Otro color
-            </label>
-          </div>
+          <ColorChoice label="Color de la capa" presets={GIFT_OVERLAY_PRESETS} value={t.overlayColor} onChange={(v) => set("overlayColor", v)} />
           <Range id="gc-opacity" label="Intensidad de la capa sobre la foto" value={t.overlayOpacity} min={0} max={GIFT_LIMITS.overlayOpacityMax} step={5} format={(v) => `${v} %`} onChange={(v) => set("overlayOpacity", v)} />
           <p className="text-xs text-muted">El bloque de texto siempre lleva el color casi sólido, para que se lea bien sobre cualquier foto.</p>
         </Card>
@@ -251,20 +231,6 @@ export function GiftTemplateEditor({ initial }: { initial: GiftTemplate }) {
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Range({ id, label, value, min, max, step, format, onChange }: { id: string; label: string; value: number; min: number; max: number; step: number; format: (v: number) => string; onChange: (v: number) => void }) {
-  return (
-    <div className="space-y-1.5">
-      <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[13px] font-semibold">
-          {label}
-        </label>
-        <span className="text-xs tabular-nums text-muted">{format(value)}</span>
-      </div>
-      <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="h-11 w-full accent-[#855c59]" />
     </div>
   );
 }
