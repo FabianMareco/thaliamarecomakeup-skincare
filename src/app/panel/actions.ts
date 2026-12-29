@@ -263,6 +263,7 @@ export async function saveServiceAction(input: z.input<typeof serviceSchema>) {
       imageOpacity: s.line === "skincare" && s.imageOpacity !== undefined && s.imageOpacity !== 50 ? s.imageOpacity : undefined,
     };
     await saveService(service);
+    return { id: service.id };
   });
 }
 
