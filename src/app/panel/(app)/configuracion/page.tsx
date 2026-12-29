@@ -1,4 +1,4 @@
-import { Card } from "@/components/ui";
+import { ButtonLink, Card } from "@/components/ui";
 import { requireAdmin } from "@/server/auth";
 import { getTenant } from "@/server/repo/tenant";
 import { arDateStr } from "@/lib/domain/time";
@@ -23,6 +23,23 @@ export default async function ConfiguracionPage() {
         </Card>
       )}
       <SystemStatus items={healthItems(lastRun)} />
+      <Card className="space-y-3">
+        <h2 className="font-medium">Gift card</h2>
+        <p className="text-sm text-muted">Foto de fondo, colores, sello y textos de las gift cards que emitís.</p>
+        <div className="flex flex-wrap gap-2">
+          <ButtonLink href="/panel/configuracion/gift-card">Editar diseño</ButtonLink>
+          <ButtonLink href="/panel/gift-cards" variant="secondary">
+            Ver gift cards
+          </ButtonLink>
+        </div>
+      </Card>
+      <Card className="space-y-3">
+        <h2 className="font-medium">Categorías</h2>
+        <p className="text-sm text-muted">Fotos y colores de las tarjetas «Tratamientos faciales» y «Maquillaje &amp; peinado» de la página de turnos.</p>
+        <ButtonLink href="/panel/configuracion/categorias" className="w-fit">
+          Editar imágenes
+        </ButtonLink>
+      </Card>
       <ExportCard today={arDateStr(new Date())} />
       <ConfigForm
         initial={{

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Container, PhotoFrame } from "@/components/editorial";
 import { WhatsAppButton } from "@/components/site";
@@ -14,6 +13,8 @@ import { AboutEyebrow, AboutVideo } from "@/components/AboutVideo";
 import { SocialLinks } from "@/components/Social";
 import { ReviewsWall } from "@/components/Reviews";
 import { ABOUT_TEXT } from "@/lib/domain/about";
+import { CATEGORY_KEYS, categoryLook, doorLook } from "@/lib/domain/categories";
+import { CategoryDoor, CATEGORY_DOORS } from "@/components/CategoryDoor";
 import { WA_MESSAGES } from "@/lib/domain/whatsappMessages";
 import { toPublicReview } from "@/lib/domain/reviews";
 import { ensureGoogleReviewsImported, getReviewSettings, publicReviews } from "@/server/reviews";
@@ -115,33 +116,9 @@ export default async function TurnosPage() {
       {/* Accesos */}
       <Container>
         <div className="grid border border-line md:grid-cols-2">
-          <Door
-            href="/turnos/estetica"
-            number="01"
-            eyebrow="Skincare"
-            title={
-              <>
-                Tratamientos <em>faciales</em>
-              </>
-            }
-            text="Limpiezas profundas, dermaplaning, dermapen, peelings y protocolos para cada tipo de piel. Elegí el día y el horario y reservá con seña."
-            cta="Ver tratamientos"
-            image="/images/turnos/tratamientos-faciales.jpg"
-          />
-          <Door
-            dark
-            href="/turnos/maquillaje"
-            number="02"
-            eyebrow="Makeup"
-            title={
-              <>
-                Maquillaje <em>&amp; peinado</em>
-              </>
-            }
-            text="Para novias, quinceañeras, eventos y producciones. Contame la fecha y te confirmo si la tengo disponible."
-            cta="Solicitar fecha"
-            image="/images/turnos/maquillaje-y-peinado.jpg"
-          />
+          {CATEGORY_KEYS.map((k) => (
+            <CategoryDoor key={k} {...CATEGORY_DOORS[k]} look={doorLook(categoryLook(tenant.categories, k), k)} />
+          ))}
         </div>
       </Container>
 
@@ -273,65 +250,6 @@ export default async function TurnosPage() {
         </div>
       </Container>
     </>
-  );
-}
-
-function Door({
-  href,
-  number,
-  eyebrow,
-  title,
-  text,
-  cta,
-  image,
-  dark = false,
-}: {
-  href: string;
-  number: string;
-  eyebrow: string;
-  title: React.ReactNode;
-  text: string;
-  cta: string;
-  image: string;
-  dark?: boolean;
-}) {
-  return (
-    <Link
-      href={href}
-      className={
-        "group relative isolate flex min-h-[360px] flex-col justify-end overflow-hidden p-8 sm:min-h-[440px] sm:p-11 " +
-        (dark ? "bg-espresso text-ivory" : "bg-paper text-ink")
-      }
-    >
-      <Image
-        src={image}
-        alt=""
-        fill
-        sizes="(max-width: 768px) 100vw, 50vw"
-        className={
-          "-z-10 object-cover transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] " +
-          (dark ? "opacity-40 group-hover:opacity-50" : "opacity-50 group-hover:opacity-60")
-        }
-      />
-      {/* Velo para que el texto se lea sobre cualquier foto. */}
-      <div
-        aria-hidden
-        className={"-z-10 absolute inset-0 " + (dark ? "bg-linear-to-t from-espresso/85 via-espresso/30 to-transparent" : "bg-linear-to-t from-paper/90 via-paper/40 to-transparent")}
-      />
-      <p className={"flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] " + (dark ? "text-champagne" : "text-accent")}>
-        <span className="font-display text-sm tracking-normal">{number}</span>
-        <span aria-hidden className={"h-px w-8 " + (dark ? "bg-champagne/50" : "bg-champagne")} />
-        {eyebrow}
-      </p>
-      <h2 className={"mt-4 font-display text-[40px] font-medium leading-none sm:text-[46px] " + (dark ? "[&_em]:text-champagne!" : "")}>{title}</h2>
-      <p className={"mt-4 max-w-[26em] text-[15px] font-medium leading-relaxed " + (dark ? "text-[#eee2de]" : "text-ink")}>{text}</p>
-      <span className="mt-7 inline-flex w-fit items-center gap-2 border-b border-current pb-1 text-[12.5px] font-semibold uppercase tracking-[0.15em]">
-        {cta}
-        <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-          →
-        </span>
-      </span>
-    </Link>
   );
 }
 

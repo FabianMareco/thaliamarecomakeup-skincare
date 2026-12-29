@@ -43,6 +43,8 @@ export type Tenant = {
   verificationReminderMinutes: number;
   weeklyTemplate: Record<Weekday, TemplateSlot[]>;
   policies: { skincare: string; makeup: string };
+  /** Imágenes de las categorías de /turnos (se leen con categoryLook). */
+  categories?: unknown;
 };
 
 export type Service = {
