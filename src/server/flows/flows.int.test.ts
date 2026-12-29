@@ -466,7 +466,8 @@ describe("Fase 2 — agenda", () => {
     expect(moved.id).toBe("2026-11-16_1200");
     expect(await getSlot("2026-11-16_1100")).toBeNull();
     const closed = await closeDay("2026-11-16");
-    expect(closed).toEqual({ deleted: 2, kept: 1 });
+    expect(closed).toMatchObject({ deleted: 2, kept: 1 });
+    expect(closed.deletedSlots).toHaveLength(2);
   });
 
   it("genera una semana desde la plantilla en una sola acción", async () => {

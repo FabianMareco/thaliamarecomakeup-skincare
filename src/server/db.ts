@@ -22,6 +22,8 @@ export const cols = {
   siteSettings: () => tenantRef().collection("siteSettings"),
   reviews: () => tenantRef().collection("reviews"),
   giftCards: () => tenantRef().collection("giftCards"),
+  /** Últimos cambios de la agenda, para deshacerlos (ver scheduleChanges.ts). */
+  scheduleChanges: () => tenantRef().collection("scheduleChanges"),
   /** Fotos de las plantillas (gift card y categorías): bytes + metadatos, un documento por archivo. */
   assetFiles: () => tenantRef().collection("assetFiles"),
 };

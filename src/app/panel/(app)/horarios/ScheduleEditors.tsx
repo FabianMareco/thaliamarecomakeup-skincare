@@ -11,6 +11,7 @@ import { Feedback, useAction } from "../../_components/actions";
 import {
   adminBookingAction,
   closeDayAction,
+  closeWeekAction,
   copyWeekAction,
   createSlotAction,
   deleteSlotAction,
@@ -19,6 +20,7 @@ import {
   updateSlotAction,
 } from "../../actions";
 import { pricingPayload } from "../../_components/ExtrasEditor";
+import { UndoButton } from "./ChangeLog";
 import { BookingFields, emptyBookingFields, type BookingFieldsValue, type ServiceOption } from "./BookingFields";
 
 function bookingPayload(v: BookingFieldsValue, where: { slotId: string } | { newSlot: { date: string; time: string; durationMin: number; modality: Modality } }) {
@@ -30,42 +32,72 @@ const DAY_LABEL: Record<Weekday, string> = { mon: "Lunes", tue: "Martes", wed: "
 const MODALITY_LABEL: Record<Modality, string> = { in_person: "Presencial", virtual: "Virtual" };
 
 export function GeneratePanel({ ranges, today }: { ranges: { label: string; from: string; to: string }[]; today: string }) {
-  const { pending, error, done, run } = useAction();
+  const { pending, error, run } = useAction();
   const [from, setFrom] = useState(today);
   const [to, setTo] = useState(ranges[1]?.to ?? today);
-  const [msg, setMsg] = useState<string | null>(null);
+  // Publicar deja los horarios a la vista para reservar: siempre se confirma antes.
+  const [confirming, setConfirming] = useState<{ from: string; to: string } | null>(null);
+  const [result, setResult] = useState<{ msg: string; changeId: string | null } | null>(null);
+  const fmt = (d: string) => `${Number(d.slice(8))}/${Number(d.slice(5, 7))}`;
   const generate = (f: string, t: string) =>
     run(async () => {
+      setResult(null);
       const r = await generateRangeAction(f, t);
-      if (r.ok) setMsg(`Listo: ${r.data.created} horarios publicados${r.data.skipped ? ` (${r.data.skipped} ya existían o se superponían)` : ""}.`);
+      if (r.ok) {
+        setConfirming(null);
+        setResult({
+          msg: `Listo: ${r.data.created} horarios publicados${r.data.skipped ? ` (${r.data.skipped} ya existían o se superponían)` : ""}.`,
+          changeId: r.data.changeId,
+        });
+      }
       return r;
     });
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-2 gap-2">
-        {ranges.map((r) => (
-          <Button key={r.label} variant="secondary" disabled={pending} onClick={() => generate(r.from, r.to)}>
-            {r.label}
-          </Button>
-        ))}
-      </div>
-      <details className="text-sm">
-        <summary className="cursor-pointer text-accent">Otro rango de fechas</summary>
-        <div className="mt-3 flex flex-wrap items-end gap-2">
-          <label className="flex-1">
-            <span className="text-xs text-muted">Desde</span>
-            <Input type="date" value={from} min={today} onChange={(e) => setFrom(e.target.value)} />
-          </label>
-          <label className="flex-1">
-            <span className="text-xs text-muted">Hasta</span>
-            <Input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} />
-          </label>
-          <Button disabled={pending || !from || !to} onClick={() => generate(from, to)}>
-            Generar
-          </Button>
+      <p className="text-sm text-muted">Esto crea horarios nuevos a partir de tu plantilla y quedan a la vista para reservar. Para mirar un día, usá el selector de fecha de abajo o la Agenda.</p>
+      {confirming ? (
+        <div className="space-y-3 rounded-[3px] border border-amber-300 bg-amber-50 p-3">
+          <p className="text-sm">
+            ¿Publicar los horarios de la plantilla del <strong>{fmt(confirming.from)}</strong> al <strong>{fmt(confirming.to)}</strong>? Las pacientes los van a poder reservar.
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant="secondary" disabled={pending} onClick={() => setConfirming(null)}>
+              Cancelar
+            </Button>
+            <Button disabled={pending} aria-busy={pending} onClick={() => generate(confirming.from, confirming.to)}>
+              {pending ? "Publicando…" : "Sí, publicar"}
+            </Button>
+          </div>
         </div>
-      </details>
-      <Feedback error={error} done={done ?? msg} />
+      ) : (
+        <>
+          <div className="grid grid-cols-2 gap-2">
+            {ranges.map((r) => (
+              <Button key={r.label} variant="secondary" disabled={pending} onClick={() => (setResult(null), setConfirming({ from: r.from, to: r.to }))}>
+                Publicar {r.label.toLowerCase()}
+              </Button>
+            ))}
+          </div>
+          <details className="text-sm">
+            <summary className="cursor-pointer text-accent">Otro rango de fechas</summary>
+            <div className="mt-3 flex flex-wrap items-end gap-2">
+              <label className="flex-1">
+                <span className="text-xs text-muted">Desde</span>
+                <Input type="date" value={from} min={today} onChange={(e) => setFrom(e.target.value)} />
+              </label>
+              <label className="flex-1">
+                <span className="text-xs text-muted">Hasta</span>
+                <Input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} />
+              </label>
+              <Button disabled={pending || !from || !to} onClick={() => (setResult(null), setConfirming({ from, to }))}>
+                Publicar
+              </Button>
+            </div>
+          </details>
+        </>
+      )}
+      <Feedback error={error} done={result?.msg} />
+      {result?.changeId && <UndoButton changeId={result.changeId} label="Deshacer esta publicación" className="w-full" />}
     </div>
   );
 }
@@ -109,6 +141,8 @@ export function DayEditor({ date, slots, services }: { date: string; slots: DayS
   const [book, setBook] = useState<BookingFieldsValue>(emptyBookingFields);
   const [addBooked, setAddBooked] = useState(false);
   const [newBook, setNewBook] = useState<BookingFieldsValue>(emptyBookingFields);
+  const [confirmClose, setConfirmClose] = useState<null | "day" | "week">(null);
+  const [dayUndo, setDayUndo] = useState<string | null>(null);
 
   const close = () => {
     setOpen(null);
@@ -279,21 +313,55 @@ export function DayEditor({ date, slots, services }: { date: string; slots: DayS
       </form>
 
       <Feedback error={day.error} done={day.done} />
+      {dayUndo && <UndoButton key={dayUndo} changeId={dayUndo} className="w-full" />}
 
-      <div className="grid grid-cols-2 gap-2">
-        <Button variant="secondary" disabled={pending} onClick={() => day.run(() => copyWeekAction(date), "Semana anterior copiada a esta semana")}>
-          Copiar semana anterior
-        </Button>
-        <Button
-          variant="danger"
-          disabled={pending || !slots.some((s) => s.status === "open")}
-          onClick={() => {
-            if (confirm("¿Borrar todos los horarios libres de este día?")) day.run(() => closeDayAction(date), "Día cerrado");
-          }}
-        >
-          Cerrar día
-        </Button>
-      </div>
+      {confirmClose ? (
+        <div className="space-y-3 rounded-[3px] border border-amber-300 bg-amber-50 p-3">
+          <p className="text-sm">
+            {confirmClose === "day" ? "¿Borrar todos los horarios libres de este día?" : "¿Borrar todos los horarios libres de esta semana (lunes a domingo)?"} Los que tienen reserva no se tocan, y lo podés deshacer.
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant="secondary" disabled={pending} onClick={() => setConfirmClose(null)}>
+              Cancelar
+            </Button>
+            <Button
+              variant="danger"
+              disabled={pending}
+              onClick={() => {
+                const which = confirmClose;
+                setDayUndo(null);
+                day.run(
+                  () => (which === "day" ? closeDayAction(date) : closeWeekAction(date)),
+                  (d) => (setDayUndo(d.changeId), which === "day" ? `Día cerrado: se quitaron ${d.deleted} horarios libres.` : `Se quitaron ${d.deleted} horarios libres de la semana.`) + (d.kept ? ` ${d.kept} con reserva quedaron.` : ""),
+                );
+                setConfirmClose(null);
+              }}
+            >
+              Sí, borrar
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-2">
+          <Button
+            variant="secondary"
+            className="col-span-2"
+            disabled={pending}
+            onClick={() => {
+              setDayUndo(null);
+              day.run(() => copyWeekAction(date), (d) => (setDayUndo(d.changeId), `Semana anterior copiada: ${d.created} horarios.`));
+            }}
+          >
+            Copiar semana anterior
+          </Button>
+          <Button variant="danger" disabled={pending || !slots.some((s) => s.status === "open")} onClick={() => setConfirmClose("day")}>
+            Cerrar día
+          </Button>
+          <Button variant="danger" disabled={pending} onClick={() => setConfirmClose("week")}>
+            Vaciar semana
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
