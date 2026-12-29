@@ -40,6 +40,8 @@ import { searchPatients } from "@/server/panel";
 import { getBooking } from "@/server/repo/bookings";
 import { getService, newServiceId, saveService } from "@/server/repo/services";
 import { loadTenant, updateTenant } from "@/server/repo/tenant";
+import { createGiftCard, deleteGiftCard, resetGiftTemplate, saveGiftTemplate, setGiftCardStatus } from "@/server/giftCards";
+import type { GiftCardInput, GiftCardStatus } from "@/lib/domain/giftCards";
 
 // Acciones del panel. Todas verifican la sesión de administradora.
 
@@ -395,3 +397,33 @@ export const sendTestEmailAction = async () =>
     if (r.status === "skipped") throw new UserError("No hay servicio de email configurado en el servidor.");
     throw new UserError(`El servicio de email respondió con un error: ${r.error ?? "desconocido"}`);
   });
+
+// ---- Gift cards ----
+
+export async function saveGiftTemplateAction(template: unknown) {
+  return admin(async () => {
+    await saveGiftTemplate(template);
+  });
+}
+
+export async function resetGiftTemplateAction() {
+  return admin(() => resetGiftTemplate());
+}
+
+export async function createGiftCardAction(input: GiftCardInput) {
+  return admin(async () => {
+    const card = await createGiftCard(input);
+    return { id: card.id, code: card.code };
+  });
+}
+
+export async function setGiftCardStatusAction(cardId: string, status: GiftCardStatus) {
+  return admin(async () => {
+    if (!["active", "redeemed", "cancelled"].includes(status)) throw new UserError("Estado inválido");
+    await setGiftCardStatus(id(cardId), status);
+  });
+}
+
+export async function deleteGiftCardAction(cardId: string) {
+  return admin(() => deleteGiftCard(id(cardId)));
+}

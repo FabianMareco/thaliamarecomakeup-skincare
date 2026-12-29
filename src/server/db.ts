@@ -21,6 +21,9 @@ export const cols = {
   siteMediaFiles: () => tenantRef().collection("siteMediaFiles"),
   siteSettings: () => tenantRef().collection("siteSettings"),
   reviews: () => tenantRef().collection("reviews"),
+  giftCards: () => tenantRef().collection("giftCards"),
+  /** Fotos de las plantillas (gift card y categorías): bytes + metadatos, un documento por archivo. */
+  assetFiles: () => tenantRef().collection("assetFiles"),
 };
 
 /** Convierte recursivamente los Timestamp de Firestore en Date. */

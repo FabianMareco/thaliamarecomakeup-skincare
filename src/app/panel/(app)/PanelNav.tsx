@@ -11,6 +11,7 @@ const ITEMS = [
   { href: "/panel/pacientes", label: "Pacientes", main: true },
   { href: "/panel/servicios", label: "Servicios", main: false },
   { href: "/panel/posteos", label: "Posteos", main: false },
+  { href: "/panel/gift-cards", label: "Gift cards", main: false },
   { href: "/panel/fotos", label: "Fotos", main: false },
   { href: "/panel/resenas", label: "Reseñas", main: false },
   { href: "/panel/configuracion", label: "Configuración", main: false },

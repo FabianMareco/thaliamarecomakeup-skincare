@@ -2,6 +2,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { dueReminderOffsets, offsetsToMarkSent } from "@/lib/domain/reminders";
 import { transition } from "@/lib/domain/transitions";
 import type { Booking } from "@/lib/domain/types";
+import { purgeUnclaimedAssets } from "../assets";
 import { cols } from "../db";
 import { db } from "../firebase";
 import { notify } from "../notify/notify";
@@ -107,6 +108,8 @@ export async function runTick(now = new Date()): Promise<TickReport> {
   // 5. Limpieza: registros de límites de intentos vencidos (no tienen datos personales,
   // pero así no se acumulan en la base).
   report.rateLimitsPurged = await purgeExpiredRateLimits(now);
+  // Fotos subidas en el panel que nunca se guardaron en una plantilla.
+  await purgeUnclaimedAssets(now).catch((e) => console.error("[cron] limpieza de archivos", e));
 
   // 6. Última ejecución, para el «Estado del sistema» del panel.
   await cols.siteSettings().doc("cron").set({ lastRunAt: now }, { merge: true });
