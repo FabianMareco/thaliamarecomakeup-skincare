@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DraftNotice, LegalSection } from "@/components/legal";
+import { LegalSection } from "@/components/legal";
 import { PageTitle } from "@/components/ui";
 import { displayPhone, waLink } from "@/lib/domain/phone";
 import { getTenant } from "@/server/repo/tenant";
@@ -17,7 +17,6 @@ export default async function PrivacidadPage() {
   return (
     <article className="mx-auto w-full max-w-2xl space-y-8 px-5 py-12 sm:py-16">
       <PageTitle eyebrow="Legal" title="Política de privacidad" />
-      <DraftNotice />
 
       <LegalSection title="Quién es responsable de tus datos">
         <p>
